@@ -1,0 +1,96 @@
+{
+  "run_id": "riemann-r6-20261221",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T11:21:33.919793+00:00",
+  "elapsed_seconds": 13.341,
+  "part_a_smooth_compact_weil_p_lt_13": {
+    "window_L": "1.28247467873",
+    "prime_powers_included": [
+      2,
+      4,
+      8,
+      3,
+      9,
+      5,
+      7,
+      11
+    ],
+    "prime_truncation_error": "0 (exact finite termination)",
+    "archimedean_cutoff_T_c": 100.0,
+    "decay_check_t3_psi_hat_at_100": [
+      "6.3567252",
+      "6.3796672",
+      "6.4489083",
+      "6.5657084"
+    ],
+    "B_max_analytic_t3_bound": "73.470501",
+    "archimedean_tail_entry_bound": "1.65126e-7",
+    "weyl_perturbation_bound_N_times_tail": "6.60503e-7",
+    "W_00_prime_archimedean": "2.1217018582131e-5",
+    "W_00_zero_sum_first_50": "2.121857437844e-5",
+    "W_00_diff_50_zeros_tail": "1.5558e-9",
+    "eigenvalues_mpmath_eigsy": [
+      "7.0011024024e-14",
+      "2.72338461627e-9",
+      "3.97567315531e-6",
+      "0.000592862645549"
+    ],
+    "lambda_min": "7.0011024024e-14",
+    "lambda_min_minus_weyl_bound": "-6.605030844e-7",
+    "certified_above_tail_bound": false
+  },
+  "part_b_mishra_sarkar_truncated_robin_100_ca": {
+    "num_ca_gt_5040_tested": 92,
+    "all_satisfy_mishra_sarkar": true,
+    "max_truncation_gap_seen": {
+      "ca_index": 9,
+      "omega_n": 5,
+      "robin_ratio": "0.98325396384704",
+      "mishra_sarkar_ratio": "0.98353953190107",
+      "truncation_gap_lln_minus_S": "0.000694184",
+      "mishra_sarkar_holds": true
+    },
+    "ca_100_record": {
+      "ca_index": 100,
+      "omega_n": 76,
+      "robin_ratio": "0.99321630494726",
+      "mishra_sarkar_ratio": "0.99321630494726",
+      "truncation_gap_lln_minus_S": "3.11151e-60",
+      "mishra_sarkar_holds": true
+    },
+    "milestones": [
+      {
+        "ca_index": 9,
+        "omega_n": 5,
+        "robin_ratio": "0.98325396384704",
+        "mishra_sarkar_ratio": "0.98353953190107",
+        "truncation_gap_lln_minus_S": "0.000694184",
+        "mishra_sarkar_holds": true
+      },
+      {
+        "ca_index": 25,
+        "omega_n": 14,
+        "robin_ratio": "0.97728913098478",
+        "mishra_sarkar_ratio": "0.97728913100468",
+        "truncation_gap_lln_minus_S": "7.88834e-11",
+        "mishra_sarkar_holds": true
+      },
+      {
+        "ca_index": 50,
+        "omega_n": 34,
+        "robin_ratio": "0.98716357920714",
+        "mishra_sarkar_ratio": "0.98716357920714",
+        "truncation_gap_lln_minus_S": "1.61564e-33",
+        "mishra_sarkar_holds": true
+      },
+      {
+        "ca_index": 100,
+        "omega_n": 76,
+        "robin_ratio": "0.99321630494726",
+        "mishra_sarkar_ratio": "0.99321630494726",
+        "truncation_gap_lln_minus_S": "3.11151e-60",
+        "mishra_sarkar_holds": true
+      }
+    ]
+  }
+}
