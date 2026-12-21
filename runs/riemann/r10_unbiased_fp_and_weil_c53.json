@@ -1,0 +1,146 @@
+{
+  "run_id": "riemann-r10-20261221",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T15:07:47.676186+00:00",
+  "total_elapsed_seconds": 64.599,
+  "part_a_unbiased_fourth_power": {
+    "elapsed_seconds": 4.305,
+    "Q": 18480,
+    "phi_Q": 3840,
+    "T_eval": 100,
+    "Y_eval": 100000000,
+    "Y_refs": [
+      500000000,
+      1000000000,
+      2000000000
+    ],
+    "integers_1modQ_checked_up_to_2e9": 108225,
+    "prime_powers_1modQ_found_up_to_2e9": 25642,
+    "d_experiments": [
+      {
+        "admissible_d": 9239,
+        "nonzero_weighted_prime_powers_up_to_2e9": 12759,
+        "c_biased_endpoint_1e8": -0.0037136647,
+        "c_ref_tail_avg_5e8": -0.0037215115,
+        "c_ref_tail_avg_1e9": -0.0037207505,
+        "c_ref_tail_avg_2e9": -0.0037206091,
+        "endpoint_bias_delta_c": "6.944e-06",
+        "residual_delta_c_1e9_vs_2e9": "1.413e-07",
+        "milestones": [
+          {
+            "T": 25,
+            "S_biased_end_T100": 257.451462,
+            "S_unbiased_ref_2e9": 260.38551,
+            "S_biased_over_T2": 0.411922,
+            "S_unbiased_over_T2": 0.416617,
+            "residual_drift_1e9_vs_2e9": 0.055212,
+            "residual_drift_pct": 0.02
+          },
+          {
+            "T": 50,
+            "S_biased_end_T100": 952.487107,
+            "S_unbiased_ref_2e9": 997.643674,
+            "S_biased_over_T2": 0.380995,
+            "S_unbiased_over_T2": 0.399057,
+            "residual_drift_1e9_vs_2e9": 0.883394,
+            "residual_drift_pct": 0.09
+          },
+          {
+            "T": 75,
+            "S_biased_end_T100": 1846.643488,
+            "S_unbiased_ref_2e9": 2072.270074,
+            "S_biased_over_T2": 0.328292,
+            "S_unbiased_over_T2": 0.368404,
+            "residual_drift_1e9_vs_2e9": 4.472184,
+            "residual_drift_pct": 0.22
+          },
+          {
+            "T": 100,
+            "S_biased_end_T100": 2258.690314,
+            "S_unbiased_ref_2e9": 2967.098073,
+            "S_biased_over_T2": 0.225869,
+            "S_unbiased_over_T2": 0.29671,
+            "residual_drift_1e9_vs_2e9": 14.134309,
+            "residual_drift_pct": 0.48
+          }
+        ]
+      },
+      {
+        "admissible_d": 46199,
+        "nonzero_weighted_prime_powers_up_to_2e9": 12778,
+        "c_biased_endpoint_1e8": -0.0035051672,
+        "c_ref_tail_avg_5e8": -0.0035100231,
+        "c_ref_tail_avg_1e9": -0.0035100247,
+        "c_ref_tail_avg_2e9": -0.003509669,
+        "endpoint_bias_delta_c": "4.502e-06",
+        "residual_delta_c_1e9_vs_2e9": "3.558e-07",
+        "milestones": [
+          {
+            "T": 25,
+            "S_biased_end_T100": 200.461781,
+            "S_unbiased_ref_2e9": 202.363785,
+            "S_biased_over_T2": 0.320739,
+            "S_unbiased_over_T2": 0.323782,
+            "residual_drift_1e9_vs_2e9": 0.138976,
+            "residual_drift_pct": 0.07
+          },
+          {
+            "T": 50,
+            "S_biased_end_T100": 803.526312,
+            "S_unbiased_ref_2e9": 832.799164,
+            "S_biased_over_T2": 0.321411,
+            "S_unbiased_over_T2": 0.33312,
+            "residual_drift_1e9_vs_2e9": 2.223621,
+            "residual_drift_pct": 0.27
+          },
+          {
+            "T": 75,
+            "S_biased_end_T100": 1433.853507,
+            "S_unbiased_ref_2e9": 1580.116477,
+            "S_biased_over_T2": 0.254907,
+            "S_unbiased_over_T2": 0.28091,
+            "residual_drift_1e9_vs_2e9": 11.257083,
+            "residual_drift_pct": 0.71
+          },
+          {
+            "T": 100,
+            "S_biased_end_T100": 1704.820083,
+            "S_unbiased_ref_2e9": 2164.047093,
+            "S_biased_over_T2": 0.170482,
+            "S_unbiased_over_T2": 0.216405,
+            "residual_drift_1e9_vs_2e9": 35.577941,
+            "residual_drift_pct": 1.64
+          }
+        ]
+      }
+    ]
+  },
+  "part_b_timedomain_weil_c53": {
+    "elapsed_seconds": 60.293,
+    "cutoff_c": 53,
+    "N": 6,
+    "dps_base": 50,
+    "dps_refined": 55,
+    "prime_powers_count": 23,
+    "L": "1.98514595678",
+    "lambda_min": "4.0931334e-23",
+    "lambda_max": "2.2376332e-5",
+    "condition_number_kappa": "5.4668e+17",
+    "all_6_sylvester_minors_positive": true,
+    "sylvester_minors": [
+      "7.88398e-7",
+      "3.76789e-16",
+      "1.41858e-27",
+      "4.27427e-41",
+      "2.78466e-56",
+      "7.13529e-73"
+    ],
+    "quadrature_refinement_audit": {
+      "max_entry_diff_p4_vs_p8": "1.11325e-46",
+      "frobenius_diff": "1.75792e-46",
+      "lambda_min_diff": "2.05802e-47",
+      "weyl_stability_margin_ratio": "2.3284e+23"
+    }
+  },
+  "adversarial_finding": "Decoupling c_d via Y_ref=2e9 (20x Y_eval=1e8) removes the artificial endpoint-centering collapse at T=100: for d=9239, S_d(100)/T^2 shifts from 0.225869 (biased) to 0.29671 (unbiased, residual 1e9-vs-2e9 drift 14.134309, 0.48% of S_unbiased); for d=46199, S_d(100)/T^2 shifts from 0.170482 to 0.216405 (residual drift 35.577941, 1.64%). For compact time-domain Weil at c=53 (N=6, 23 prime powers), lambda_min=4.0931334e-23 > 0 with all 6 Sylvester minors positive and Weyl quadrature margin 2.3284e+23x, though mp.quad remains non-ARB-certified and finite-N positivity is never a proof of RH."
+}
