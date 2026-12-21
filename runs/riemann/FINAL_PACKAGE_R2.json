@@ -1,0 +1,42 @@
+{
+  "run_id": "riemann-r2-20261221-0734Z",
+  "problem": "Riemann Hypothesis (فرضية ريمان)",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "score_transition": "R1 -> R2: 1/5 -> 1/5",
+  "self_caught_errors_count": 4,
+  "self_caught_errors_summary": [
+    "1. Overclaimed 'certified sign changes' in Exp 1 using unvalidated floating point (mp.siegelz/mp.nzeros) without interval arithmetic (mp.iv.zeta unavailable in mpmath 1.3.0).",
+    "2. Hidden RH-conditional circularity + single-quartet special-case generalization + omitted cos(n*theta) phase shift (+368 steps) in Exp 4 n_crit estimate.",
+    "3. Unhandled removable singularity at s=1 in R1 xi_func(1) (fixed in R2 to return 0.5) and unverified branch cut of ln(2*xi(1/(1-z))) on |z|<=0.5 (verified in R2: min Re >= 0.99196 > 0 on 256 nodes).",
+    "4. Omitted uniform convergence on compact subsets for eta(s) in Section 1 and conflated logical equivalence with circularity in Robin's criterion (Section 5)."
+  ],
+  "lean4_audit": {
+    "lean4_files_count": 0,
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "bv_decide_count": 0,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "N/A (Python/mpmath analytical & computational track only; zero Lean 4 files)"
+  },
+  "git_target": {
+    "branch": "exp/riemann",
+    "commit_sha": "pending_push_via_hodge_github_session",
+    "pre_push_command": "git fetch origin --tags",
+    "force_push": false,
+    "forbidden_paths_touched": []
+  },
+  "timestamp_utc": "2026-12-21T07:34:44.857828+00:00",
+  "files_sha256": {
+    "README.md": "26a537b134b7e3714dd68fa7cdd5bb4bede30a94b2730a57670515cf8b144f15",
+    "definitions_and_lemmas.md": "d45b786d6e54ef493ad9c795604014e24705adc897ff4ac81793bc6382b3c55e",
+    "run_experiments.py": "92cce9b7b6cef8ed796d2b81c195959f4b498dd70292f33d88ca5850a69e84d9",
+    "results.json": "1fab40e0be6fd181582cf98bd1fc24af0f3a10f67bcdb90e300a34f79b6c8016",
+    "environment.json": "7dbfb4c387b60eab06141b721b959b1ceeec3a72fe227c354d71857959a1aee4",
+    "audit_refutation.py": "f4d44af8b09d117b269716badc00514017485a2a325684f8efec8478383aff49",
+    "audit_r2_results.json": "e62cb2e7812f71e6852adf50419d5c312756bf4bd638748e4f3f08395595644f"
+  }
+}

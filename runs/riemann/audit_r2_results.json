@@ -1,0 +1,62 @@
+{
+  "audit_1_xi_integral_and_singularity": {
+    "integral_checks": [
+      {
+        "s": "0.5",
+        "xi_direct": "0.49712077818831411",
+        "xi_integral": "0.49712077818831411",
+        "abs_diff": "0.0"
+      },
+      {
+        "s": "2.0",
+        "xi_direct": "0.523598775598298873",
+        "xi_integral": "0.523598775598298873",
+        "abs_diff": "0.0"
+      },
+      {
+        "s": "(0.5 + 5.0j)",
+        "xi_direct": "(0.275549997344204192 - 2.31146250049780531e-37j)",
+        "xi_integral": "(0.275549997344204192 + 0.0j)",
+        "abs_diff": "2.31146e-37"
+      }
+    ],
+    "xi_func_at_s1_bug": "raised ValueError: zeta(1) pole"
+  },
+  "audit_2_branch_cut_on_circles": [
+    {
+      "radius": "0.25",
+      "min_Re_2xi": "0.9963110325",
+      "min_abs_2xi": "0.9963110325",
+      "max_abs_arg_radians": "0.007614006734",
+      "strictly_in_right_half_plane": true
+    },
+    {
+      "radius": "0.45",
+      "min_Re_2xi": "0.9934312716",
+      "min_abs_2xi": "0.9934586927",
+      "max_abs_arg_radians": "0.02343671924",
+      "strictly_in_right_half_plane": true
+    },
+    {
+      "radius": "0.50",
+      "min_Re_2xi": "0.9919634352",
+      "min_abs_2xi": "0.9920150871",
+      "max_abs_arg_radians": "0.03112703431",
+      "strictly_in_right_half_plane": true
+    }
+  ],
+  "audit_3_interval_arithmetic_zeros": {
+    "mp_iv_zeta_available": false,
+    "error": "AttributeError: 'ivmpc' object has no attribute '_mpi_'",
+    "note": "mpmath.iv does not implement complex zeta; true interval certification requires ARB/FLINT (not installed in this sandbox)."
+  },
+  "audit_4_phase_effect_experiment_4": {
+    "scenario": "delta=0.05, gamma_0=100",
+    "theta_rad": "-0.009999914168",
+    "oscillation_period_in_n": "628.32392",
+    "n_envelope_R1": 3229113,
+    "cos_at_n_envelope": "0.0072509497",
+    "first_n_ge_env_with_cos_gt_0.5": 3229481,
+    "phase_shift_delta_n": 368
+  }
+}
