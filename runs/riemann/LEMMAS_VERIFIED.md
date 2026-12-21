@@ -5,7 +5,7 @@
 > **بوابة Lean 4.36.0:** `0 sorry`، `0 admit`، `0 native_decide`، `0 bv_decide`، والمسلمات القياسية فقط `{propext, Classical.choice, Quot.sound}`.
 > **الاستخدام:** يُراجع هذا السجل **قبل كل جولة** لإعادة البناء فوق الليّمات المصرّفة ومنع تكرار العوائق المرفوضة.
 
-## 1. الليّمات المصرّفة والمؤكدة في CI (`#1` و`#2`)
+## 1. الليّمات المصرّفة والمؤكدة في CI (`#1` و`#2` و`#3` — `18` ليّما خضراء)
 
 جميع الليّمات التالية نقية في نواة Lean 4.36.0 الخالصة دون `import` أو Mathlib، واجتازت `#print axioms` بنجاح في GitHub Actions CI:
 
@@ -25,17 +25,21 @@
 | 12 | `schur_3x3_quadratic_identity` | `(a b c d e f x y z : Int) : a * quad3 a b c d e f x y z = (a*x + d*y + e*z)^2 + quad2 (a*b - d^2) (a*f - d*e) (a*c - e^2) y z` | `lean/RiemannSylvester3x3.lean` | `CI #2 ✓` (`38dfaab`) | نواة `Int` |
 | 13 | `m3_eq_a_mul_det3` | `(a b c d e f : Int) : (a*b - d^2)*(a*c - e^2) - (a*f - d*e)^2 = a * det3 a b c d e f` | `lean/RiemannSylvester3x3.lean` | `CI #2 ✓` (`38dfaab`) | نواة `Int` |
 | 14 | `sylvester_3x3_pos_def` | `(a b c d e f x y z : Int) (ha : a > 0) (hm2 : a*b - d^2 > 0) (hm3 : m3 > 0) (hne : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) : quad3 a b c d e f x y z > 0` | `lean/RiemannSylvester3x3.lean` | `CI #2 ✓` (`38dfaab`) | `#11` (مضمنة), `#12` |
+| 15 | `cramer_2x2_x` | `(p q r s x y : Int) : (p*s - q*r)*x = s*(p*x + q*y) - q*(r*x + s*y)` | `lean/RiemannCongruencePosDef.lean` | `CI #3 ✓` (`3cfe232`) | نواة `Int` |
+| 16 | `cramer_2x2_y` | `(p q r s x y : Int) : (p*s - q*r)*y = p*(r*x + s*y) - r*(p*x + q*y)` | `lean/RiemannCongruencePosDef.lean` | `CI #3 ✓` (`3cfe232`) | نواة `Int` |
+| 17 | `invertible_2x2_injective_zero` | `(p q r s x y : Int) (hdet : p*s - q*r ≠ 0) (hne : x ≠ 0 ∨ y ≠ 0) : p*x + q*y ≠ 0 ∨ r*x + s*y ≠ 0` | `lean/RiemannCongruencePosDef.lean` | `CI #3 ✓` (`3cfe232`) | `#15`, `#16` |
+| 18 | `congruence_preserves_pos_def_2x2` | `(Q : Int → Int → Int) (hQ : ∀ u v, (u ≠ 0 ∨ v ≠ 0) → Q u v > 0) (p q r s x y : Int) (hdet : p*s - q*r ≠ 0) (hne : x ≠ 0 ∨ y ≠ 0) : Q (p*x + q*y) (r*x + s*y) > 0` | `lean/RiemannCongruencePosDef.lean` | `CI #3 ✓` (`3cfe232`) | `#17` |
 
-## 2. الليّمات المعزولة بانتظار تصريف CI (`R14`)
+## 2. الليّمات المعزولة بانتظار تصريف CI (`R15`)
 
-ملف مستقل جديد `runs/riemann/lean/RiemannCongruencePosDef.lean` (مُستخلَص من تجربة التطابق في `R14`، نواة Lean 4.36.0 الخالصة دون `import` أو Mathlib، `0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` لجميع المبرهنات الأربع؛ بانتظار CI `#3` على `exp/riemann`):
+ملف مستقل جديد `runs/riemann/lean/RiemannIntervalSylvester.lean` (جسر الشهادة الفترية لـ $2\times 2$، نواة Lean 4.36.0 الخالصة دون `import` أو Mathlib، `0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` لجميع المبرهنات الأربع؛ بانتظار CI `#4` على `exp/riemann`):
 
 | # | الاسم | التوقيع الرياضي | الملف | حالة CI | الاعتمادات |
 | :-: | :--- | :--- | :--- | :---: | :--- |
-| 15 | `cramer_2x2_x` | `(p q r s x y : Int) : (p*s - q*r)*x = s*(p*x + q*y) - q*(r*x + s*y)` | `lean/RiemannCongruencePosDef.lean` | `UNCOMPILED_PENDING_CI` | نواة `Int` |
-| 16 | `cramer_2x2_y` | `(p q r s x y : Int) : (p*s - q*r)*y = p*(r*x + s*y) - r*(p*x + q*y)` | `lean/RiemannCongruencePosDef.lean` | `UNCOMPILED_PENDING_CI` | نواة `Int` |
-| 17 | `invertible_2x2_injective_zero` | `(p q r s x y : Int) (hdet : p*s - q*r ≠ 0) (hne : x ≠ 0 ∨ y ≠ 0) : p*x + q*y ≠ 0 ∨ r*x + s*y ≠ 0` | `lean/RiemannCongruencePosDef.lean` | `UNCOMPILED_PENDING_CI` | `#15`, `#16` |
-| 18 | `congruence_preserves_pos_def_2x2` | `(Q : Int → Int → Int) (hQ : ∀ u v, (u ≠ 0 ∨ v ≠ 0) → Q u v > 0) (p q r s x y : Int) (hdet : p*s - q*r ≠ 0) (hne : x ≠ 0 ∨ y ≠ 0) : Q (p*x + q*y) (r*x + s*y) > 0` | `lean/RiemannCongruencePosDef.lean` | `UNCOMPILED_PENDING_CI` | `#17` |
+| 19 | `int_sq_le_sq_of_abs_le` | `(b B : Int) (hlo : -B ≤ b) (hhi : b ≤ B) : b * b ≤ B * B` | `lean/RiemannIntervalSylvester.lean` | `UNCOMPILED_PENDING_CI` | نواة `Int` |
+| 20 | `int_mul_le_mul_of_nonneg` | `(a_lo a c_lo c : Int) (ha0 : a_lo ≥ 0) (hc0 : c_lo ≥ 0) (ha : a_lo ≤ a) (hc : c_lo ≤ c) : a_lo * c_lo ≤ a * c` | `lean/RiemannIntervalSylvester.lean` | `UNCOMPILED_PENDING_CI` | نواة `Int` |
+| 21 | `interval_det2_pos` | `(a_lo a b B c_lo c : Int) ... (hdet_lo : a_lo * c_lo - B * B > 0) : a * c - b * b > 0` | `lean/RiemannIntervalSylvester.lean` | `UNCOMPILED_PENDING_CI` | `#19`, `#20` |
+| 22 | `interval_sylvester_2x2_pos_def` | `(a_lo a b B c_lo c x y : Int) ... (hdet_lo : a_lo * c_lo - B * B > 0) (hne : x ≠ 0 ∨ y ≠ 0) : a*x^2 + 2*b*x*y + c*y^2 > 0` | `lean/RiemannIntervalSylvester.lean` | `UNCOMPILED_PENDING_CI` | `#11` (مضمنة), `#21` |
 
 ## 3. العوائق والمسارات المرفوضة (لا تُكرَّر)
 
@@ -45,5 +49,6 @@
 - **التخميد الحدّي المفرط $C^3$ ($\cos^4$) عند $c=53$ (`R11`):** يضاعف $\kappa$ بـ `12.6732×` مقارنةً بـ $C^1$ Hann لتضييق الدعم الفعّال.
 - **النافذة المستطيلة $C^{-1}$ بلا تخميد عند $c=53$ (`R12`):** تضاعف $\kappa$ بـ `112.316×` مقارنةً بـ $C^1$ Hann لتضخّم $\lambda_{\max}$، وتتطلب مشتقة يمنى غير صفرية $g'_{jk}(0^+)=-(-1)^{j+k}$.
 - **النافذة الجيبية $C^0$ ($\cos^1$) عند $c=53$ (`R13`):** تظل أسوأ من $C^1$ Hann بـ `17.6814×` ($\kappa = 9.66607\times 10^{18}$ مقابل `5.4668e+17`)، ما يؤكد أن $C^1$ Hann هو القاع الأمثل على المنحنى الرباعي ($C^{-1} \to C^0 \to C^1 \to C^3$).
-- **إعادة التعامُد $L^2([-L,L])$ (Gram–Schmidt / Cholesky) لخفض $\kappa$ عند $N=8$ (`R14` — مُدحَض):** مصفوفة غرام $G$ الخماسية القطر جيدة التكييف أصلًا ($\kappa_2(G)=995.47$ عند $N=6$ و`2994.14` عند $N=8$، وتنمو جبريًا فقط كـ $\Theta(N^4)$)، وإعادة التعامُد رفعت $\kappa$ إلى `1.20696e+27` (`88.59×` أسوأ عند $N=8$ و`326.85×` عند $N=6$)؛ ما يثبت عبر حصر أوستروفسكي أن التلاشي الطيفي الفائق (`10^-29`) **جوهري** لمؤثر فايل المتراص على $[-L, L]$ وليس بسبب تداخل الأساس.
+- **إعادة التعامُد $L^2([-L,L])$ (Gram–Schmidt / Cholesky) لخفض $\kappa$ عند $N=8$ (`R14` — مُدحَض):** مصفوفة غرام $G$ جيدة التكييف ($\kappa_2(G)=995.47$ عند $N=6$ و`2994.14` عند $N=8$)، وإعادة التعامُد رفعت $\kappa$ إلى `1.20696e+27` (`88.59×` أسوأ)؛ التلاشي الطيفي جوهري لمؤثر فايل المتراص.
+- **التكامل الفترِي منخفض الرتبة ($O(\delta)$ ريمان + $O(\delta^2)$ نقطة وسطى) في `mpmath.iv` عند $c=53$ (`R15`):** رغم الاحتواء الصحيح 100% لقيم `mp.quad` المرجعية وتقليص العرض `200×` بنقل `x_cut` من `0.01` إلى `0.5`، بقي عرض الفترة `0.352`–`3.45` (أكبر بكثير من `det_1 ~ 7.88e-7` و`det_2 ~ 3.77e-16`)؛ يجب استبداله بالتكامل التحليلي المغلق بالمتسلسلة الهندسية $\sum e^{-2nx}$ على $[0.5, 2L]$ ومتسلسلة برنولي على $[0, 0.5]$ لخفض العرض دون `10^-30`.
 - **دقة `dps=15` لحساب معاملات لي $\lambda_n$ (`R2`) وفحص الشبكة الخشنة لأزواج ليهمر `#6709/#6710` (`R2`):** فشل عددي كارثي؛ يلزم `dps >= 80` لـ $\lambda_n$ وفحص فترِي معتمد (ARB/FLINT) لا مجرد شبكة.
