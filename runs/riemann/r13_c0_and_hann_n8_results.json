@@ -1,0 +1,63 @@
+{
+  "run_id": "riemann-r13-20261221",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T18:52:49.441964+00:00",
+  "total_elapsed_seconds": 173.109,
+  "cutoff_c": 53,
+  "prime_powers_count": 23,
+  "L": "1.98514595678",
+  "track1_c0_cos1_N6": {
+    "elapsed_seconds": 33.166,
+    "N": 6,
+    "dps_base": 50,
+    "lambda_min": "9.3413741e-22",
+    "lambda_max": "0.0090294422",
+    "trace_W": "0.0090932428",
+    "kappa": "9.66607e+18",
+    "ratio_c0_over_c1_hann": "17.6814",
+    "c0_beats_c1_hann": false,
+    "all_6_sylvester_minors_positive": true,
+    "sylvester_minors": [
+      "0.00060062",
+      "4.37239e-11",
+      "5.13597e-21",
+      "4.12661e-33",
+      "6.48565e-47",
+      "2.4267e-62"
+    ],
+    "quadrature_frobenius_diff": "4.29277e-48",
+    "weyl_stability_margin_ratio": "2.17607e+26"
+  },
+  "track2_c1_hann_N8": {
+    "elapsed_seconds": 139.942,
+    "N": 8,
+    "dps_base": 65,
+    "dps_refined": 70,
+    "lambda_min": "1.0369793e-28",
+    "lambda_max": "0.001412763",
+    "trace_W": "0.0014186899",
+    "kappa": "1.36238e+25",
+    "kappa_growth_N6_to_N8": "2.4921e+7",
+    "lambda_min_drop_N6_to_N8": "394717.0",
+    "all_8_sylvester_minors_positive": true,
+    "sylvester_minors": [
+      "7.88398e-7",
+      "3.76789e-16",
+      "1.41858e-27",
+      "4.27427e-41",
+      "2.78466e-56",
+      "7.13529e-73",
+      "1.16045e-90",
+      "4.65876e-109"
+    ],
+    "quadrature_frobenius_diff": "3.23356e-54",
+    "weyl_stability_margin_ratio": "3.20692e+25"
+  },
+  "four_point_kappa_curve_c53_N6": {
+    "c_minus1_rect": "6.14008e+19",
+    "c0_cos1": "9.66607e+18",
+    "c1_hann_cos2": "5.4668e+17",
+    "c3_cos4": "6.92818e+18"
+  },
+  "adversarial_finding": "4-point boundary-regularity sweep at c=53 (N=6, 23 prime powers): C^{-1} rect kappa=6.14008e+19, C^0 cos^1 kappa=9.66607e+18, C^1 Hann kappa=5.4668e+17, C^3 cos^4 kappa=6.92818e+18 (ratio C^0/C^1 = 17.6814x; C^1 Hann REMAINS OPTIMAL). Dimension scaling for C^1 Hann at c=53 (N=6 -> N=8, dps=65): lambda_min drops from 4.09313e-23 to 1.03698e-28 (factor 3.9472e+5x), kappa rises to 1.36238e+25 (2.4921e+7x worse), all 8 Sylvester minors positive=True, Weyl quadrature margin=3.2069e+25x. Caveat: mp.quad is not ARB-certified and finite-N positivity never proves RH."
+}
