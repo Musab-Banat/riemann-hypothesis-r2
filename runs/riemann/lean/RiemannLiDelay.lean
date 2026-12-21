@@ -34,7 +34,23 @@ theorem li_amplification_strict_excess (h d g : Int) (hh : h > 0) (hd : d > 0) :
   have hid := li_amplification_numerator_identity h d g
   omega
 
+/-- Invariance of the squared modulus under complex conjugation g ↦ -g. -/
+theorem li_modulus_conjugation_invariant (x g : Int) :
+    x * x + (-g) * (-g) = x * x + g * g := by
+  rw [Int.neg_mul_neg]
+
+/-- Monotonicity of the excess term 4 * h * d in the off-line shift d (for h > 0). -/
+theorem li_excess_monotone_in_delta (h d1 d2 : Int) (hh : h > 0) (hd : d1 < d2) :
+    4 * h * d1 < 4 * h * d2 := by
+  have h1 : 4 * h > 0 := by omega
+  have hdiff : d2 - d1 > 0 := by omega
+  have hmul : (4 * h) * (d2 - d1) > 0 := Int.mul_pos h1 hdiff
+  rw [Int.mul_sub] at hmul
+  omega
+
 #print axioms li_amplification_numerator_identity
 #print axioms li_amplification_strict_excess
+#print axioms li_modulus_conjugation_invariant
+#print axioms li_excess_monotone_in_delta
 
 end RiemannLiDelay
