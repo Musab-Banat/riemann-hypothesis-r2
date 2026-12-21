@@ -7,15 +7,14 @@
 
   Formalizes:
   1. Pure algebraic core of Lemma 1 (Quantitative Detection Delay in Li's Criterion).
-  2. Elementary theta-tail exponent lower bound n^2 >= 1 + 3*(n - 1) for all n >= 1,
-     supporting the R5 closed-form Jacobi theta bound psi(x) <= exp(-pi*x)/(1 - exp(-3*pi)).
+  2. Elementary theta-tail exponent lower bound n^2 >= 1 + 3*(n - 1) for all n >= 1.
+  3. Integer-scaled Weyl eigenvalue perturbation positivity criterion (used in R4-R6 Gram audits).
 -/
 
 namespace RiemannLiDelay
 
 /-- Pure algebraic identity underlying Lemma 1:
-    (h + d)^2 + g^2 = ((h - d)^2 + g^2) + 4 * h * d.
-    Expanded via distributivity into linear combinations of (h*h, h*d, d*d, g*g) before `omega`. -/
+    (h + d)^2 + g^2 = ((h - d)^2 + g^2) + 4 * h * d. -/
 theorem li_amplification_numerator_identity (h d g : Int) :
     (h + d) * (h + d) + g * g = ((h - d) * (h - d) + g * g) + 4 * h * d := by
   have hL : (h + d) * (h + d) = h * h + h * d + (d * h + d * d) := by
@@ -68,11 +67,21 @@ theorem nat_sq_ge_linear_theta_bound (n : Nat) (hn : n ≥ 1) :
   rw [hsub]
   exact nat_succ_sq_ge_linear_theta (n - 1)
 
+/-- Integer-scaled Weyl eigenvalue perturbation positivity criterion:
+    If the computed minimum eigenvalue `lam_approx` strictly exceeds the perturbation bound `err_bound`,
+    and `exact` differs from `lam_approx` by at most `err_bound`, then `exact > 0`. -/
+theorem weyl_perturbation_positivity (lam_approx lam_exact err_bound : Int)
+    (h_above : lam_approx > err_bound)
+    (h_diff_lo : lam_approx - lam_exact ≤ err_bound) :
+    lam_exact > 0 := by
+  omega
+
 #print axioms li_amplification_numerator_identity
 #print axioms li_amplification_strict_excess
 #print axioms li_modulus_conjugation_invariant
 #print axioms li_excess_monotone_in_delta
 #print axioms nat_succ_sq_ge_linear_theta
 #print axioms nat_sq_ge_linear_theta_bound
+#print axioms weyl_perturbation_positivity
 
 end RiemannLiDelay
