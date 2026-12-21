@@ -5,8 +5,10 @@
   Axiom Hygiene: 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `bv_decide`.
   Standard axioms only: {propext, Classical.choice, Quot.sound}.
 
-  Formalizes the pure algebraic core of Lemma 1 (Quantitative Detection Delay in Li's Criterion)
-  in exact integer arithmetic without external Mathlib dependencies.
+  Formalizes:
+  1. Pure algebraic core of Lemma 1 (Quantitative Detection Delay in Li's Criterion).
+  2. Elementary theta-tail exponent lower bound n^2 >= 1 + 3*(n - 1) for all n >= 1,
+     supporting the R5 closed-form Jacobi theta bound psi(x) <= exp(-pi*x)/(1 - exp(-3*pi)).
 -/
 
 namespace RiemannLiDelay
@@ -48,9 +50,29 @@ theorem li_excess_monotone_in_delta (h d1 d2 : Int) (hh : h > 0) (hd : d1 < d2) 
   rw [Int.mul_sub] at hmul
   omega
 
+/-- Auxiliary induction lemma: (k + 1)^2 >= 1 + 3 * k for all k : Nat. -/
+theorem nat_succ_sq_ge_linear_theta (k : Nat) :
+    (k + 1) * (k + 1) ≥ 1 + 3 * k := by
+  induction k with
+  | zero => omega
+  | succ m ih =>
+    have hexp : (m + 1 + 1) * (m + 1 + 1) = (m + 1) * (m + 1) + (m + 1) + (m + 1) + 1 := by
+      rw [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul, Nat.add_assoc]
+      omega
+    omega
+
+/-- Theta-tail exponent lower bound for all n >= 1: n^2 >= 1 + 3 * (n - 1). -/
+theorem nat_sq_ge_linear_theta_bound (n : Nat) (hn : n ≥ 1) :
+    n * n ≥ 1 + 3 * (n - 1) := by
+  have hsub : n = (n - 1) + 1 := by omega
+  rw [hsub]
+  exact nat_succ_sq_ge_linear_theta (n - 1)
+
 #print axioms li_amplification_numerator_identity
 #print axioms li_amplification_strict_excess
 #print axioms li_modulus_conjugation_invariant
 #print axioms li_excess_monotone_in_delta
+#print axioms nat_succ_sq_ge_linear_theta
+#print axioms nat_sq_ge_linear_theta_bound
 
 end RiemannLiDelay
