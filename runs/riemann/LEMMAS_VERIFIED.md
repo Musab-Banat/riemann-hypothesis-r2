@@ -5,9 +5,9 @@
 > **بوابة Lean 4.36.0:** `0 sorry`، `0 admit`، `0 native_decide`، `0 bv_decide`، والمسلمات القياسية فقط `{propext, Classical.choice, Quot.sound}`.
 > **الاستخدام:** يُراجع هذا السجل **قبل كل جولة** لإعادة البناء فوق الليّمات المصرّفة ومنع تكرار العوائق المرفوضة.
 
-## 1. الليّمات المصرّفة والمؤكدة في CI (`#1` — الرمز `a8672db`)
+## 1. الليّمات المصرّفة والمؤكدة في CI (`#1` و`#2`)
 
-جميع الليّمات التالية تقع في `runs/riemann/lean/RiemannLiDelay.lean` (نواة Lean 4.36.0 الخالصة دون `import` أو Mathlib)، واجتازت `#print axioms` بنجاح في GitHub Actions CI `#1` (`a8672db`):
+جميع الليّمات التالية نقية في نواة Lean 4.36.0 الخالصة دون `import` أو Mathlib، واجتازت `#print axioms` بنجاح في GitHub Actions CI:
 
 | # | الاسم | التوقيع الرياضي | الملف | حالة CI | الاعتمادات |
 | :-: | :--- | :--- | :--- | :---: | :--- |
@@ -22,16 +22,20 @@
 | 9 | `int_sq_pos` | `(t : Int) (ht : t ≠ 0) : t * t > 0` | `lean/RiemannLiDelay.lean` | `CI #1 ✓` (`a8672db`) | نواة `Int` |
 | 10 | `sylvester_2x2_quadratic_identity` | `(a b c x y : Int) : a * (a*x^2 + 2*b*x*y + c*y^2) = (a*x + b*y)^2 + (a*c - b^2)*y^2` | `lean/RiemannLiDelay.lean` | `CI #1 ✓` (`a8672db`) | نواة `Int` |
 | 11 | `sylvester_2x2_pos_def` | `(a b c x y : Int) (ha : a > 0) (hdet : a*c - b^2 > 0) (hne : x ≠ 0 ∨ y ≠ 0) : a*x^2 + 2*b*x*y + c*y^2 > 0` | `lean/RiemannLiDelay.lean` | `CI #1 ✓` (`a8672db`) | `#8`, `#9`, `#10` |
+| 12 | `schur_3x3_quadratic_identity` | `(a b c d e f x y z : Int) : a * quad3 a b c d e f x y z = (a*x + d*y + e*z)^2 + quad2 (a*b - d^2) (a*f - d*e) (a*c - e^2) y z` | `lean/RiemannSylvester3x3.lean` | `CI #2 ✓` (`38dfaab`) | نواة `Int` |
+| 13 | `m3_eq_a_mul_det3` | `(a b c d e f : Int) : (a*b - d^2)*(a*c - e^2) - (a*f - d*e)^2 = a * det3 a b c d e f` | `lean/RiemannSylvester3x3.lean` | `CI #2 ✓` (`38dfaab`) | نواة `Int` |
+| 14 | `sylvester_3x3_pos_def` | `(a b c d e f x y z : Int) (ha : a > 0) (hm2 : a*b - d^2 > 0) (hm3 : m3 > 0) (hne : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) : quad3 a b c d e f x y z > 0` | `lean/RiemannSylvester3x3.lean` | `CI #2 ✓` (`38dfaab`) | `#11` (مضمنة), `#12` |
 
-## 2. الليّمات المعزولة بانتظار تصريف CI (`R13`)
+## 2. الليّمات المعزولة بانتظار تصريف CI (`R14`)
 
-ملف مستقل جديد `runs/riemann/lean/RiemannSylvester3x3.lean` (نواة Lean 4.36.0 الخالصة دون `import` أو Mathlib، `0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` لجميع المبرهنات السبع؛ بانتظار CI `#2` على `exp/riemann`):
+ملف مستقل جديد `runs/riemann/lean/RiemannCongruencePosDef.lean` (مُستخلَص من تجربة التطابق في `R14`، نواة Lean 4.36.0 الخالصة دون `import` أو Mathlib، `0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` لجميع المبرهنات الأربع؛ بانتظار CI `#3` على `exp/riemann`):
 
 | # | الاسم | التوقيع الرياضي | الملف | حالة CI | الاعتمادات |
 | :-: | :--- | :--- | :--- | :---: | :--- |
-| 12 | `schur_3x3_quadratic_identity` | `(a b c d e f x y z : Int) : a * quad3 a b c d e f x y z = (a*x + d*y + e*z)^2 + quad2 (a*b - d^2) (a*f - d*e) (a*c - e^2) y z` | `lean/RiemannSylvester3x3.lean` | `UNCOMPILED_PENDING_CI` | نواة `Int` |
-| 13 | `m3_eq_a_mul_det3` | `(a b c d e f : Int) : (a*b - d^2)*(a*c - e^2) - (a*f - d*e)^2 = a * det3 a b c d e f` | `lean/RiemannSylvester3x3.lean` | `UNCOMPILED_PENDING_CI` | نواة `Int` |
-| 14 | `sylvester_3x3_pos_def` | `(a b c d e f x y z : Int) (ha : a > 0) (hm2 : a*b - d^2 > 0) (hm3 : m3 > 0) (hne : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) : quad3 a b c d e f x y z > 0` | `lean/RiemannSylvester3x3.lean` | `UNCOMPILED_PENDING_CI` | `#11` (مضمنة), `#12` |
+| 15 | `cramer_2x2_x` | `(p q r s x y : Int) : (p*s - q*r)*x = s*(p*x + q*y) - q*(r*x + s*y)` | `lean/RiemannCongruencePosDef.lean` | `UNCOMPILED_PENDING_CI` | نواة `Int` |
+| 16 | `cramer_2x2_y` | `(p q r s x y : Int) : (p*s - q*r)*y = p*(r*x + s*y) - r*(p*x + q*y)` | `lean/RiemannCongruencePosDef.lean` | `UNCOMPILED_PENDING_CI` | نواة `Int` |
+| 17 | `invertible_2x2_injective_zero` | `(p q r s x y : Int) (hdet : p*s - q*r ≠ 0) (hne : x ≠ 0 ∨ y ≠ 0) : p*x + q*y ≠ 0 ∨ r*x + s*y ≠ 0` | `lean/RiemannCongruencePosDef.lean` | `UNCOMPILED_PENDING_CI` | `#15`, `#16` |
+| 18 | `congruence_preserves_pos_def_2x2` | `(Q : Int → Int → Int) (hQ : ∀ u v, (u ≠ 0 ∨ v ≠ 0) → Q u v > 0) (p q r s x y : Int) (hdet : p*s - q*r ≠ 0) (hne : x ≠ 0 ∨ y ≠ 0) : Q (p*x + q*y) (r*x + s*y) > 0` | `lean/RiemannCongruencePosDef.lean` | `UNCOMPILED_PENDING_CI` | `#17` |
 
 ## 3. العوائق والمسارات المرفوضة (لا تُكرَّر)
 
@@ -41,5 +45,5 @@
 - **التخميد الحدّي المفرط $C^3$ ($\cos^4$) عند $c=53$ (`R11`):** يضاعف $\kappa$ بـ `12.6732×` مقارنةً بـ $C^1$ Hann لتضييق الدعم الفعّال.
 - **النافذة المستطيلة $C^{-1}$ بلا تخميد عند $c=53$ (`R12`):** تضاعف $\kappa$ بـ `112.316×` مقارنةً بـ $C^1$ Hann لتضخّم $\lambda_{\max}$، وتتطلب مشتقة يمنى غير صفرية $g'_{jk}(0^+)=-(-1)^{j+k}$.
 - **النافذة الجيبية $C^0$ ($\cos^1$) عند $c=53$ (`R13`):** تظل أسوأ من $C^1$ Hann بـ `17.6814×` ($\kappa = 9.66607\times 10^{18}$ مقابل `5.4668e+17`)، ما يؤكد أن $C^1$ Hann هو القاع الأمثل على المنحنى الرباعي ($C^{-1} \to C^0 \to C^1 \to C^3$).
-- **توسيع البعد $N=6 \to N=8$ بأساس $C^1$ Hann عند $c=53$ (`R13`):** ينفجر معامل التكييف بـ `2.4921e+7×` (من `5.47e17` إلى `1.36e25`) وتهبط $\lambda_{\min}$ بـ `3.95e5×`؛ لا جدوى من رفع $N$ عند $c$ ثابت دون إعادة تعامُد (مثل Gram–Schmidt أو Prolate Spheroidal).
+- **إعادة التعامُد $L^2([-L,L])$ (Gram–Schmidt / Cholesky) لخفض $\kappa$ عند $N=8$ (`R14` — مُدحَض):** مصفوفة غرام $G$ الخماسية القطر جيدة التكييف أصلًا ($\kappa_2(G)=995.47$ عند $N=6$ و`2994.14` عند $N=8$، وتنمو جبريًا فقط كـ $\Theta(N^4)$)، وإعادة التعامُد رفعت $\kappa$ إلى `1.20696e+27` (`88.59×` أسوأ عند $N=8$ و`326.85×` عند $N=6$)؛ ما يثبت عبر حصر أوستروفسكي أن التلاشي الطيفي الفائق (`10^-29`) **جوهري** لمؤثر فايل المتراص على $[-L, L]$ وليس بسبب تداخل الأساس.
 - **دقة `dps=15` لحساب معاملات لي $\lambda_n$ (`R2`) وفحص الشبكة الخشنة لأزواج ليهمر `#6709/#6710` (`R2`):** فشل عددي كارثي؛ يلزم `dps >= 80` لـ $\lambda_n$ وفحص فترِي معتمد (ARB/FLINT) لا مجرد شبكة.

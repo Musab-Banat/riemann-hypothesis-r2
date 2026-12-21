@@ -1,0 +1,57 @@
+{
+  "run_id": "riemann-r14-20261221",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T19:11:44.825838+00:00",
+  "elapsed_seconds": 42.475,
+  "cutoff_c": 53,
+  "dps": 65,
+  "prime_powers_count": 23,
+  "L": "1.98514595678",
+  "N6_analysis": {
+    "N": 6,
+    "l2_gram_G": {
+      "lambda_min_G": "0.0096969044",
+      "lambda_max_G": "9.6529746",
+      "kappa_G": "995.47",
+      "cholesky_recon_err_frob": "6.818e-66"
+    },
+    "raw_weil_W": {
+      "lambda_min": "4.0931334e-23",
+      "lambda_max": "2.2376332e-5",
+      "kappa_W": "5.4668e+17"
+    },
+    "orthonormalized_weil_W_tilde": {
+      "lambda_min": "4.6470939e-24",
+      "lambda_max": "0.000830359",
+      "kappa_W_tilde": "1.78684e+20",
+      "all_sylvester_minors_positive": true,
+      "min_sylvester_minor": "9.18361e-73"
+    },
+    "kappa_ratio_W_tilde_over_W": "326.852",
+    "kappa_improvement_factor": "0.00305949"
+  },
+  "N8_analysis": {
+    "N": 8,
+    "l2_gram_G": {
+      "lambda_min_G": "0.0032250281",
+      "lambda_max_G": "9.6561802",
+      "kappa_G": "2994.14",
+      "cholesky_recon_err_frob": "6.87e-66"
+    },
+    "raw_weil_W": {
+      "lambda_min": "1.0369793e-28",
+      "lambda_max": "0.001412763",
+      "kappa_W": "1.36238e+25"
+    },
+    "orthonormalized_weil_W_tilde": {
+      "lambda_min": "1.1828699e-29",
+      "lambda_max": "0.014276741",
+      "kappa_W_tilde": "1.20696e+27",
+      "all_sylvester_minors_positive": true,
+      "min_sylvester_minor": "1.86167e-108"
+    },
+    "kappa_ratio_W_tilde_over_W": "88.5917",
+    "kappa_improvement_factor": "0.0112877"
+  },
+  "adversarial_finding": "L^2([-L, L]) Gram-Schmidt orthonormalization diagnostic at c=53 (N=8, dps=65, 23 prime powers): The L^2 basis Gram matrix G is well-conditioned (kappa(G) = 2994.1 at N=8, 995.47 at N=6). Orthonormalizing W -> W_tilde = L_chol^{-1} W L_chol^{-T} changes kappa at N=8 only from 1.36238e+25 to 1.20696e+27 (factor 0.011288x), FALSIFYING the hypothesis that basis overlap caused the 10^25 blowup: the super-exponential spectral decay (lambda_min ~ 10^-29) is INTRINSIC to the compactly supported Weil quadratic form on [-L, L]. All 8 Sylvester minors of W_tilde remain strictly positive, confirming congruence invariance of positivity, but mp.quad is not ARB-certified and finite-N positivity never proves RH."
+}
