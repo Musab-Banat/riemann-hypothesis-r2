@@ -9,7 +9,7 @@
   1. Pure algebraic core of Lemma 1 (Quantitative Detection Delay in Li's Criterion).
   2. Elementary theta-tail exponent lower bound n^2 >= 1 + 3*(n - 1) for all n >= 1.
   3. Integer-scaled Weyl eigenvalue perturbation positivity criterion.
-  4. Exact 2x2 Sylvester positive-definiteness criterion for integer-scaled Weil Gram submatrices.
+  4. Complete 2x2 Sylvester positive-definiteness theorem for integer-scaled Weil Gram submatrices.
 -/
 
 namespace RiemannLiDelay
@@ -75,13 +75,21 @@ theorem weyl_perturbation_positivity (lam_approx lam_exact err_bound : Int)
     lam_exact > 0 := by
   omega
 
-/-- Auxiliary lemma: every integer square is non-negative, and strictly positive if nonzero. -/
+/-- Every integer square is non-negative. -/
 theorem int_sq_nonneg (t : Int) : t * t ≥ 0 := by
   by_cases h : t ≥ 0
   · exact Int.mul_nonneg h h
   · have hneg : -t ≥ 0 := by omega
     rw [← Int.neg_mul_neg]
     exact Int.mul_nonneg hneg hneg
+
+/-- Every nonzero integer has strictly positive square. -/
+theorem int_sq_pos (t : Int) (ht : t ≠ 0) : t * t > 0 := by
+  by_cases h : t > 0
+  · exact Int.mul_pos h h
+  · have hneg : -t > 0 := by omega
+    rw [← Int.neg_mul_neg]
+    exact Int.mul_pos hneg hneg
 
 /-- Completing-the-square identity for 2x2 symmetric matrices:
     a * (a*x^2 + 2*b*x*y + c*y^2) = (a*x + b*y)^2 + (a*c - b^2)*y^2. -/
@@ -112,6 +120,35 @@ theorem sylvester_2x2_quadratic_identity (a b c x y : Int) :
   rw [hL, hR1, hR2]
   omega
 
+/-- Complete 2x2 Sylvester positive-definiteness theorem over Int:
+    If a > 0 and a*c - b^2 > 0, then a*x^2 + 2*b*x*y + c*y^2 > 0 for all (x, y) != (0, 0). -/
+theorem sylvester_2x2_pos_def (a b c x y : Int)
+    (ha : a > 0) (hdet : a * c - b * b > 0) (hne : x ≠ 0 ∨ y ≠ 0) :
+    a * (x * x) + 2 * (b * (x * y)) + c * (y * y) > 0 := by
+  by_cases hy : y = 0
+  · subst hy
+    have hx : x ≠ 0 := by
+      cases hne with
+      | inl h => exact h
+      | inr h => exact False.elim (h rfl)
+    have hx2 : x * x > 0 := int_sq_pos x hx
+    have hax2 : a * (x * x) > 0 := Int.mul_pos ha hx2
+    simp only [Int.mul_zero, Int.add_zero]
+    exact hax2
+  · have hy2 : y * y > 0 := int_sq_pos y hy
+    have hterm2 : (a * c - b * b) * (y * y) > 0 := Int.mul_pos hdet hy2
+    have hterm1 : (a * x + b * y) * (a * x + b * y) ≥ 0 := int_sq_nonneg (a * x + b * y)
+    have haQ : a * (a * (x * x) + 2 * (b * (x * y)) + c * (y * y)) > 0 := by
+      rw [sylvester_2x2_quadratic_identity]
+      omega
+    by_cases hQ : a * (x * x) + 2 * (b * (x * y)) + c * (y * y) > 0
+    · exact hQ
+    · have hnegQ : -(a * (x * x) + 2 * (b * (x * y)) + c * (y * y)) ≥ 0 := by omega
+      have hprod : a * (-(a * (x * x) + 2 * (b * (x * y)) + c * (y * y))) ≥ 0 :=
+        Int.mul_nonneg (by omega) hnegQ
+      rw [Int.mul_neg] at hprod
+      omega
+
 #print axioms li_amplification_numerator_identity
 #print axioms li_amplification_strict_excess
 #print axioms li_modulus_conjugation_invariant
@@ -120,6 +157,8 @@ theorem sylvester_2x2_quadratic_identity (a b c x y : Int) :
 #print axioms nat_sq_ge_linear_theta_bound
 #print axioms weyl_perturbation_positivity
 #print axioms int_sq_nonneg
+#print axioms int_sq_pos
 #print axioms sylvester_2x2_quadratic_identity
+#print axioms sylvester_2x2_pos_def
 
 end RiemannLiDelay
