@@ -1,0 +1,68 @@
+{
+  "run_id": "riemann-r8-20261221",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T13:08:08.426650+00:00",
+  "elapsed_seconds": 87.378,
+  "matrix_size_N": 6,
+  "multi_window_sweep": [
+    {
+      "cutoff_c": 13,
+      "window_L": "1.28247467873",
+      "prime_powers_count": 8,
+      "lambda_min": "3.5248134652801e-18",
+      "lambda_max": "1.4932282108163",
+      "condition_number_kappa": "4.2363326e+17",
+      "all_positive": true,
+      "eigenvalues": [
+        "3.52481346528e-18",
+        "1.8921365604e-13",
+        "6.49106152084e-10",
+        "6.39500712601e-7",
+        "9.77111081176e-5",
+        "1.49322821082"
+      ]
+    },
+    {
+      "cutoff_c": 29,
+      "window_L": "1.68364791499",
+      "prime_powers_count": 15,
+      "lambda_min": "2.3121179605993e-21",
+      "lambda_max": "0.0030883159118819",
+      "condition_number_kappa": "1.3357086e+18",
+      "all_positive": true,
+      "eigenvalues": [
+        "2.3121179606e-21",
+        "4.53941173378e-16",
+        "4.53023214657e-12",
+        "9.72557436159e-9",
+        "4.18062009692e-6",
+        "0.00308831591188"
+      ]
+    },
+    {
+      "cutoff_c": 37,
+      "window_L": "1.80545895632",
+      "prime_powers_count": 18,
+      "lambda_min": "6.4235943148534e-22",
+      "lambda_max": "0.00016861140368483",
+      "condition_number_kappa": "2.6248763e+17",
+      "all_positive": true,
+      "eigenvalues": [
+        "6.42359431485e-22",
+        "8.78033116481e-17",
+        "8.14220530569e-13",
+        "1.62699522011e-9",
+        "1.22834005604e-6",
+        "0.000168611403685"
+      ]
+    }
+  ],
+  "quadrature_refinement_audit_c37": {
+    "panels_4_vs_8_max_entry_diff": "1.00788e-46",
+    "lambda_min_p4": "6.4235943148534e-22",
+    "lambda_min_p8": "6.4235943148534e-22",
+    "lambda_min_abs_diff": "1.78821e-47",
+    "weyl_margin_ratio_lam_min_over_6x_entry_diff": "1.06223e+24"
+  },
+  "honesty_note": "Multi-window positivity for N=6 and c in {13,29,37} is a finite necessary check, NOT a proof of RH; quadrature refinement checks numerical stability but is not an ARB interval proof."
+}
