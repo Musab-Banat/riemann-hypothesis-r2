@@ -1,0 +1,45 @@
+{
+  "run_id": "riemann-r11-20261221",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T16:20:49.657145+00:00",
+  "elapsed_seconds": 167.133,
+  "cutoff_c": 53,
+  "N": 6,
+  "dps_base": 50,
+  "dps_refined": 55,
+  "prime_powers_count": 23,
+  "L": "1.98514595678",
+  "basis_c1_hann": {
+    "lambda_min": "4.0931334e-23",
+    "lambda_max": "2.2376332e-5",
+    "trace_W": "2.2993268e-5",
+    "kappa": "5.4668e+17",
+    "normalized_gap_lam_min_over_trace": "1.78014e-18",
+    "all_6_sylvester_minors_positive": true
+  },
+  "basis_c3_cos4": {
+    "lambda_min": "1.2258405e-25",
+    "lambda_max": "8.4928415e-7",
+    "trace_W": "8.5011583e-7",
+    "kappa": "6.92818e+18",
+    "normalized_gap_lam_min_over_trace": "1.44197e-19",
+    "all_6_sylvester_minors_positive": true,
+    "sylvester_minors": [
+      "5.80546e-10",
+      "8.89372e-22",
+      "6.32587e-36",
+      "8.31293e-52",
+      "4.41145e-69",
+      "1.11351e-87"
+    ],
+    "quadrature_refinement_audit": {
+      "max_entry_diff_p4_vs_p8": "8.19717e-47",
+      "frobenius_diff": "1.44107e-46",
+      "lambda_min_diff": "2.10868e-47",
+      "weyl_stability_margin_ratio": "8.50645e+20"
+    }
+  },
+  "hypothesis_c3_improves_kappa": false,
+  "kappa_ratio_c3_over_c1": "12.6732",
+  "adversarial_finding": "Scale-invariant comparison at c=53 (N=6, 23 prime powers): C^1 Hann kappa = 5.4668e+17 vs C^3 cos^4 kappa = 6.92818e+18 (ratio C^3/C^1 = 12.6732x). HYPOTHESIS FALSIFIED: the smoother C^3 cos^4 window WORSENED conditioning relative to C^1 Hann because stronger boundary damping narrows effective support and creates stronger near-linear dependence among the higher cosine modes. All 6 Sylvester minors remain positive for both bases, but mp.quad is not ARB-certified and finite-N positivity never proves RH."
+}
