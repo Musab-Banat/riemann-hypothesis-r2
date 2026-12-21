@@ -1,0 +1,26 @@
+name: Riemann Lean 4.36.0 CI
+
+on:
+  push:
+    branches: [exp/riemann]
+    paths: ['runs/riemann/lean/**', '.github/workflows/riemann-ci.yml']
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile & Audit RiemannLiDelay.lean
+        run: |
+          set -euo pipefail
+          OUT="$(lean runs/riemann/lean/RiemannLiDelay.lean 2>&1)"
+          echo "$OUT"
+          if echo "$OUT" | grep -Eq 'sorryAx|ofReduceBool|trustCompiler'; then
+            echo "FAIL: Forbidden axiom detected!" >&2
+            exit 1
+          fi
