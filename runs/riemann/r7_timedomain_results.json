@@ -1,0 +1,49 @@
+{
+  "run_id": "riemann-r7-20261221",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T12:25:06.792979+00:00",
+  "elapsed_seconds": 23.796,
+  "window_L": "1.28247467873",
+  "prime_powers_included": [
+    2,
+    4,
+    8,
+    3,
+    9,
+    5,
+    7,
+    11
+  ],
+  "prime_truncation_error": "0 (exact finite termination)",
+  "infinite_frequency_tail_error": "0 (exact compact time-domain representation on [0, 2L])",
+  "arch_time_00": "-5.183364925647918",
+  "arch_freq_00_t1000": "-5.183364925647948",
+  "freq_vs_time_arch_diff_00": "2.94643e-14",
+  "W_00_time_domain": "2.121887366246725e-5",
+  "N4_eigenvalues_mpmath_eigsy": [
+    "7.2027488836677e-14",
+    "2.7382738683074e-9",
+    "3.9779904567153e-6",
+    "0.00059286786689778"
+  ],
+  "N4_lambda_min": "7.2027488836677e-14",
+  "N6_eigenvalues_mpmath_eigsy": [
+    "3.5248134652801e-18",
+    "1.8921365603964e-13",
+    "6.4910615208382e-10",
+    "6.3950071260139e-7",
+    "9.7711108117558e-5",
+    "1.4932282108163"
+  ],
+  "N6_lambda_min": "3.5248134652801e-18",
+  "N6_all_eigenvalues_positive": true,
+  "sylvester_minors_N6": [
+    "2.12188736625e-5",
+    "1.31658751511e-12",
+    "2.77930283997e-21",
+    "4.65154048371e-31",
+    "7.28854411826e-41",
+    "4.03938733123e-50"
+  ],
+  "honesty_note": "Compact time-domain evaluation eliminates infinite tail truncation, but mp.quad node errors are floating-point (not ARB interval-certified). Positive definiteness for finite N=6 is necessary, NOT sufficient, for RH."
+}
