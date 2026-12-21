@@ -1,0 +1,36 @@
+{
+  "run_id": "riemann-r3-20261221",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T08:11:32.194604+00:00",
+  "alpha": 4.0,
+  "even_hermite_indices": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "matrix_size_N": 4,
+  "max_abs_discrepancy_prime_vs_zero_side": "2.57286e-20",
+  "W_prime_diagonal": [
+    "6.6923985768224e-6",
+    "0.001923208127009",
+    "0.06340660557577",
+    "0.49936651791664"
+  ],
+  "eigenvalues_W_prime_float64": [
+    9.17526166619251e-20,
+    7.80765346146259e-14,
+    2.0451757297678776e-06,
+    0.5647009788421864
+  ],
+  "lambda_min_W_prime": 9.17526166619251e-20,
+  "positive_definite_for_N4": true,
+  "sylvester_leading_principal_minors_mpmath": [
+    "6.69239857682e-6",
+    "5.49158459631e-15",
+    "6.34541629488e-27",
+    "4.95296120171e-44"
+  ],
+  "elapsed_seconds": 60.439,
+  "honesty_note": "Positive definiteness of a finite 4x4 Weil Gram matrix is necessary for RH but does NOT prove RH for all admissible test functions."
+}
