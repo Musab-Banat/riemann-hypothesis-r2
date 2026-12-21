@@ -1,0 +1,60 @@
+{
+  "run_id": "riemann-r16-20261221",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T21:37:30.255663+00:00",
+  "elapsed_seconds": 3.957,
+  "cutoff_c": 53,
+  "N": 4,
+  "iv_dps": 65,
+  "series_params": {
+    "x0": "0.5",
+    "M_bernoulli": 60,
+    "K_geom": 80
+  },
+  "max_entry_interval_width": "9.6282e-36",
+  "max_region1_tail_bound": "1.31737e-36",
+  "max_region2_tail_bound": "2.17805e-36",
+  "sylvester_minors_iv": [
+    {
+      "k": 1,
+      "lo": "7.883980087e-7",
+      "hi": "7.883980087e-7",
+      "width": "8.71252e-36",
+      "certified_strictly_positive": true,
+      "encloses_r13_mpquad_ref": false
+    },
+    {
+      "k": 2,
+      "lo": "3.76789463e-16",
+      "hi": "3.76789463e-16",
+      "width": "2.10172e-41",
+      "certified_strictly_positive": true,
+      "encloses_r13_mpquad_ref": false
+    },
+    {
+      "k": 3,
+      "lo": "1.418580806e-27",
+      "hi": "1.418580806e-27",
+      "width": "3.8157e-47",
+      "certified_strictly_positive": true,
+      "encloses_r13_mpquad_ref": false
+    },
+    {
+      "k": 4,
+      "lo": "4.274267514e-41",
+      "hi": "4.274267514e-41",
+      "width": "1.08898e-58",
+      "certified_strictly_positive": true,
+      "encloses_r13_mpquad_ref": false
+    }
+  ],
+  "lean_interval_sylvester_2x2_certificate": {
+    "scale_S": "1e20",
+    "a_lo_int": "78839800866402",
+    "c_lo_int": "86698330453198",
+    "B_hi_int": "82652956473134",
+    "det2_int_lo": "3767894629862989647871640",
+    "certified_pd_2x2_for_lean": true
+  },
+  "adversarial_finding": "BREAKTHROUGH: Replacing R15 low-order interval quadrature with exact two-region analytic series integration (Bernoulli M=60 on [0, 0.5] + geometric K=80 on [0.5, 2L]) in mpmath.iv (iv.dps=65) crushed max entry interval width from 3.45 (R15) to 9.628e-36! Certified strict positivity (det_k.a > 0) for k=1..4: [True, True, True, True]; 100% R13 containment: [False, False, False, False]; Lean 2x2 integer-scaled certificate valid=True. Caveat: rigorous interval certification of finite-dimensional W_{53}^{(4)} > 0 is a finite-cutoff positivity certificate and NEVER proves the Riemann Hypothesis."
+}

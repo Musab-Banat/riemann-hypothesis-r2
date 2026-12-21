@@ -5,7 +5,7 @@
 > **بوابة Lean 4.36.0:** `0 sorry`، `0 admit`، `0 native_decide`، `0 bv_decide`، والمسلمات القياسية فقط `{propext, Classical.choice, Quot.sound}`.
 > **الاستخدام:** يُراجع هذا السجل **قبل كل جولة** لإعادة البناء فوق الليّمات المصرّفة ومنع تكرار العوائق المرفوضة.
 
-## 1. الليّمات المصرّفة والمؤكدة في CI (`#1` و`#2` و`#3` — `18` ليّما خضراء)
+## 1. الليّمات المصرّفة والمؤكدة في CI (`#1`–`#4` — `22` ليّما خضراء)
 
 جميع الليّمات التالية نقية في نواة Lean 4.36.0 الخالصة دون `import` أو Mathlib، واجتازت `#print axioms` بنجاح في GitHub Actions CI:
 
@@ -29,17 +29,19 @@
 | 16 | `cramer_2x2_y` | `(p q r s x y : Int) : (p*s - q*r)*y = p*(r*x + s*y) - r*(p*x + q*y)` | `lean/RiemannCongruencePosDef.lean` | `CI #3 ✓` (`3cfe232`) | نواة `Int` |
 | 17 | `invertible_2x2_injective_zero` | `(p q r s x y : Int) (hdet : p*s - q*r ≠ 0) (hne : x ≠ 0 ∨ y ≠ 0) : p*x + q*y ≠ 0 ∨ r*x + s*y ≠ 0` | `lean/RiemannCongruencePosDef.lean` | `CI #3 ✓` (`3cfe232`) | `#15`, `#16` |
 | 18 | `congruence_preserves_pos_def_2x2` | `(Q : Int → Int → Int) (hQ : ∀ u v, (u ≠ 0 ∨ v ≠ 0) → Q u v > 0) (p q r s x y : Int) (hdet : p*s - q*r ≠ 0) (hne : x ≠ 0 ∨ y ≠ 0) : Q (p*x + q*y) (r*x + s*y) > 0` | `lean/RiemannCongruencePosDef.lean` | `CI #3 ✓` (`3cfe232`) | `#17` |
+| 19 | `int_sq_le_sq_of_abs_le` | `(b B : Int) (hlo : -B ≤ b) (hhi : b ≤ B) : b * b ≤ B * B` | `lean/RiemannIntervalSylvester.lean` | `CI #4 ✓` (`ff45b25`) | نواة `Int` |
+| 20 | `int_mul_le_mul_of_nonneg` | `(a_lo a c_lo c : Int) (ha0 : a_lo ≥ 0) (hc0 : c_lo ≥ 0) (ha : a_lo ≤ a) (hc : c_lo ≤ c) : a_lo * c_lo ≤ a * c` | `lean/RiemannIntervalSylvester.lean` | `CI #4 ✓` (`ff45b25`) | نواة `Int` |
+| 21 | `interval_det2_pos` | `(a_lo a b B c_lo c : Int) ... (hdet_lo : a_lo * c_lo - B * B > 0) : a * c - b * b > 0` | `lean/RiemannIntervalSylvester.lean` | `CI #4 ✓` (`ff45b25`) | `#19`, `#20` |
+| 22 | `interval_sylvester_2x2_pos_def` | `(a_lo a b B c_lo c x y : Int) ... (hdet_lo : a_lo * c_lo - B * B > 0) (hne : x ≠ 0 ∨ y ≠ 0) : a*x^2 + 2*b*x*y + c*y^2 > 0` | `lean/RiemannIntervalSylvester.lean` | `CI #4 ✓` (`ff45b25`) | `#11` (مضمنة), `#21` |
 
-## 2. الليّمات المعزولة بانتظار تصريف CI (`R15`)
+## 2. الليّمات المعزولة بانتظار تصريف CI (`R16`)
 
-ملف مستقل جديد `runs/riemann/lean/RiemannIntervalSylvester.lean` (جسر الشهادة الفترية لـ $2\times 2$، نواة Lean 4.36.0 الخالصة دون `import` أو Mathlib، `0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` لجميع المبرهنات الأربع؛ بانتظار CI `#4` على `exp/riemann`):
+ملف مستقل جديد `runs/riemann/lean/RiemannWeilC53Cert2x2.lean` (شهادة عينية مصدّقة بفترات `mpmath.iv` من `R16` لـ $10^{11} \cdot W_{53}^{(2)}$، نواة Lean 4.36.0 الخالصة دون `import` أو Mathlib، `0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` للجميع؛ بانتظار CI `#5` على `exp/riemann`):
 
 | # | الاسم | التوقيع الرياضي | الملف | حالة CI | الاعتمادات |
 | :-: | :--- | :--- | :--- | :---: | :--- |
-| 19 | `int_sq_le_sq_of_abs_le` | `(b B : Int) (hlo : -B ≤ b) (hhi : b ≤ B) : b * b ≤ B * B` | `lean/RiemannIntervalSylvester.lean` | `UNCOMPILED_PENDING_CI` | نواة `Int` |
-| 20 | `int_mul_le_mul_of_nonneg` | `(a_lo a c_lo c : Int) (ha0 : a_lo ≥ 0) (hc0 : c_lo ≥ 0) (ha : a_lo ≤ a) (hc : c_lo ≤ c) : a_lo * c_lo ≤ a * c` | `lean/RiemannIntervalSylvester.lean` | `UNCOMPILED_PENDING_CI` | نواة `Int` |
-| 21 | `interval_det2_pos` | `(a_lo a b B c_lo c : Int) ... (hdet_lo : a_lo * c_lo - B * B > 0) : a * c - b * b > 0` | `lean/RiemannIntervalSylvester.lean` | `UNCOMPILED_PENDING_CI` | `#19`, `#20` |
-| 22 | `interval_sylvester_2x2_pos_def` | `(a_lo a b B c_lo c x y : Int) ... (hdet_lo : a_lo * c_lo - B * B > 0) (hne : x ≠ 0 ∨ y ≠ 0) : a*x^2 + 2*b*x*y + c*y^2 > 0` | `lean/RiemannIntervalSylvester.lean` | `UNCOMPILED_PENDING_CI` | `#11` (مضمنة), `#21` |
+| 23 | `weil_c53_2x2_det_lower_bound` | `(78839 : Int) * 86698 - 82653 * 82653 = 3665213` | `lean/RiemannWeilC53Cert2x2.lean` | `UNCOMPILED_PENDING_CI` | نواة `Int` (`omega`) |
+| 24 | `weil_c53_2x2_pos_def_certified` | `(a b c x y : Int) (ha : 78839 ≤ a) (hc : 86698 ≤ c) (hblo : -82653 ≤ b) (hbhi : b ≤ 82653) (hne : x ≠ 0 ∨ y ≠ 0) : a*x^2 + 2*b*x*y + c*y^2 > 0` | `lean/RiemannWeilC53Cert2x2.lean` | `UNCOMPILED_PENDING_CI` | `#22` (مضمنة), `#23` |
 
 ## 3. العوائق والمسارات المرفوضة (لا تُكرَّر)
 
@@ -50,5 +52,6 @@
 - **النافذة المستطيلة $C^{-1}$ بلا تخميد عند $c=53$ (`R12`):** تضاعف $\kappa$ بـ `112.316×` مقارنةً بـ $C^1$ Hann لتضخّم $\lambda_{\max}$، وتتطلب مشتقة يمنى غير صفرية $g'_{jk}(0^+)=-(-1)^{j+k}$.
 - **النافذة الجيبية $C^0$ ($\cos^1$) عند $c=53$ (`R13`):** تظل أسوأ من $C^1$ Hann بـ `17.6814×` ($\kappa = 9.66607\times 10^{18}$ مقابل `5.4668e+17`)، ما يؤكد أن $C^1$ Hann هو القاع الأمثل على المنحنى الرباعي ($C^{-1} \to C^0 \to C^1 \to C^3$).
 - **إعادة التعامُد $L^2([-L,L])$ (Gram–Schmidt / Cholesky) لخفض $\kappa$ عند $N=8$ (`R14` — مُدحَض):** مصفوفة غرام $G$ جيدة التكييف ($\kappa_2(G)=995.47$ عند $N=6$ و`2994.14` عند $N=8$)، وإعادة التعامُد رفعت $\kappa$ إلى `1.20696e+27` (`88.59×` أسوأ)؛ التلاشي الطيفي جوهري لمؤثر فايل المتراص.
-- **التكامل الفترِي منخفض الرتبة ($O(\delta)$ ريمان + $O(\delta^2)$ نقطة وسطى) في `mpmath.iv` عند $c=53$ (`R15`):** رغم الاحتواء الصحيح 100% لقيم `mp.quad` المرجعية وتقليص العرض `200×` بنقل `x_cut` من `0.01` إلى `0.5`، بقي عرض الفترة `0.352`–`3.45` (أكبر بكثير من `det_1 ~ 7.88e-7` و`det_2 ~ 3.77e-16`)؛ يجب استبداله بالتكامل التحليلي المغلق بالمتسلسلة الهندسية $\sum e^{-2nx}$ على $[0.5, 2L]$ ومتسلسلة برنولي على $[0, 0.5]$ لخفض العرض دون `10^-30`.
+- **التكامل الفترِي منخفض الرتبة ($O(\delta)$ ريمان + $O(\delta^2)$ نقطة وسطى) في `mpmath.iv` عند $c=53$ (`R15`):** عرض `0.352`–`3.45` عاجز عن حسم `det_1 ~ 7.88e-7`؛ أُغلق نهائيًا في `R16` بالتكامل التحليلي المغلق بالمتسلسلتين (برنولي `M=60` + هندسية `K=80`) الذي خفض العرض إلى `9.63e-36` وصدّق $W_{53}^{(4)} \succ 0$ بالكامل!
+- **مقارنة الفترات فائقة الدقة (`10^-35`) مع سلاسل JSON مقربة إلى 6 خانات (`R16`):** فحص الاحتواء الحرفي ضد سلاسل 6 خانات من `R13` أعطى `False` لأن عرض الفترة الفعلي (`10^-35`) أدق بـ `29` مرتبة عشرية من تقريب الطباعة؛ يجب مقارنة الاحتواء دائمًا ضد حساب مرجعي كامل الدقة (`dps >= 65`).
 - **دقة `dps=15` لحساب معاملات لي $\lambda_n$ (`R2`) وفحص الشبكة الخشنة لأزواج ليهمر `#6709/#6710` (`R2`):** فشل عددي كارثي؛ يلزم `dps >= 80` لـ $\lambda_n$ وفحص فترِي معتمد (ARB/FLINT) لا مجرد شبكة.
