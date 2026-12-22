@@ -1,0 +1,70 @@
+{
+  "run_id": "riemann-r36-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-22T17:29:45.466558+00:00",
+  "W_16001_C1_Legendre_N10": {
+    "c": 16001,
+    "L": "4.84020325",
+    "prime_powers_count": 1921,
+    "basis": "C1_even_Legendre_P2k_1_minus_t2_sq",
+    "iv_dps": 200,
+    "series_params": {
+      "x0": "0.5",
+      "M_bernoulli": 140,
+      "K_geom": 220
+    },
+    "independent_mpquad_max_err_60dps": "1.0495e-60",
+    "max_entry_width_full_16x16": "7.7891e-85",
+    "timings_seconds": {
+      "exact_poly_convolution": 1.123,
+      "universal_moments": 6.557,
+      "matrix_assembly": 14.84,
+      "total": 22.958
+    },
+    "certifications": {
+      "N4": {
+        "N": 4,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "all_midpoints_contained": true,
+        "det_N_lo": "4.37563099e-43",
+        "det_N_width": "3.0846e-120",
+        "D_N_lo": "2.947853624e-14",
+        "D_N_width": "4.2074e-91",
+        "lambda_min": "2.02979347e-16",
+        "lambda_max": "1.194126634e-7",
+        "kappa_2": "588299574.0",
+        "cert_seconds": 0.01
+      },
+      "N8": {
+        "N": 8,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "all_midpoints_contained": true,
+        "det_N_lo": "6.853218537e-113",
+        "det_N_width": "3.0951e-174",
+        "D_N_lo": "5.465893872e-20",
+        "D_N_width": "1.6058e-80",
+        "lambda_min": "1.463252109e-26",
+        "lambda_max": "1.479620387e-6",
+        "kappa_2": "1.011186232e+20",
+        "cert_seconds": 0.055
+      },
+      "N10": {
+        "N": 10,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "all_midpoints_contained": true,
+        "det_N_lo": "3.982829035e-156",
+        "det_N_width": "4.1707e-204",
+        "D_N_lo": "1.495546609e-22",
+        "D_N_width": "1.6185e-74",
+        "lambda_min": "2.338547245e-31",
+        "lambda_max": "2.995262174e-6",
+        "kappa_2": "1.28082175e+25",
+        "cert_seconds": 0.077
+      }
+    }
+  },
+  "adversarial_finding": "Exact rational polynomial cross-convolution + universal Archimedean monomial moments dual-certified W_{16001, C1_Leg}^{(10)} > 0 (first c > 10^4 cutoff in campaign, 1921 prime powers < 16001, dps=200). Caveat: finite-dimensional positivity at c=16001, N=10 is strictly a local certified submatrix check and NEVER proves the Riemann Hypothesis."
+}
