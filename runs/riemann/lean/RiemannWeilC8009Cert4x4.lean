@@ -132,9 +132,16 @@ private theorem sq_add4 (p q r s : Int) :
       p * p + q * q + r * r + s * s +
       2 * (p * q) + 2 * (p * r) + 2 * (p * s) +
       2 * (q * r) + 2 * (q * s) + 2 * (r * s) := by
-  rw [Int.add_mul, Int.mul_add, Int.mul_add, sq_add3 p q r,
-      Int.add_mul, Int.add_mul, Int.mul_add, Int.mul_add,
-      Int.mul_comm s p, Int.mul_comm s q, Int.mul_comm s r]
+  have h1 : (p + q + r + s) * (p + q + r + s) =
+      (p + q + r) * (p + q + r) + (p + q + r) * s + (s * (p + q + r) + s * s) := by
+    rw [Int.add_mul (p + q + r) s, Int.mul_add (p + q + r) (p + q + r) s,
+        Int.mul_add s (p + q + r) s]
+  have h2 : (p + q + r) * s = p * s + q * s + r * s := by
+    rw [Int.add_mul (p + q) r s, Int.add_mul p q s]
+  have h3 : s * (p + q + r) = p * s + q * s + r * s := by
+    rw [Int.mul_add s (p + q) r, Int.mul_add s p q,
+        Int.mul_comm s p, Int.mul_comm s q, Int.mul_comm s r]
+  rw [h1, sq_add3 p q r, h2, h3]
   omega
 
 private theorem sylvester_2x2_quadratic_identity (A B C y z : Int) :
@@ -195,7 +202,11 @@ private theorem schur_3x3_quadratic_identity (a b c d e f x y z : Int) :
       (a * (b * (y * y)) - d * (d * (y * y))) +
       (2 * (a * (f * (y * z))) - 2 * (d * (e * (y * z)))) +
       (a * (c * (z * z)) - e * (e * (z * z))) := by
-    simp only [quad2, two_mul_sub_assoc, Int.sub_mul, Int.mul_assoc]
+    unfold quad2
+    rw [Int.sub_mul, Int.sub_mul, two_mul_sub_assoc,
+        Int.mul_assoc a b (y * y), Int.mul_assoc d d (y * y),
+        Int.mul_assoc a c (z * z), Int.mul_assoc e e (z * z),
+        Int.mul_assoc a f (y * z), Int.mul_assoc d e (y * z)]
   rw [hL, hsq, hq2]
   omega
 
@@ -265,7 +276,15 @@ private theorem schur_4x4_quadratic_identity (a b c g u v w d e f x y z t : Int)
       (2 * (a * (d * (y * z))) - 2 * (u * (v * (y * z)))) +
       (2 * (a * (e * (y * t))) - 2 * (u * (w * (y * t)))) +
       (2 * (a * (f * (z * t))) - 2 * (v * (w * (z * t)))) := by
-    simp only [quad3, two_mul_sub_assoc, Int.sub_mul, Int.mul_assoc]
+    unfold quad3
+    rw [Int.sub_mul, Int.sub_mul, Int.sub_mul,
+        two_mul_sub_assoc, two_mul_sub_assoc, two_mul_sub_assoc,
+        Int.mul_assoc a b (y * y), Int.mul_assoc u u (y * y),
+        Int.mul_assoc a c (z * z), Int.mul_assoc v v (z * z),
+        Int.mul_assoc a g (t * t), Int.mul_assoc w w (t * t),
+        Int.mul_assoc a d (y * z), Int.mul_assoc u v (y * z),
+        Int.mul_assoc a e (y * t), Int.mul_assoc u w (y * t),
+        Int.mul_assoc a f (z * t), Int.mul_assoc v w (z * t)]
   rw [hL, hsq, hq3]
   omega
 
@@ -346,8 +365,8 @@ theorem weil_c8009_4x4_u11_lower_bound :
 theorem weil_c8009_4x4_pos_def_certified (a b c g u v w d e f x y z t : Int)
     (ha_lo : (76748370427 : Int) ≤ a)  (ha_hi : a ≤ 76748370428)
     (hb_lo : (99979603090 : Int) ≤ b)  (hb_hi : b ≤ 99979603091)
-    (hc_lo : (155230681569 : Int) ≤ c) (hc_hi : c ≤ 155230681570)
-    (hg_lo : (219976373708 : Int) ≤ g) (hg_hi : g ≤ 219976373709)
+    (hc_lo : (155230681569 : Int) ≤ c) (_hc_hi : c ≤ 155230681570)
+    (hg_lo : (219976373708 : Int) ≤ g) (_hg_hi : g ≤ 219976373709)
     (hu_lo : (87501079110 : Int) ≤ u)  (hu_hi : u ≤ 87501079111)
     (hv_lo : (108359935156 : Int) ≤ v) (hv_hi : v ≤ 108359935157)
     (hw_lo : (127434537329 : Int) ≤ w) (hw_hi : w ≤ 127434537330)
