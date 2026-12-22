@@ -226,9 +226,15 @@ private theorem two_mul_sub_assoc (p q c : Int) :
 private theorem sq_add3 (p q r : Int) :
     (p + q + r) * (p + q + r) =
       p * p + q * q + r * r + 2 * (p * q) + 2 * (p * r) + 2 * (q * r) := by
-  rw [Int.add_mul, Int.mul_add, Int.mul_add, Int.add_mul, Int.add_mul,
-      Int.mul_add, Int.mul_add, Int.mul_add,
-      Int.mul_comm q p, Int.mul_comm r p, Int.mul_comm r q]
+  have h1 : (p + q + r) * (p + q + r) =
+      (p + q) * (p + q) + (p + q) * r + (r * (p + q) + r * r) := by
+    rw [Int.add_mul (p + q) r, Int.mul_add (p + q) (p + q) r, Int.mul_add r (p + q) r]
+  have h2 : (p + q) * (p + q) = p * p + p * q + (q * p + q * q) := by
+    rw [Int.add_mul p q, Int.mul_add p p q, Int.mul_add q p q]
+  have h3 : (p + q) * r = p * r + q * r := Int.add_mul p q r
+  have h4 : r * (p + q) = p * r + q * r := by
+    rw [Int.mul_add r p q, Int.mul_comm r p, Int.mul_comm r q]
+  rw [h1, h2, h3, h4, Int.mul_comm q p]
   omega
 
 private theorem sq_add4 (p q r s : Int) :
@@ -236,66 +242,80 @@ private theorem sq_add4 (p q r s : Int) :
       p * p + q * q + r * r + s * s +
       2 * (p * q) + 2 * (p * r) + 2 * (p * s) +
       2 * (q * r) + 2 * (q * s) + 2 * (r * s) := by
-  rw [Int.add_mul (p + q + r) s, Int.mul_add (p + q + r) (p + q + r) s,
-      Int.mul_add s (p + q + r) s, sq_add3 p q r,
-      Int.mul_add (p + q + r) s, Int.add_mul p q s, Int.add_mul (p + q) r s,
-      Int.mul_add s (p + q) r, Int.mul_add s p q,
-      Int.mul_comm s p, Int.mul_comm s q, Int.mul_comm s r]
+  have h1 : (p + q + r + s) * (p + q + r + s) =
+      (p + q + r) * (p + q + r) + (p + q + r) * s + (s * (p + q + r) + s * s) := by
+    rw [Int.add_mul (p + q + r) s, Int.mul_add (p + q + r) (p + q + r) s,
+        Int.mul_add s (p + q + r) s]
+  have h2 : (p + q + r) * s = p * s + q * s + r * s := by
+    rw [Int.add_mul (p + q) r s, Int.add_mul p q s]
+  have h3 : s * (p + q + r) = p * s + q * s + r * s := by
+    rw [Int.mul_add s (p + q) r, Int.mul_add s p q,
+        Int.mul_comm s p, Int.mul_comm s q, Int.mul_comm s r]
+  rw [h1, sq_add3 p q r, h2, h3]
   omega
 
-private theorem sylvester_2x2_quadratic_identity (a b c x y : Int) :
-    a * (a * (x * x) + 2 * b * (x * y) + c * (y * y)) =
-      (a * x + b * y) * (a * x + b * y) + (a * c - b * b) * (y * y) := by
-  rw [Int.mul_add, Int.mul_add, Int.add_mul, Int.mul_add, Int.mul_add, Int.sub_mul,
-      mul_pair_sq a x, mul_pair_sq b y, mul_pair_cross a x b y,
-      mul_pair_cross b y a x, mul_two_assoc a b (x * y)]
-  rw [Int.mul_comm b a, Int.mul_comm y x]
-  have h1 : a * (c * (y * y)) = a * c * (y * y) := (Int.mul_assoc a c (y * y)).symm
-  rw [h1]
+private theorem sylvester_2x2_quadratic_identity (A B C y z : Int) :
+    A * quad2 A B C y z =
+      (A * y + B * z) * (A * y + B * z) + (A * C - B * B) * (z * z) := by
+  have hL : A * quad2 A B C y z =
+      A * (A * (y * y)) + 2 * (A * (B * (y * z))) + A * (C * (z * z)) := by
+    simp only [quad2, Int.mul_add, mul_two_assoc]
+  have hR : (A * y + B * z) * (A * y + B * z) + (A * C - B * B) * (z * z) =
+      (A * (A * (y * y)) + A * (B * (y * z)) + (A * (B * (y * z)) + B * (B * (z * z)))) +
+      (A * (C * (z * z)) - B * (B * (z * z))) := by
+    rw [Int.add_mul, Int.mul_add, Int.mul_add,
+        Int.mul_comm (B * z) (A * y),
+        mul_pair_sq A y, mul_pair_sq B z, mul_pair_cross A y B z,
+        Int.sub_mul, Int.mul_assoc A C (z * z), Int.mul_assoc B B (z * z)]
+  rw [hL, hR]
   omega
 
-private theorem sylvester_2x2_pos_def (a b c x y : Int)
-    (ha : a > 0) (hdet : a * c - b * b > 0) (hne : x ≠ 0 ∨ y ≠ 0) :
-    quad2 a b c x y > 0 := by
-  unfold quad2
-  have hid := sylvester_2x2_quadratic_identity a b c x y
-  have hpos : a * (a * (x * x) + 2 * b * (x * y) + c * (y * y)) > 0 := by
-    rw [hid]
-    by_cases hy : y = 0
-    · have hx : x ≠ 0 := by
+private theorem sylvester_2x2_pos_def (A B C y z : Int)
+    (hA : A > 0) (hm : A * C - B * B > 0)
+    (hne : y ≠ 0 ∨ z ≠ 0) :
+    quad2 A B C y z > 0 := by
+  have hid := sylvester_2x2_quadratic_identity A B C y z
+  have hsq1 : (A * y + B * z) * (A * y + B * z) ≥ 0 := int_sq_nonneg _
+  have hpos : A * quad2 A B C y z > 0 := by
+    by_cases hz : z = 0
+    · have hy : y ≠ 0 := by
         cases hne with
         | inl h => exact h
-        | inr h => exact absurd hy h
-      subst hy
-      have hax : a * x ≠ 0 := fun hz => hx (int_eq_zero_of_mul_pos_eq_zero ha hz)
-      have hsq : (a * x) * (a * x) > 0 := int_sq_pos (a * x) hax
-      have hz1 : b * 0 = 0 := Int.mul_zero b
-      have hz2 : (a * c - b * b) * (0 * 0) = 0 := by simp
-      rw [hz1, hz2]
+        | inr h => omega
+      subst hz
+      have hAy : A * y ≠ 0 := fun h0 => hy (int_eq_zero_of_mul_pos_eq_zero hA h0)
+      have hsq_pos : (A * y) * (A * y) > 0 := int_sq_pos (A * y) hAy
+      simp only [Int.mul_zero, Int.add_zero] at hid
       omega
-    · have hsq1 : (a * x + b * y) * (a * x + b * y) ≥ 0 := int_sq_nonneg _
-      have hy2 : y * y > 0 := int_sq_pos y hy
-      have hterm2 : (a * c - b * b) * (y * y) > 0 := Int.mul_pos hdet hy2
+    · have hz2_pos : z * z > 0 := int_sq_pos z hz
+      have hm_pos : (A * C - B * B) * (z * z) > 0 := Int.mul_pos hm hz2_pos
       omega
-  exact int_pos_of_mul_pos_pos ha hpos
+  exact int_pos_of_mul_pos_pos hA hpos
 
 private theorem schur_3x3_quadratic_identity (a b c d e f x y z : Int) :
     a * quad3 a b c d e f x y z =
       (a * x + d * y + e * z) * (a * x + d * y + e * z) +
       quad2 (a * b - d * d) (a * f - d * e) (a * c - e * e) y z := by
-  unfold quad3 quad2
-  rw [sq_add3 (a * x) (d * y) (e * z)]
-  rw [mul_pair_sq a x, mul_pair_sq d y, mul_pair_sq e z,
-      mul_pair_cross a x d y, mul_pair_cross a x e z, mul_pair_cross d y e z]
-  rw [Int.mul_add, Int.mul_add, Int.mul_add, Int.mul_add, Int.mul_add]
-  rw [mul_two_assoc a d (x * y), mul_two_assoc a e (x * z), mul_two_assoc a f (y * z)]
-  rw [Int.sub_mul (a * b) (d * d) (y * y),
-      Int.sub_mul (a * c) (e * e) (z * z),
-      two_mul_sub_assoc (a * f) (d * e) (y * z)]
-  have h_ab : a * (b * (y * y)) = a * b * (y * y) := (Int.mul_assoc a b (y * y)).symm
-  have h_ac : a * (c * (z * z)) = a * c * (z * z) := (Int.mul_assoc a c (z * z)).symm
-  have h_af : a * (f * (y * z)) = a * f * (y * z) := (Int.mul_assoc a f (y * z)).symm
-  rw [h_ab, h_ac, h_af]
+  have hL : a * quad3 a b c d e f x y z =
+      a * (a * (x * x)) + a * (b * (y * y)) + a * (c * (z * z)) +
+      2 * (a * (d * (x * y))) + 2 * (a * (e * (x * z))) + 2 * (a * (f * (y * z))) := by
+    simp only [quad3, Int.mul_add, mul_two_assoc]
+  have hsq : (a * x + d * y + e * z) * (a * x + d * y + e * z) =
+      a * (a * (x * x)) + d * (d * (y * y)) + e * (e * (z * z)) +
+      2 * (a * (d * (x * y))) + 2 * (a * (e * (x * z))) + 2 * (d * (e * (y * z))) := by
+    rw [sq_add3 (a * x) (d * y) (e * z),
+        mul_pair_sq a x, mul_pair_sq d y, mul_pair_sq e z,
+        mul_pair_cross a x d y, mul_pair_cross a x e z, mul_pair_cross d y e z]
+  have hq2 : quad2 (a * b - d * d) (a * f - d * e) (a * c - e * e) y z =
+      (a * (b * (y * y)) - d * (d * (y * y))) +
+      (2 * (a * (f * (y * z))) - 2 * (d * (e * (y * z)))) +
+      (a * (c * (z * z)) - e * (e * (z * z))) := by
+    unfold quad2
+    rw [Int.sub_mul, Int.sub_mul, two_mul_sub_assoc,
+        Int.mul_assoc a b (y * y), Int.mul_assoc d d (y * y),
+        Int.mul_assoc a c (z * z), Int.mul_assoc e e (z * z),
+        Int.mul_assoc a f (y * z), Int.mul_assoc d e (y * z)]
+  rw [hL, hsq, hq2]
   omega
 
 private theorem sylvester_3x3_pos_def (a b c d e f x y z : Int)
@@ -304,8 +324,8 @@ private theorem sylvester_3x3_pos_def (a b c d e f x y z : Int)
     (hne : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) :
     quad3 a b c d e f x y z > 0 := by
   have hid := schur_3x3_quadratic_identity a b c d e f x y z
+  have hsq_nonneg : (a * x + d * y + e * z) * (a * x + d * y + e * z) ≥ 0 := int_sq_nonneg _
   have hpos : a * quad3 a b c d e f x y z > 0 := by
-    rw [hid]
     by_cases hyz : y = 0 ∧ z = 0
     · obtain ⟨hy, hz⟩ := hyz
       have hx : x ≠ 0 := by
@@ -317,19 +337,14 @@ private theorem sylvester_3x3_pos_def (a b c d e f x y z : Int)
           | inr hz' => exact absurd hz hz'
       subst hy; subst hz
       have hax : a * x ≠ 0 := fun h => hx (int_eq_zero_of_mul_pos_eq_zero ha h)
-      have hsq : (a * x) * (a * x) > 0 := int_sq_pos (a * x) hax
-      have hz1 : d * 0 = 0 := Int.mul_zero d
-      have hz2 : e * 0 = 0 := Int.mul_zero e
-      have hq0 : quad2 (a * b - d * d) (a * f - d * e) (a * c - e * e) 0 0 = 0 := by
-        unfold quad2; simp
-      rw [hz1, hz2, hq0]
+      have hsq_pos : (a * x) * (a * x) > 0 := int_sq_pos (a * x) hax
+      simp only [quad2, Int.mul_zero, Int.add_zero] at hid
       omega
     · have hyz_ne : y ≠ 0 ∨ z ≠ 0 := by
         by_cases hy : y = 0
         · right; intro hz; exact hyz ⟨hy, hz⟩
         · left; exact hy
-      have hsq_nn : (a * x + d * y + e * z) * (a * x + d * y + e * z) ≥ 0 := int_sq_nonneg _
-      have hq_pos : quad2 (a * b - d * d) (a * f - d * e) (a * c - e * e) y z > 0 :=
+      have hq2_pos : quad2 (a * b - d * d) (a * f - d * e) (a * c - e * e) y z > 0 :=
         sylvester_2x2_pos_def (a * b - d * d) (a * f - d * e) (a * c - e * e) y z hm2 hm3 hyz_ne
       omega
   exact int_pos_of_mul_pos_pos ha hpos
@@ -340,28 +355,37 @@ private theorem schur_4x4_quadratic_identity (a b c g u v w d e f x y z t : Int)
       quad3 (a * b - u * u) (a * c - v * v) (a * g - w * w)
             (a * d - u * v) (a * e - u * w) (a * f - v * w)
             y z t := by
-  unfold quad4 quad3
-  rw [sq_add4 (a * x) (u * y) (v * z) (w * t)]
-  rw [mul_pair_sq a x, mul_pair_sq u y, mul_pair_sq v z, mul_pair_sq w t,
-      mul_pair_cross a x u y, mul_pair_cross a x v z, mul_pair_cross a x w t,
-      mul_pair_cross u y v z, mul_pair_cross u y w t, mul_pair_cross v z w t]
-  rw [Int.mul_add, Int.mul_add, Int.mul_add, Int.mul_add, Int.mul_add,
-      Int.mul_add, Int.mul_add, Int.mul_add, Int.mul_add]
-  rw [mul_two_assoc a u (x * y), mul_two_assoc a v (x * z), mul_two_assoc a w (x * t),
-      mul_two_assoc a d (y * z), mul_two_assoc a e (y * t), mul_two_assoc a f (z * t)]
-  rw [Int.sub_mul (a * b) (u * u) (y * y),
-      Int.sub_mul (a * c) (v * v) (z * z),
-      Int.sub_mul (a * g) (w * w) (t * t),
-      two_mul_sub_assoc (a * d) (u * v) (y * z),
-      two_mul_sub_assoc (a * e) (u * w) (y * t),
-      two_mul_sub_assoc (a * f) (v * w) (z * t)]
-  have h_ab : a * (b * (y * y)) = a * b * (y * y) := (Int.mul_assoc a b (y * y)).symm
-  have h_ac : a * (c * (z * z)) = a * c * (z * z) := (Int.mul_assoc a c (z * z)).symm
-  have h_ag : a * (g * (t * t)) = a * g * (t * t) := (Int.mul_assoc a g (t * t)).symm
-  have h_ad : a * (d * (y * z)) = a * d * (y * z) := (Int.mul_assoc a d (y * z)).symm
-  have h_ae : a * (e * (y * t)) = a * e * (y * t) := (Int.mul_assoc a e (y * t)).symm
-  have h_af : a * (f * (z * t)) = a * f * (z * t) := (Int.mul_assoc a f (z * t)).symm
-  rw [h_ab, h_ac, h_ag, h_ad, h_ae, h_af]
+  have hL : a * quad4 a b c g u v w d e f x y z t =
+      a * (a * (x * x)) + a * (b * (y * y)) + a * (c * (z * z)) + a * (g * (t * t)) +
+      2 * (a * (u * (x * y))) + 2 * (a * (v * (x * z))) + 2 * (a * (w * (x * t))) +
+      2 * (a * (d * (y * z))) + 2 * (a * (e * (y * t))) + 2 * (a * (f * (z * t))) := by
+    simp only [quad4, Int.mul_add, mul_two_assoc]
+  have hsq : (a * x + u * y + v * z + w * t) * (a * x + u * y + v * z + w * t) =
+      a * (a * (x * x)) + u * (u * (y * y)) + v * (v * (z * z)) + w * (w * (t * t)) +
+      2 * (a * (u * (x * y))) + 2 * (a * (v * (x * z))) + 2 * (a * (w * (x * t))) +
+      2 * (u * (v * (y * z))) + 2 * (u * (w * (y * t))) + 2 * (v * (w * (z * t))) := by
+    rw [sq_add4 (a * x) (u * y) (v * z) (w * t),
+        mul_pair_sq a x, mul_pair_sq u y, mul_pair_sq v z, mul_pair_sq w t,
+        mul_pair_cross a x u y, mul_pair_cross a x v z, mul_pair_cross a x w t,
+        mul_pair_cross u y v z, mul_pair_cross u y w t, mul_pair_cross v z w t]
+  have hq3 : quad3 (a * b - u * u) (a * c - v * v) (a * g - w * w)
+                   (a * d - u * v) (a * e - u * w) (a * f - v * w) y z t =
+      (a * (b * (y * y)) - u * (u * (y * y))) +
+      (a * (c * (z * z)) - v * (v * (z * z))) +
+      (a * (g * (t * t)) - w * (w * (t * t))) +
+      (2 * (a * (d * (y * z))) - 2 * (u * (v * (y * z)))) +
+      (2 * (a * (e * (y * t))) - 2 * (u * (w * (y * t)))) +
+      (2 * (a * (f * (z * t))) - 2 * (v * (w * (z * t)))) := by
+    unfold quad3
+    rw [Int.sub_mul, Int.sub_mul, Int.sub_mul,
+        two_mul_sub_assoc, two_mul_sub_assoc, two_mul_sub_assoc,
+        Int.mul_assoc a b (y * y), Int.mul_assoc u u (y * y),
+        Int.mul_assoc a c (z * z), Int.mul_assoc v v (z * z),
+        Int.mul_assoc a g (t * t), Int.mul_assoc w w (t * t),
+        Int.mul_assoc a d (y * z), Int.mul_assoc u v (y * z),
+        Int.mul_assoc a e (y * t), Int.mul_assoc u w (y * t),
+        Int.mul_assoc a f (z * t), Int.mul_assoc v w (z * t)]
+  rw [hL, hsq, hq3]
   omega
 
 private theorem sylvester_4x4_pos_def (a b c g u v w d e f x y z t : Int)
@@ -376,8 +400,9 @@ private theorem sylvester_4x4_pos_def (a b c g u v w d e f x y z t : Int)
     (hne : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0 ∨ t ≠ 0) :
     quad4 a b c g u v w d e f x y z t > 0 := by
   have hid := schur_4x4_quadratic_identity a b c g u v w d e f x y z t
+  have hsq_nonneg : (a * x + u * y + v * z + w * t) * (a * x + u * y + v * z + w * t) ≥ 0 :=
+    int_sq_nonneg _
   have hpos : a * quad4 a b c g u v w d e f x y z t > 0 := by
-    rw [hid]
     by_cases hyzt : y = 0 ∧ z = 0 ∧ t = 0
     · obtain ⟨hy, hz, ht⟩ := hyzt
       have hx : x ≠ 0 := by
@@ -392,14 +417,8 @@ private theorem sylvester_4x4_pos_def (a b c g u v w d e f x y z t : Int)
             | inr ht' => exact absurd ht ht'
       subst hy; subst hz; subst ht
       have hax : a * x ≠ 0 := fun h => hx (int_eq_zero_of_mul_pos_eq_zero ha h)
-      have hsq : (a * x) * (a * x) > 0 := int_sq_pos (a * x) hax
-      have hz1 : u * 0 = 0 := Int.mul_zero u
-      have hz2 : v * 0 = 0 := Int.mul_zero v
-      have hz3 : w * 0 = 0 := Int.mul_zero w
-      have hq0 : quad3 (a * b - u * u) (a * c - v * v) (a * g - w * w)
-                       (a * d - u * v) (a * e - u * w) (a * f - v * w) 0 0 0 = 0 := by
-        unfold quad3; simp
-      rw [hz1, hz2, hz3, hq0]
+      have hsq_pos : (a * x) * (a * x) > 0 := int_sq_pos (a * x) hax
+      simp only [quad3, Int.mul_zero, Int.add_zero] at hid
       omega
     · have hyzt_ne : y ≠ 0 ∨ z ≠ 0 ∨ t ≠ 0 := by
         by_cases hy : y = 0
@@ -407,8 +426,6 @@ private theorem sylvester_4x4_pos_def (a b c g u v w d e f x y z t : Int)
           · right; right; intro ht; exact hyzt ⟨hy, hz, ht⟩
           · right; left; exact hz
         · left; exact hy
-      have hsq_nn : (a * x + u * y + v * z + w * t) * (a * x + u * y + v * z + w * t) ≥ 0 :=
-        int_sq_nonneg _
       have hq_pos :
           quad3 (a * b - u * u) (a * c - v * v) (a * g - w * w)
                 (a * d - u * v) (a * e - u * w) (a * f - v * w) y z t > 0 :=
@@ -436,8 +453,8 @@ private theorem u11_eq :
 private theorem weil_c8009_4x4_corner_pos_def (a b c g u v w d e f x y z t : Int)
     (ha_lo : (76748370427 : Int) ≤ a)  (ha_hi : a ≤ 76748370428)
     (hb_lo : (99979603090 : Int) ≤ b)  (hb_hi : b ≤ 99979603091)
-    (hc_lo : (155230681569 : Int) ≤ c) (hc_hi : c ≤ 155230681570)
-    (hg_lo : (219976373708 : Int) ≤ g) (hg_hi : g ≤ 219976373709)
+    (hc_lo : (155230681569 : Int) ≤ c) (_hc_hi : c ≤ 155230681570)
+    (hg_lo : (219976373708 : Int) ≤ g) (_hg_hi : g ≤ 219976373709)
     (hu_lo : (87501079110 : Int) ≤ u)  (hu_hi : u ≤ 87501079111)
     (hv_lo : (108359935156 : Int) ≤ v) (hv_hi : v ≤ 108359935157)
     (hw_lo : (127434537329 : Int) ≤ w) (hw_hi : w ≤ 127434537330)
