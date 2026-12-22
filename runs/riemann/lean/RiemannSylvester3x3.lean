@@ -160,7 +160,11 @@ theorem schur_3x3_quadratic_identity (a b c d e f x y z : Int) :
       (a * (b * (y * y)) - d * (d * (y * y))) +
       (2 * (a * (f * (y * z))) - 2 * (d * (e * (y * z)))) +
       (a * (c * (z * z)) - e * (e * (z * z))) := by
-    simp only [quad2, two_mul_sub_assoc, Int.sub_mul, Int.mul_assoc]
+    unfold quad2
+    rw [Int.sub_mul, Int.sub_mul, two_mul_sub_assoc,
+        Int.mul_assoc a b (y * y), Int.mul_assoc d d (y * y),
+        Int.mul_assoc a c (z * z), Int.mul_assoc e e (z * z),
+        Int.mul_assoc a f (y * z), Int.mul_assoc d e (y * z)]
   rw [hL, hsq, hq2]
   omega
 
