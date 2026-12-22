@@ -15,12 +15,54 @@ jobs:
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Compile & Audit RiemannLiDelay.lean
+      - name: Static Hygiene & Compile All 10 Riemann Lean Files
         run: |
           set -euo pipefail
-          OUT="$(lean runs/riemann/lean/RiemannLiDelay.lean 2>&1)"
-          echo "$OUT"
-          if echo "$OUT" | grep -Eq 'sorryAx|ofReduceBool|trustCompiler'; then
-            echo "FAIL: Forbidden axiom detected!" >&2
-            exit 1
-          fi
+          python3 - << 'PYEOF'
+          import glob, re, sys
+          banned = re.compile(r'\b(sorry|admit|sorryAx|native_decide|bv_decide|ofReduceBool|trustCompiler|unsafe|partial|implemented_by|axiom)\b|_native\.')
+          files = sorted(glob.glob("runs/riemann/lean/*.lean"))
+          assert len(files) >= 10, f"Expected >=10 .lean files, found {len(files)}"
+          bad = False
+          for path in files:
+              txt = open(path, encoding="utf-8").read()
+              # Strip block and line comments
+              txt = re.sub(r'/-.*?-/', '', txt, flags=re.S)
+              txt = re.sub(r'--.*', '', txt)
+              m = [invalid URL](txt)
+              if m:
+                  print(f"FAIL (static ban): {path} matched {[invalid URL](0)!r}", file=sys.stderr)
+                  bad = True
+          if bad:
+              sys.exit(1)
+          print(f"Static hygiene PASS on {len(files)} files.")
+          PYEOF
+
+          FAILED=0
+          for f in runs/riemann/lean/*.lean; do
+            echo "=== Compiling $f ==="
+            RC=0
+            OUT="$(lean "$f" 2>&1)" || RC=$?
+            echo "$OUT"
+            if [ "$RC" -ne 0 ]; then
+              echo "FAIL (compile rc=$RC): $f" >&2
+              FAILED=1
+            fi
+            if echo "$OUT" | grep -Eq 'sorryAx|ofReduceBool|trustCompiler|native_decide|_native\.'; then
+              echo "FAIL (forbidden axiom in output): $f" >&2
+              FAILED=1
+            fi
+            # Strict whitelist check on every "depends on axioms: [...]" line
+            python3 - << 'PYEOF' "$OUT" "$f" || FAILED=1
+          import re, sys
+          out, fname = sys.argv[1], sys.argv[2]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for m in re.finditer(r"depends on axioms:\s*\[([^\]]*)\]", out):
+              axs = {a.strip() for a in [invalid URL](1).split(",") if a.strip()}
+              extra = axs - allowed
+              if extra:
+                  print(f"FAIL (non-standard axioms in {fname}): {sorted(extra)}", file=sys.stderr)
+                  sys.exit(1)
+          PYEOF
+          done
+          exit "$FAILED"
