@@ -1,0 +1,81 @@
+{
+  "run_id": "riemann-r33-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-22T14:42:42.704787+00:00",
+  "W_8009_C1_Legendre_N18": {
+    "c": 8009,
+    "L": "4.494160594",
+    "prime_powers_count": 1056,
+    "basis": "C1_even_Legendre_P2k_1_minus_t2_sq",
+    "iv_dps": 300,
+    "series_params": {
+      "x0": "0.5",
+      "M_bernoulli": 200,
+      "K_geom": 320
+    },
+    "independent_mpquad_max_err_60dps": "1.0495e-60",
+    "timings_seconds": {
+      "exact_poly_convolution": 40.594,
+      "universal_moments": 29.626,
+      "matrix_assembly": 45.259,
+      "total": 116.396
+    },
+    "certifications": {
+      "N16": {
+        "N": 16,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "all_midpoints_contained": true,
+        "det_N_lo": "6.544332292e-304",
+        "det_N_width": "6.7402e-368",
+        "D_N_lo": "5.371113048e-28",
+        "D_N_width": "4.8204e-97",
+        "lambda_min": "2.422842102e-45",
+        "lambda_max": "0.000237717634",
+        "kappa_2": "9.811519859e+40",
+        "cert_seconds": 0.253
+      },
+      "N18": {
+        "N": 18,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "all_midpoints_contained": true,
+        "det_N_lo": "2.003339615e-363",
+        "det_N_width": "8.9371e-415",
+        "D_N_lo": "1.335403248e-31",
+        "D_N_width": "9.1295e-90",
+        "lambda_min": "1.623546397e-50",
+        "lambda_max": "0.000431807674",
+        "kappa_2": "2.659657123e+46",
+        "cert_seconds": 0.366
+      }
+    },
+    "max_entry_width_full_18x18": "1.2684e-116"
+  },
+  "adversarial_finding": "Exact rational polynomial cross-convolution + universal Archimedean monomial moments dual-certified W_{8009, C1_Leg}^{(18)} > 0 (first 18x18 certified Weil Gram matrix in campaign, 1,056 prime powers < 8009, dps=300). Caveat: finite-dimensional positivity at c=8009, N=18 never proves the Riemann Hypothesis.",
+  "spectral_200_250zero_audit_reference": {
+    "M200_N18": {
+      "lambda_min": "1.59160492258859e-50",
+      "kappa_2": "2.713033039028849e+46",
+      "gamma_first": 176.25,
+      "gamma_last": 213.25,
+      "delta_crit_100": 0.311008748485,
+      "delta_crit_120": 0.389011231678,
+      "delta_crit_140": 0.442668597814,
+      "delta_crit_160": 0.44191147793
+    },
+    "M250_N18": {
+      "lambda_min": "1.607077967793291e-50",
+      "kappa_2": "2.686911790594809e+46",
+      "gamma_first": 176.25,
+      "gamma_last": 209.75,
+      "delta_crit_100": 0.311620742665,
+      "delta_crit_120": 0.389101069104,
+      "delta_crit_140": 0.442990652863,
+      "delta_crit_160": 0.443159490994
+    },
+    "M200_vs_M250_N18_diff_gamma_first": 0.0,
+    "M200_vs_M250_N18_diff_gamma_last": -3.5,
+    "prime_vs_250zero_lambda_min_rel_diff_N18": "1.025%"
+  }
+}

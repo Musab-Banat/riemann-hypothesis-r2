@@ -1,0 +1,103 @@
+{
+  "run_id": "riemann-r32-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-22T13:54:30.404730+00:00",
+  "W_8009_C1_Legendre": {
+    "c": 8009,
+    "L": "4.494160594",
+    "prime_powers_count": 1056,
+    "basis": "C1_even_Legendre_P2k_1_minus_t2_sq",
+    "iv_dps": 260,
+    "series_params": {
+      "x0": "0.5",
+      "M_bernoulli": 180,
+      "K_geom": 280
+    },
+    "independent_mpquad_max_err_60dps": "1.0495e-60",
+    "max_entry_width_full_16x16": "3.5639e-102",
+    "timings_seconds": {
+      "exact_poly_convolution": 10.663,
+      "universal_moments": 15.612,
+      "matrix_assembly": 27.671,
+      "total": 54.639
+    },
+    "certifications": {
+      "N12": {
+        "N": 12,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "all_midpoints_contained": true,
+        "det_N_lo": "6.355215864e-198",
+        "det_N_width": "1.3091e-260",
+        "D_N_lo": "1.49135507e-24",
+        "D_N_width": "8.9118e-94",
+        "lambda_min": "1.657579225e-35",
+        "lambda_max": "1.761037615e-5",
+        "kappa_2": "1.062415352e+30",
+        "cert_seconds": 0.094
+      },
+      "N14": {
+        "N": 14,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "all_midpoints_contained": true,
+        "det_N_lo": "1.487749842e-248",
+        "det_N_width": "1.6849e-305",
+        "D_N_lo": "4.263654077e-26",
+        "D_N_width": "3.7085e-87",
+        "lambda_min": "2.88433522e-39",
+        "lambda_max": "6.71710451e-5",
+        "kappa_2": "2.328822414e+34",
+        "cert_seconds": 0.161
+      },
+      "N16": {
+        "N": 16,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "all_midpoints_contained": true,
+        "det_N_lo": "6.544332292e-304",
+        "det_N_width": "1.813e-350",
+        "D_N_lo": "5.371113048e-28",
+        "D_N_width": "5.8555e-80",
+        "lambda_min": "2.422842102e-45",
+        "lambda_max": "0.000237717634",
+        "kappa_2": "9.811519859e+40",
+        "cert_seconds": 0.215
+      }
+    }
+  },
+  "adversarial_finding": "Exact rational polynomial cross-convolution + universal Archimedean monomial moments dual-certified W_{8009, C1_Leg}^{(N)} > 0 for N=12, N=14, and N=16 (first c=8009, >1000 prime powers, 16x16 certified Weil Gram matrix in campaign). Caveat: finite-dimensional positivity at c=8009 never proves the Riemann Hypothesis.",
+  "spectral_250zero_audit_reference": {
+    "M250_N12": {
+      "lambda_min": "1.65423606976e-35",
+      "kappa_2": "1.06456245725e+30",
+      "gamma_first": 114.75,
+      "gamma_last": 154.5,
+      "delta_crit_100": 0.385525442761,
+      "delta_crit_120": 0.49800292493
+    },
+    "M250_N14": {
+      "lambda_min": "2.8774274619e-39",
+      "kappa_2": "2.3344131516e+34",
+      "gamma_first": 134.25,
+      "gamma_last": 174.75,
+      "delta_crit_100": 0.373955914155,
+      "delta_crit_120": 0.432901935472,
+      "delta_crit_140": 0.49293921195,
+      "delta_crit_160": 0.480809489379
+    },
+    "M250_N16": {
+      "lambda_min": "2.40423248293e-45",
+      "kappa_2": "9.88746453144e+40",
+      "gamma_first": 151.75,
+      "gamma_last": 195.75,
+      "delta_crit_100": 0.322500477349,
+      "delta_crit_120": 0.397093723409,
+      "delta_crit_140": 0.460684226731,
+      "delta_crit_160": 0.455934125427
+    },
+    "M200_vs_M250_N16_diff_gamma_first": 0.0,
+    "M200_vs_M250_N16_diff_gamma_last": 0.0,
+    "prime_vs_250zero_lambda_min_rel_diff_N16": "0.774%"
+  }
+}
