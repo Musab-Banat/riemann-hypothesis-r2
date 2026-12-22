@@ -1,0 +1,94 @@
+{
+  "run_id": "riemann-r30-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-22T11:30:07.179809+00:00",
+  "W_2003_C1_Legendre": {
+    "c": 2003,
+    "L": "3.801200668",
+    "prime_powers_count": 333,
+    "basis": "C1_even_Legendre_P2k_1_minus_t2_sq",
+    "iv_dps": 220,
+    "series_params": {
+      "x0": "0.5",
+      "M_bernoulli": 160,
+      "K_geom": 240
+    },
+    "independent_mpquad_max_err_60dps": "1.0495e-60",
+    "max_entry_width_full_16x16": "8.2768e-85",
+    "timings_seconds": {
+      "exact_poly_convolution": 11.685,
+      "universal_moments": 12.915,
+      "matrix_assembly": 9.014,
+      "total": 34.237
+    },
+    "certifications": {
+      "N12": {
+        "N": 12,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "all_midpoints_contained": true,
+        "det_N_lo": "5.112746987e-186",
+        "det_N_width": "8.3243e-239",
+        "D_N_lo": "1.740706682e-23",
+        "D_N_width": "8.2931e-77",
+        "lambda_min": "1.04905895e-34",
+        "lambda_max": "8.283337548e-5",
+        "kappa_2": "7.895969576e+29",
+        "cert_seconds": 0.094
+      },
+      "N14": {
+        "N": 14,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "all_midpoints_contained": true,
+        "det_N_lo": "6.119372519e-233",
+        "det_N_width": "4.724e-274",
+        "D_N_lo": "5.022159314e-25",
+        "D_N_width": "3.4258e-70",
+        "lambda_min": "3.531895532e-38",
+        "lambda_max": "0.000158612932",
+        "kappa_2": "4.490872692e+33",
+        "cert_seconds": 0.148
+      },
+      "N16": {
+        "N": 16,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "all_midpoints_contained": true,
+        "det_N_lo": "2.629602517e-283",
+        "det_N_width": "1.2135e-318",
+        "D_N_lo": "6.147120996e-26",
+        "D_N_width": "2.1822e-63",
+        "lambda_min": "4.978404652e-41",
+        "lambda_max": "0.0006684224913",
+        "kappa_2": "1.342643955e+37",
+        "cert_seconds": 0.234
+      }
+    }
+  },
+  "spectral_200zero_audit_reference": {
+    "N12": {
+      "lambda_min_spec": "1.048207529e-34",
+      "kappa_2_spec": "7.902383178e+29",
+      "gamma_first": 104.75,
+      "gamma_last": 118.75,
+      "delta_crit_100": 0.4874605575
+    },
+    "N14": {
+      "lambda_min_spec": "3.528292741e-38",
+      "kappa_2_spec": "4.495458387e+33",
+      "gamma_first": 108.0,
+      "gamma_last": 129.5,
+      "delta_crit_100": 0.4844317342
+    },
+    "N16": {
+      "lambda_min_spec": "4.924160771e-41",
+      "kappa_2_spec": "1.357434337e+37",
+      "gamma_first": 115.5,
+      "gamma_last": 139.25,
+      "delta_crit_100": 0.4513503093,
+      "delta_crit_120": 0.4885817547
+    }
+  },
+  "adversarial_finding": "Exact rational polynomial cross-convolution + universal Archimedean monomial moments dual-certified W_{2003, C1_Leg}^{(N)} > 0 for N=12, N=14, and N=16 (first c=2003 16x16 in campaign; 36.5x better conditioned than c=1009 N=16 and 49,567x better than c=1009 N=18). 200-zero audit also caught zero-tail/convention tightening at c=1009 N=16 (gamma_first 106.25 -> 100.25). Caveat: finite-dimensional positivity at c=2003 never proves the Riemann Hypothesis."
+}
