@@ -2,49 +2,84 @@ name: Riemann Lean 4.36.0 CI
 
 on:
   push:
-    branches: [exp/riemann]
-    paths: ['runs/riemann/lean/**', '.github/workflows/riemann-ci.yml']
+    branches:
+      - exp/riemann
+    paths:
+      - 'runs/riemann/lean/**'
+      - 'runs/riemann/MANIFEST.sha256'
+      - '.github/workflows/riemann-ci.yml'
+  pull_request:
+    branches:
+      - main
+      - exp/riemann
+    paths:
+      - 'runs/riemann/lean/**'
+      - 'runs/riemann/MANIFEST.sha256'
+      - '.github/workflows/riemann-ci.yml'
   workflow_dispatch:
 
 jobs:
-  verify:
+  verify-lean:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Install elan & Lean 4.36.0
-        run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Static Hygiene & Compile All Riemann Lean Files
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify MANIFEST.sha256 integrity
         run: |
           set -euo pipefail
-          COUNT=0
-          FAILED=0
-          for f in runs/riemann/lean/*.lean; do
-            COUNT=$((COUNT + 1))
-            echo "=== Compiling $f ==="
-            RC=0
-            OUT="$(lean "$f" 2>&1)" || RC=$?
-            echo "$OUT"
-            if [ "$RC" -ne 0 ]; then
-              echo "FAIL (compile rc=$RC): $f" >&2
-              FAILED=1
-            fi
-            if echo "$OUT" | grep -Eq 'sorryAx|ofReduceBool|trustCompiler|native_decide|bv_decide|_native\.'; then
-              echo "FAIL (forbidden axiom in output): $f" >&2
-              FAILED=1
-            fi
-            if echo "$OUT" | grep -q 'depends on axioms:'; then
-              EXTRA="$(echo "$OUT" | grep 'depends on axioms:' | sed -E 's/.*\[(.*)\]/\1/' | tr ',' '\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -Ev '^(|propext|Classical\.choice|Quot\.sound)$' || true)"
-              if [ -n "$EXTRA" ]; then
-                echo "FAIL (non-standard axioms in $f): $EXTRA" >&2
-                FAILED=1
-              fi
-            fi
-          done
-          echo "Total Lean files verified: $COUNT"
-          if [ "$COUNT" -lt 10 ]; then
-            echo "FAIL: Expected >= 10 Lean files" >&2
-            exit 1
-          fi
-          exit "$FAILED"
+          cd runs/riemann
+          sha256sum -c MANIFEST.sha256
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Compile all Lean files and enforce strict axiom whitelist
+        run: |
+          set -euo pipefail
+          lean --version
+          mkdir -p /tmp/riemann_olean
+          export LEAN_PATH="/tmp/riemann_olean"
+          lean -o /tmp/riemann_olean/RiemannWeilC8009Cert4x4.olean runs/riemann/lean/RiemannWeilC8009Cert4x4.lean
+          python3 - << 'PYEOF'
+          import glob, os, re, subprocess, sys
+
+          ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+          BANNED_RE = re.compile(r"(sorryAx|ofReduceBool|trustCompiler|native_decide|bv_decide|_native\.)")
+          AXIOM_LINE_RE = re.compile(r"depends on axioms:\s*\[([^\]]*)\]")
+
+          lean_files = sorted(glob.glob("runs/riemann/lean/*.lean"))
+          assert len(lean_files) > 0, "No .lean files found!"
+
+          for f in lean_files:
+              print(f"=== Compiling {f} ===", flush=True)
+              proc = subprocess.run(["lean", f], capture_output=True, text=True)
+              combined = (proc.stdout or "") + (proc.stderr or "")
+              print(combined, flush=True)
+              if proc.returncode != 0:
+                  print(f"ERROR: lean failed on {f} (exit {proc.returncode})", file=sys.stderr)
+                  sys.exit(proc.returncode)
+              if BANNED_RE.search(combined):
+                  print(f"ERROR: Forbidden axiom/construct detected in {f}!", file=sys.stderr)
+                  sys.exit(1)
+              axiom_checks = 0
+              for line in combined.splitlines():
+                  if "does not depend on any axioms" in line:
+                      axiom_checks += 1
+                  m = AXIOM_LINE_RE.search(line)
+                  if m:
+                      axiom_checks += 1
+                      found = [a.strip() for a in m.group(1).split(",") if a.strip()]
+                      bad = [a for a in found if a not in ALLOWED]
+                      if bad:
+                          print(f"ERROR: Non-whitelisted axioms {bad} in {f}: {line}", file=sys.stderr)
+                          sys.exit(1)
+              if axiom_checks == 0:
+                  print(f"ERROR: No #print axioms output verified in {f}!", file=sys.stderr)
+                  sys.exit(1)
+
+          print(f"SUCCESS: All {len(lean_files)} Lean files compiled cleanly with strict axiom whitelist.")
+          PYEOF
