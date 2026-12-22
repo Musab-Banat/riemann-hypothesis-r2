@@ -1,0 +1,201 @@
+{
+  "run_id": "riemann-r24-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-22T05:51:30.058209+00:00",
+  "total_elapsed_seconds": 114.996,
+  "W_127_N10_Hybrid": {
+    "c": 127,
+    "L": "2.422093543",
+    "prime_powers_count": 42,
+    "N": 10,
+    "basis": "anti_nodal_hybrid_C1_int_C2_half",
+    "iv_dps": 140,
+    "series_params": {
+      "x0": "0.5",
+      "M_bernoulli": 105,
+      "K_geom": 160
+    },
+    "elapsed_seconds": 56.374,
+    "max_entry_width": "1.6892e-66",
+    "sylvester_10_of_10": true,
+    "ldlt_10_of_10": true,
+    "D_10_lo": "3.456413901e-22",
+    "D_10_width": "1.2517e-61",
+    "det_10_lo": "1.256857884e-143",
+    "det_10_width": "2.0285e-184",
+    "all_midpoints_contained": true,
+    "lambda_min": "6.647183996e-27",
+    "lambda_max": "2.48497146e-5",
+    "kappa_2": "3.73838224e+21",
+    "minors_summary": [
+      {
+        "order": 1,
+        "certified_positive": true,
+        "det_lo": "4.977731047e-7",
+        "det_width": "1.058e-70",
+        "midpoint_contained": true
+      },
+      {
+        "order": 2,
+        "certified_positive": true,
+        "det_lo": "1.500061976e-14",
+        "det_width": "6.3052e-77",
+        "midpoint_contained": true
+      },
+      {
+        "order": 3,
+        "certified_positive": true,
+        "det_lo": "2.609827492e-25",
+        "det_width": "5.4091e-84",
+        "midpoint_contained": true
+      },
+      {
+        "order": 4,
+        "certified_positive": true,
+        "det_lo": "1.161182628e-37",
+        "det_width": "7.1987e-94",
+        "midpoint_contained": true
+      },
+      {
+        "order": 5,
+        "certified_positive": true,
+        "det_lo": "1.266985205e-51",
+        "det_width": "1.2862e-105",
+        "midpoint_contained": true
+      },
+      {
+        "order": 6,
+        "certified_positive": true,
+        "det_lo": "2.38624405e-67",
+        "det_width": "2.5352e-118",
+        "midpoint_contained": true
+      },
+      {
+        "order": 7,
+        "certified_positive": true,
+        "det_lo": "3.689813953e-84",
+        "det_width": "2.4208e-133",
+        "midpoint_contained": true
+      },
+      {
+        "order": 8,
+        "certified_positive": true,
+        "det_lo": "1.067076892e-102",
+        "det_width": "1.0514e-148",
+        "midpoint_contained": true
+      },
+      {
+        "order": 9,
+        "certified_positive": true,
+        "det_lo": "3.636306066e-122",
+        "det_width": "1.0878e-166",
+        "midpoint_contained": true
+      },
+      {
+        "order": 10,
+        "certified_positive": true,
+        "det_lo": "1.256857884e-143",
+        "det_width": "2.0285e-184",
+        "midpoint_contained": true
+      }
+    ]
+  },
+  "W_509_N10_Hybrid": {
+    "c": 509,
+    "L": "3.116224008",
+    "prime_powers_count": 115,
+    "N": 10,
+    "basis": "anti_nodal_hybrid_C1_int_C2_half",
+    "iv_dps": 140,
+    "series_params": {
+      "x0": "0.5",
+      "M_bernoulli": 105,
+      "K_geom": 160
+    },
+    "elapsed_seconds": 58.621,
+    "max_entry_width": "4.2956e-68",
+    "sylvester_10_of_10": true,
+    "ldlt_10_of_10": true,
+    "D_10_lo": "2.07991439e-24",
+    "D_10_width": "1.4664e-61",
+    "det_10_lo": "7.040247685e-158",
+    "det_10_width": "1.8957e-194",
+    "all_midpoints_contained": true,
+    "lambda_min": "4.576839909e-29",
+    "lambda_max": "3.540805141e-6",
+    "kappa_2": "7.736353491e+22",
+    "minors_summary": [
+      {
+        "order": 1,
+        "certified_positive": true,
+        "det_lo": "4.76142281e-8",
+        "det_width": "1.3417e-70",
+        "midpoint_contained": true
+      },
+      {
+        "order": 2,
+        "certified_positive": true,
+        "det_lo": "5.87747413e-16",
+        "det_width": "7.6655e-78",
+        "midpoint_contained": true
+      },
+      {
+        "order": 3,
+        "certified_positive": true,
+        "det_lo": "5.509758575e-28",
+        "det_width": "2.3732e-85",
+        "midpoint_contained": true
+      },
+      {
+        "order": 4,
+        "certified_positive": true,
+        "det_lo": "1.195935414e-40",
+        "det_width": "1.6913e-96",
+        "midpoint_contained": true
+      },
+      {
+        "order": 5,
+        "certified_positive": true,
+        "det_lo": "2.669914147e-56",
+        "det_width": "1.1976e-108",
+        "midpoint_contained": true
+      },
+      {
+        "order": 6,
+        "certified_positive": true,
+        "det_lo": "5.173470189e-73",
+        "det_width": "6.4608e-123",
+        "midpoint_contained": true
+      },
+      {
+        "order": 7,
+        "certified_positive": true,
+        "det_lo": "7.511512647e-92",
+        "det_width": "3.7071e-139",
+        "midpoint_contained": true
+      },
+      {
+        "order": 8,
+        "certified_positive": true,
+        "det_lo": "3.527777503e-112",
+        "det_width": "2.8546e-156",
+        "midpoint_contained": true
+      },
+      {
+        "order": 9,
+        "certified_positive": true,
+        "det_lo": "3.384873781e-134",
+        "det_width": "3.6093e-176",
+        "midpoint_contained": true
+      },
+      {
+        "order": 10,
+        "certified_positive": true,
+        "det_lo": "7.040247685e-158",
+        "det_width": "1.8957e-194",
+        "midpoint_contained": true
+      }
+    ]
+  },
+  "adversarial_finding": "Dual outward-rounded mpmath.iv certification broke the N=8 barrier for BOTH W_{127,hybrid}^{(10)} (42 prime powers, Sylvester 10/10=True, LDL^T 10/10=True, det_10=1.256857884e-143, kappa=3.73838224e+21) and W_{509,hybrid}^{(10)} (115 prime powers, Sylvester 10/10=True, LDL^T 10/10=True, det_10=7.040247685e-158, kappa=7.736353491e+22). Caveat: finite-dimensional N=10 positivity never proves the Riemann Hypothesis."
+}

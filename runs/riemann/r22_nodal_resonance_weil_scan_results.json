@@ -1,0 +1,70 @@
+{
+  "run_id": "riemann-r22-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-22T03:55:58.469716+00:00",
+  "total_elapsed_seconds": 45.314,
+  "gamma1": "14.1347251417347",
+  "iv_params": {
+    "N": 6,
+    "iv_dps": 100,
+    "M_bernoulli": 80,
+    "K_geom": 130
+  },
+  "points": [
+    {
+      "label": "antinode_13.59pi_c421",
+      "c_eff": 421.0,
+      "L": "3.021316417",
+      "gamma1_L_over_pi": 13.593576,
+      "prime_powers_count": 100,
+      "elapsed_seconds": 15.63,
+      "max_entry_width": "6.9645e-50",
+      "sylvester_6_of_6": true,
+      "ldlt_6_of_6": true,
+      "det_6_lo": "1.480956449e-89",
+      "det_6_width": "1.0703e-112",
+      "lambda_min": "8.878008456e-28",
+      "lambda_max": "1.424066736e-5",
+      "kappa_2": "1.6040385e+22"
+    },
+    {
+      "label": "exact_node_14.00pi",
+      "c_eff": 504.3634,
+      "L": "3.111648561",
+      "gamma1_L_over_pi": 14.0,
+      "prime_powers_count": 115,
+      "elapsed_seconds": 14.769,
+      "max_entry_width": "4.5976e-50",
+      "sylvester_6_of_6": true,
+      "ldlt_6_of_6": true,
+      "det_6_lo": "4.975377947e-101",
+      "det_6_width": "1.4346e-121",
+      "lambda_min": "2.015579874e-30",
+      "lambda_max": "4.053256935e-7",
+      "kappa_2": "2.010963191e+23"
+    },
+    {
+      "label": "antinode_14.44pi_c613",
+      "c_eff": 613.0,
+      "L": "3.209182468",
+      "gamma1_L_over_pi": 14.438827,
+      "prime_powers_count": 132,
+      "elapsed_seconds": 14.875,
+      "max_entry_width": "3.0198e-50",
+      "sylvester_6_of_6": true,
+      "ldlt_6_of_6": true,
+      "det_6_lo": "3.323067696e-90",
+      "det_6_width": "9.3251e-113",
+      "lambda_min": "2.132870866e-28",
+      "lambda_max": "1.119609696e-5",
+      "kappa_2": "5.249308404e+22"
+    }
+  ],
+  "resonance_ratios": {
+    "lambda_max_drop_421_to_node": 35.134,
+    "lambda_max_rebound_node_to_613": 27.622,
+    "kappa_drop_421_to_node": 0.08,
+    "kappa_rebound_node_to_613": 0.261
+  },
+  "adversarial_finding": "Certified dual-interval (Sylvester 6/6 + LDL^T 6/6) scan across gamma_1*L = 13.59pi -> exact 14.00pi -> 14.44pi proves W^(6)(L) > 0 survives even right at the exact gamma_1*L=14*pi nodal notch (det_6=4.975377947e-101). lambda_max drops by 35.13x into the node and rebounds by 27.62x at c=613; kappa_2 drops by 0.08x and rebounds by 0.26x. Caveat: finite-cutoff positivity never proves the Riemann Hypothesis."
+}

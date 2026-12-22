@@ -1,0 +1,105 @@
+{
+  "run_id": "riemann-r17-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T22:39:25.178298+00:00",
+  "elapsed_seconds": 10.474,
+  "cutoff_c": 53,
+  "N": 6,
+  "iv_dps": 85,
+  "series_params": {
+    "x0": "0.5",
+    "M_bernoulli": 80,
+    "K_geom": 110
+  },
+  "max_entry_interval_width": "1.51333e-46",
+  "max_region1_tail_bound": "3.77591e-47",
+  "max_region2_tail_bound": "1.48228e-49",
+  "all_6_minors_certified_positive": true,
+  "sylvester_minors_iv": [
+    {
+      "k": 1,
+      "lo": "7.883980087e-7",
+      "hi": "7.883980087e-7",
+      "width": "5.92917e-49",
+      "certified_strictly_positive": true,
+      "midpoint_contained": true
+    },
+    {
+      "k": 2,
+      "lo": "3.76789463e-16",
+      "hi": "3.76789463e-16",
+      "width": "1.4302e-54",
+      "certified_strictly_positive": true,
+      "midpoint_contained": true
+    },
+    {
+      "k": 3,
+      "lo": "1.418580806e-27",
+      "hi": "1.418580806e-27",
+      "width": "1.99921e-62",
+      "certified_strictly_positive": true,
+      "midpoint_contained": true
+    },
+    {
+      "k": 4,
+      "lo": "4.274267514e-41",
+      "hi": "4.274267514e-41",
+      "width": "7.40824e-72",
+      "certified_strictly_positive": true,
+      "midpoint_contained": true
+    },
+    {
+      "k": 5,
+      "lo": "2.784661368e-56",
+      "hi": "2.784661368e-56",
+      "width": "4.94714e-83",
+      "certified_strictly_positive": true,
+      "midpoint_contained": true
+    },
+    {
+      "k": 6,
+      "lo": "7.135286729e-73",
+      "hi": "7.135286729e-73",
+      "width": "1.5022e-95",
+      "certified_strictly_positive": true,
+      "midpoint_contained": true
+    }
+  ],
+  "lean_3x3_schur_certificate_S1e14": {
+    "scale_S": "1e14",
+    "a": [
+      78839800,
+      78839801
+    ],
+    "b": [
+      86698330,
+      86698331
+    ],
+    "c": [
+      116251070,
+      116251071
+    ],
+    "d": [
+      -82652957,
+      -82652956
+    ],
+    "e": [
+      95325399,
+      95325400
+    ],
+    "f": [
+      -100153689,
+      -100153688
+    ],
+    "schur_A_lo": "3767696690151",
+    "schur_C_lo": "78279223426000",
+    "schur_B_interval": [
+      "-17170900946445",
+      "-17170543974600"
+    ],
+    "schur_B_abs_hi": "17170900946445",
+    "m3_lower_bound": "92531697105025919187975",
+    "certified_3x3_pd_for_lean": true
+  },
+  "adversarial_finding": "Rigorous mpmath.iv certification of the FULL N=6 C^1 Hann compact time-domain Weil Gram matrix W_{53}^{(6)} (iv.dps=85, M_bernoulli=80, K_geom=110, max entry width=1.513e-46): certified_strictly_positive=[True, True, True, True, True, True] (all 6/6=True!). Also extracted exact integer-scaled 3x3 Schur-interval bounds at S=1e14 (m3_lo=92531697105025919187975 > 0: True). Caveat: finite-cutoff positivity W_{53}^{(6)} > 0 is a certified partial result and NEVER proves the Riemann Hypothesis."
+}

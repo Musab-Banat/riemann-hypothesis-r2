@@ -1,0 +1,133 @@
+{
+  "run_id": "riemann-r18-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-22T00:00:58.583408+00:00",
+  "elapsed_seconds": 16.9,
+  "N": 6,
+  "iv_dps": 80,
+  "series_params": {
+    "x0": "0.5",
+    "M_bernoulli": 70,
+    "K_geom": 100
+  },
+  "cutoffs": {
+    "c_127": {
+      "c": 127,
+      "num_prime_powers": 42,
+      "two_L": "4.84419",
+      "elapsed_seconds": 8.462,
+      "max_entry_interval_width": "2.487e-41",
+      "all_6_minors_certified_positive": true,
+      "lambda_min": "4.0032761e-25",
+      "lambda_max": "8.1457774e-6",
+      "condition_number_kappa": "2.0347778e+19",
+      "sylvester_minors_iv": [
+        {
+          "k": 1,
+          "lo": "4.977731047e-7",
+          "width": "1.7557e-44",
+          "certified_strictly_positive": true,
+          "midpoint_contained": true
+        },
+        {
+          "k": 2,
+          "lo": "7.601619689e-17",
+          "width": "2.645e-50",
+          "certified_strictly_positive": true,
+          "midpoint_contained": true
+        },
+        {
+          "k": 3,
+          "lo": "2.136789765e-29",
+          "width": "1.0861e-58",
+          "certified_strictly_positive": true,
+          "midpoint_contained": true
+        },
+        {
+          "k": 4,
+          "lo": "2.314899757e-44",
+          "width": "2.5875e-69",
+          "certified_strictly_positive": true,
+          "midpoint_contained": true
+        },
+        {
+          "k": 5,
+          "lo": "2.410335964e-61",
+          "width": "4.9428e-82",
+          "certified_strictly_positive": true,
+          "midpoint_contained": true
+        },
+        {
+          "k": 6,
+          "lo": "2.755787499e-80",
+          "width": "1.6821e-96",
+          "certified_strictly_positive": true,
+          "midpoint_contained": true
+        }
+      ]
+    },
+    "c_257": {
+      "c": 257,
+      "num_prime_powers": 70,
+      "two_L": "5.54908",
+      "elapsed_seconds": 8.422,
+      "max_entry_interval_width": "2.4622e-42",
+      "all_6_minors_certified_positive": true,
+      "lambda_min": "5.9931303e-27",
+      "lambda_max": "2.6522068e-5",
+      "condition_number_kappa": "4.4254116e+21",
+      "sylvester_minors_iv": [
+        {
+          "k": 1,
+          "lo": "1.825400235e-6",
+          "width": "2.0108e-44",
+          "certified_strictly_positive": true,
+          "midpoint_contained": true
+        },
+        {
+          "k": 2,
+          "lo": "1.397309192e-16",
+          "width": "1.1098e-49",
+          "certified_strictly_positive": true,
+          "midpoint_contained": true
+        },
+        {
+          "k": 3,
+          "lo": "5.785138017e-30",
+          "width": "2.224e-58",
+          "certified_strictly_positive": true,
+          "midpoint_contained": true
+        },
+        {
+          "k": 4,
+          "lo": "2.172520538e-46",
+          "width": "7.3037e-70",
+          "certified_strictly_positive": true,
+          "midpoint_contained": true
+        },
+        {
+          "k": 5,
+          "lo": "3.328910644e-65",
+          "width": "4.3445e-84",
+          "certified_strictly_positive": true,
+          "midpoint_contained": true
+        },
+        {
+          "k": 6,
+          "lo": "3.93308614e-86",
+          "width": "1.8611e-100",
+          "certified_strictly_positive": true,
+          "midpoint_contained": true
+        }
+      ]
+    }
+  },
+  "c53_reference": {
+    "c": 53,
+    "num_prime_powers": 23,
+    "two_L": "3.97029",
+    "det_6_lo": "7.135286729e-73",
+    "kappa": "5.4668e+17"
+  },
+  "adversarial_finding": "Rigorous mpmath.iv certification of N=6 C^1 Hann compact Weil Gram matrices at c=127 (42 prime powers, all 6/6 certified=True, det_6=2.755787499e-80, kappa=2.0347778e+19) and c=257 (70 prime powers, all 6/6 certified=True, det_6=3.93308614e-86, kappa=4.4254116e+21). Self-caught docstring discrepancy fixed: exact prime-power counts are 42 (<127) and 70 (<257), not 38/64. Caveat: finite-cutoff positivity W_c^(6) > 0 up to c=257 is a certified partial result and NEVER proves the Riemann Hypothesis."
+}
