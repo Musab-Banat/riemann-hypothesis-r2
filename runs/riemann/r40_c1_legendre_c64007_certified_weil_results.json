@@ -1,0 +1,57 @@
+{
+  "run_id": "riemann-r40-20261223",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-22T22:23:30.412558+00:00",
+  "total_elapsed_seconds": 101.373,
+  "W_64007_C1_Legendre_N12": {
+    "c": 64007,
+    "L": "5.533373866",
+    "prime_powers_count": 6505,
+    "basis": "C1_even_Legendre_P2k_1_minus_t2_sq",
+    "iv_dps": 220,
+    "series_params": {"x0": "0.5", "M_bernoulli": 160, "K_geom": 260},
+    "independent_mpquad_max_err_60dps": "1.0495e-60",
+    "max_entry_width_full_16x16": "2.7359e-99",
+    "timings_seconds": {"exact_poly_convolution": 2.632, "universal_moments": 10.016, "matrix_assembly": 80.295, "total": 93.848},
+    "certifications": {
+      "N4": {"N": 4, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "2.619862478e-45", "det_N_width": "2.2206e-138", "D_N_lo": "1.408092774e-14", "D_N_width": "9.3064e-107", "lambda_min": "1.456645593e-16", "lambda_max": "2.886891917e-8", "kappa_2": "198187667.1", "cert_seconds": 0.005},
+      "N8": {"N": 8, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "5.234610635e-119", "det_N_width": "2.7542e-197", "D_N_lo": "1.383810585e-20", "D_N_width": "1.2492e-96", "lambda_min": "6.972009239e-27", "lambda_max": "7.084602013e-7", "kappa_2": "1.016149258e+20", "cert_seconds": 0.028},
+      "N12": {"N": 12, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "9.720176262e-216", "det_N_width": "2.5474e-272", "D_N_lo": "5.628029655e-26", "D_N_width": "3.6769e-84", "lambda_min": "9.384705587e-38", "lambda_max": "7.215510826e-6", "kappa_2": "7.688585176e+31", "cert_seconds": 0.108}
+    }
+  },
+  "W_64007_4x4_lean_cert": {
+    "scale_exp": 18,
+    "box": {
+      "a": {"lo": 6610912244, "hi": 6610912245, "width": 1, "sign": "pos"},
+      "b": {"lo": 3310961591, "hi": 3310961592, "width": 1, "sign": "pos"},
+      "c": {"lo": 2667147787, "hi": 2667147788, "width": 1, "sign": "pos"},
+      "g": {"lo": 22609324659, "hi": 22609324660, "width": 1, "sign": "pos"},
+      "u": {"lo": 4510979739, "hi": 4510979740, "width": 1, "sign": "pos"},
+      "v": {"lo": -529915834, "hi": -529915833, "width": 1, "sign": "neg"},
+      "w": {"lo": -8573815405, "hi": -8573815404, "width": 1, "sign": "neg"},
+      "d": {"lo": 420203402, "hi": 420203403, "width": 1, "sign": "pos"},
+      "e": {"lo": -4214773729, "hi": -4214773728, "width": 1, "sign": "neg"},
+      "f": {"lo": 6178637857, "hi": 6178637858, "width": 1, "sign": "pos"}
+    },
+    "corners_ok": 1024,
+    "total_corners": 1024,
+    "interval_schur": {
+      "S11": [1539538306665152604, 1539538325608985919],
+      "S22": [17351469170511888472, 17351469180849780171],
+      "S33": [75957950617738910771, 75957950664106778484],
+      "S12": [5168367401290561675, 5168367413362572895],
+      "S13": [10812808318419687951, 10812808342330169068],
+      "S23": [36303032119180598338, 36303032141073879678],
+      "T11": [1229745414340393193910687919700063, 1230214818439266995194716405606524],
+      "T22": [23350423824146216972396891990309060, 23352451222909899690635296993588395],
+      "T12": [5342312139719298928967229974560292, 5343287674349072643230377582376157],
+      "T12_abs_hi": 5343287674349072643230377582376157,
+      "U11_lo": 164353449797756751994588836762656814059444572490606411291629382131,
+      "U11_lo_positive": true
+    },
+    "rational_box_50k_audit": {"trials": 50000, "all_positive_ok": 50000, "corner_lift_inequality_ok": 50000, "min_ratio_q_over_Dqcorner": 1.0000000000052804}
+  },
+  "zero_crossing_interval_mul_100k_audit": {"trials": 100000, "both_straddle_count": 100000, "int_mul_bounds_box_ok": 100000, "int_sq_bounds_box_ok": 100000},
+  "q4_scaling_20k_audit": {"trials": 20000, "q4_scale_homogeneity_and_pos_ok": 20000},
+  "adversarial_finding": "Dual-certified W_{64007, C^1-Leg}^{(12)} > 0 (6505 prime powers < 64007, L = 5.5333738657, dps=220) and extracted exact 10^18 integer-interval 4x4 box (corners_ok=1024/1024, U11_lo_positive=True, 50k rational-box trials=50000/50000, 20k Q^4 scaling trials=20000/20000, 100k zero-crossing mul/sq trials=100000/100000). Caveat: finite-dimensional positivity at c=64007, N=12 is strictly a local certified submatrix check and NEVER proves the Riemann Hypothesis."
+}
