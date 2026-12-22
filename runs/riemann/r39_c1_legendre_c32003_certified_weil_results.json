@@ -1,0 +1,185 @@
+{
+  "run_id": "riemann-r39-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-22T20:31:12.014601+00:00",
+  "total_elapsed_seconds": 61.832,
+  "W_32003_C1_Legendre_N12": {
+    "c": 32003,
+    "L": "5.186792464",
+    "prime_powers_count": 3507,
+    "basis": "C1_even_Legendre_P2k_1_minus_t2_sq",
+    "iv_dps": 200,
+    "series_params": {
+      "x0": "0.5",
+      "M_bernoulli": 160,
+      "K_geom": 260
+    },
+    "independent_mpquad_max_err_60dps": "1.0495e-60",
+    "max_entry_width_full_16x16": "2.5646e-99",
+    "timings_seconds": {
+      "exact_poly_convolution": 2.735,
+      "universal_moments": 10.108,
+      "matrix_assembly": 43.545,
+      "total": 56.951
+    },
+    "certifications": {
+      "N4": {
+        "N": 4,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "all_midpoints_contained": true,
+        "det_N_lo": "3.896498603e-44",
+        "det_N_width": "3.5406e-136",
+        "D_N_lo": "2.875101979e-15",
+        "D_N_width": "2.636e-106",
+        "lambda_min": "1.365124011e-17",
+        "lambda_max": "3.669985701e-7",
+        "kappa_2": "2.688389972e+10",
+        "cert_seconds": 0.006
+      },
+      "N8": {
+        "N": 8,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "all_midpoints_contained": true,
+        "det_N_lo": "4.436143341e-116",
+        "det_N_width": "1.7996e-192",
+        "D_N_lo": "1.019102953e-21",
+        "D_N_width": "5.6578e-96",
+        "lambda_min": "1.83185402e-28",
+        "lambda_max": "1.030975597e-6",
+        "kappa_2": "5.628044516e+21",
+        "cert_seconds": 0.031
+      },
+      "N12": {
+        "N": 12,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "all_midpoints_contained": true,
+        "det_N_lo": "2.448841033e-209",
+        "det_N_width": "1.1219e-261",
+        "D_N_lo": "1.488281608e-26",
+        "D_N_width": "1.9584e-83",
+        "lambda_min": "9.710968711e-38",
+        "lambda_max": "5.514235665e-6",
+        "kappa_2": "5.678357978e+31",
+        "cert_seconds": 0.096
+      }
+    }
+  },
+  "W_32003_4x4_lean_cert": {
+    "scale_exp": 18,
+    "box": {
+      "a": {
+        "lo": 78493516375,
+        "hi": 78493516376,
+        "width": 1,
+        "sign": "pos"
+      },
+      "b": {
+        "lo": 86452486465,
+        "hi": 86452486466,
+        "width": 1,
+        "sign": "pos"
+      },
+      "c": {
+        "lo": 100147072719,
+        "hi": 100147072720,
+        "width": 1,
+        "sign": "pos"
+      },
+      "g": {
+        "lo": 103315617200,
+        "hi": 103315617201,
+        "width": 1,
+        "sign": "pos"
+      },
+      "u": {
+        "lo": 82340658194,
+        "hi": 82340658195,
+        "width": 1,
+        "sign": "pos"
+      },
+      "v": {
+        "lo": 88328736655,
+        "hi": 88328736656,
+        "width": 1,
+        "sign": "pos"
+      },
+      "w": {
+        "lo": 88881679959,
+        "hi": 88881679960,
+        "width": 1,
+        "sign": "pos"
+      },
+      "d": {
+        "lo": 92896634939,
+        "hi": 92896634940,
+        "width": 1,
+        "sign": "pos"
+      },
+      "e": {
+        "lo": 93683037182,
+        "hi": 93683037183,
+        "width": 1,
+        "sign": "pos"
+      },
+      "f": {
+        "lo": 101426593941,
+        "hi": 101426593942,
+        "width": 1,
+        "sign": "pos"
+      }
+    },
+    "corners_ok": 1024,
+    "total_corners": 1024,
+    "interval_schur": {
+      "S11": [
+        5975670014122706350,
+        5975670343750025580
+      ],
+      "S22": [
+        58930173132144211289,
+        58930173487442273695
+      ],
+      "S33": [
+        209653057969566048400,
+        209653058329138541895
+      ],
+      "S12": [
+        18737221978930330205,
+        18737222320989876370
+      ],
+      "S13": [
+        34934983721309583050,
+        34934984064708474762
+      ],
+      "S23": [
+        110523509638646670115,
+        110523509995777197047
+      ],
+      "T11": [
+        1063768206612479744282059859017608250,
+        1063802573242975780408036159275776075
+      ],
+      "T22": [
+        32364380276430256389202216458696383356,
+        32364475525761910747109586005304371600
+      ],
+      "T12": [
+        5867459202581545788419025493820556310,
+        5867516152430094284049786719579437010
+      ],
+      "T12_abs_hi": 5867516152430094284049786719579437010,
+      "U11_lo": 452965754467857542044586819060732123902905176708828636259767670546900,
+      "U11_lo_positive": true
+    },
+    "rational_box_50k_audit": {
+      "trials": 50000,
+      "all_positive_ok": 50000,
+      "corner_lift_inequality_ok": 50000,
+      "min_ratio_q_over_Dqcorner": 1.0000000000009883
+    }
+  },
+  "adversarial_finding": "Dual-certified W_{32003, C^1-Leg}^{(12)} > 0 (3507 prime powers < 32003, L = 5.1867924637, dps=200) and extracted exact 10^18 integer-interval 4x4 box (corners_ok=1024/1024, U11_lo_positive=True, 50k rational-box trials=50000/50000). Caveat: finite-dimensional positivity at c=32003, N=12 is strictly a local certified submatrix check and NEVER proves the Riemann Hypothesis."
+}
