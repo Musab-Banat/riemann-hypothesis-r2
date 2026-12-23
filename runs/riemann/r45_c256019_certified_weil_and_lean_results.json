@@ -1,0 +1,23 @@
+{
+  "run_id": "riemann-r45-20261223",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-23T03:39:38.706132+00:00",
+  "total_elapsed_seconds": 270.258,
+  "W_256019_C1_Legendre_N12_certified": {
+    "c": 256019,
+    "L": "6.22650346973",
+    "prime_powers_count": 22673,
+    "iv_dps": 220,
+    "max_iv_entry_width": "3.07866e-99",
+    "certifications": {
+      "N4": {"N": 4, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "2.9841599e-46", "det_N_width": "4.1972e-138", "D_N_lo": "2.690453741e-15", "D_N_width": "3.8159e-106", "lambda_min": "1.092721052e-17", "lambda_max": "4.436898103e-8", "kappa_2": "4060412394.0"},
+      "N8": {"N": 8, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "4.639129853e-123", "det_N_width": "2.2088e-198", "D_N_lo": "1.805541475e-22", "D_N_width": "1.2278e-95", "lambda_min": "2.543097612e-29", "lambda_max": "3.274399842e-7", "kappa_2": "1.287563571e+22"},
+      "N12": {"N": 12, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "3.654313977e-224", "det_N_width": "2.0409e-279", "D_N_lo": "3.555191036e-28", "D_N_width": "4.1281e-83", "lambda_min": "1.199057599e-39", "lambda_max": "3.402158035e-6", "kappa_2": "2.837359973e+33"}
+    }
+  },
+  "W_256019_4x4_box_scale_tests": {
+    "scale_20": {"scale_exp": 20, "corners_ok": 1024, "U11_lo_positive": true, "U11_lo": "173078275190956478496230136301255272141551875941018804120665817445865840428133631", "rational_box_50k_ok": 50000, "negative_entries": []}
+  },
+  "c256019_lean_cert": {"file": "runs/riemann/lean/RiemannRationalBoxLiftC256019.lean", "lines": 163, "scale_exp": 20, "S11_lo": "22412812685123805364571", "T11_lo": "56684073827994179305270567596720178332117", "U11_lo": "173078275190956478496230136301255272141551875941018804120665817445865840428133631"},
+  "adversarial_finding": "Dual-certified W_{256019, C^1-Leg}^{(12)} > 0 (22673 prime powers < 256019, L = 6.22650347, dps=220; Sylvester & LDL^T positive for N=4,8,12) and generated zero-duplication RiemannRationalBoxLiftC256019.lean at scale 10^20. Caveat: finite-dimensional positivity at c=256019, N=12 NEVER proves the Riemann Hypothesis."
+}
