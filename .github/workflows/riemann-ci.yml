@@ -5,16 +5,14 @@ on:
     branches:
       - exp/riemann
     paths:
-      - 'runs/riemann/lean/**'
-      - 'runs/riemann/MANIFEST.sha256'
+      - 'runs/riemann/**'
       - '.github/workflows/riemann-ci.yml'
   pull_request:
     branches:
       - main
       - exp/riemann
     paths:
-      - 'runs/riemann/lean/**'
-      - 'runs/riemann/MANIFEST.sha256'
+      - 'runs/riemann/**'
       - '.github/workflows/riemann-ci.yml'
   workflow_dispatch:
 
@@ -25,10 +23,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify MANIFEST.sha256 integrity
+      - name: Verify MANIFEST.sha256 completeness and integrity (fail-closed)
+        id: manifest_completeness_gate
         run: |
           set -euo pipefail
           cd runs/riemann
+          comm -23 <(find . -type f ! -name 'MANIFEST.sha256' | sed 's|^\./||' | sort) <(awk '{print $2}' MANIFEST.sha256 | sort) > /tmp/unlisted.txt
+          comm -23 <(awk '{print $2}' MANIFEST.sha256 | sort) <(find . -type f ! -name 'MANIFEST.sha256' | sed 's|^\./||' | sort) > /tmp/missing.txt
+          if [ -s /tmp/unlisted.txt ] || [ -s /tmp/missing.txt ]; then
+            echo "ERROR: MANIFEST.sha256 completeness mismatch (fail-closed gate)!"
+            echo "Unlisted files in runs/riemann/:"
+            cat /tmp/unlisted.txt
+            echo "Missing files listed in MANIFEST.sha256:"
+            cat /tmp/missing.txt
+            exit 1
+          fi
           sha256sum -c MANIFEST.sha256
 
       - name: Install elan and Lean 4.36.0
