@@ -1,0 +1,154 @@
+{
+  "run_id": "riemann-r53-20261223",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-23T15:06:21.321018+00:00",
+  "total_elapsed_seconds": 150.338,
+  "assembly_seconds": 143.561,
+  "W_2048003_C0_Legendre_N16_certified": {
+    "c": 2048003,
+    "basis": "C^0-Legendre: (1 - u^2) P_{2k}(u)",
+    "L": "7.26618786499",
+    "prime_powers_count": 152557,
+    "iv_dps": 280,
+    "max_iv_entry_width": "5.34624e-120",
+    "certifications": {
+      "N4": {
+        "N": 4,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "det_N_lo": "6.15593529e-37",
+        "D_N_lo": "2.272560189e-13",
+        "lambda_min": "9.861901013e-16",
+        "kappa_2": "4.41937756e+10"
+      },
+      "N8": {
+        "N": 8,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "det_N_lo": "1.778603524e-106",
+        "D_N_lo": "1.699033189e-21",
+        "lambda_min": "2.446106034e-28",
+        "kappa_2": "5.430236926e+23"
+      },
+      "N12": {
+        "N": 12,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "det_N_lo": "3.269915225e-204",
+        "D_N_lo": "6.770743729e-29",
+        "lambda_min": "2.592090696e-40",
+        "kappa_2": "9.288052694e+35"
+      },
+      "N16": {
+        "N": 16,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "det_N_lo": "7.438660531e-325",
+        "D_N_lo": "3.37698324e-33",
+        "lambda_min": "3.423727853e-49",
+        "kappa_2": "1.751385977e+45"
+      }
+    }
+  },
+  "W_2048003_C0_L2_generalized_spectrum": {
+    "by_dim": {
+      "N4": {
+        "N": 4,
+        "raw_W_lambda_min": "9.861901013e-16",
+        "raw_W_lambda_max": "4.358346404e-5",
+        "raw_W_kappa_2": "4.41937756e+10",
+        "L2_gram_G_lambda_min": "0.02768270758",
+        "L2_gram_G_lambda_max": "8.454525112",
+        "L2_gram_G_kappa_2": "305.4081718",
+        "L2_orthonormal_Wtilde_lambda_min": "2.085066635e-16",
+        "L2_orthonormal_Wtilde_lambda_max": "0.001335871276",
+        "L2_orthonormal_Wtilde_kappa_2": "6.406851723e+12",
+        "kappa_improvement_factor": "0.00689789"
+      },
+      "N8": {
+        "N": 8,
+        "raw_W_lambda_min": "2.446106034e-28",
+        "raw_W_lambda_max": "0.0001328293531",
+        "raw_W_kappa_2": "5.430236926e+23",
+        "L2_gram_G_lambda_min": "0.001284438184",
+        "L2_gram_G_lambda_max": "8.454530413",
+        "L2_gram_G_kappa_2": "6582.278942",
+        "L2_orthonormal_Wtilde_lambda_min": "7.426728273e-29",
+        "L2_orthonormal_Wtilde_lambda_max": "0.08699040548",
+        "L2_orthonormal_Wtilde_kappa_2": "1.171315312e+27",
+        "kappa_improvement_factor": "0.000463602"
+      },
+      "N12": {
+        "N": 12,
+        "raw_W_lambda_min": "2.592090696e-40",
+        "raw_W_lambda_max": "0.0002407547497",
+        "raw_W_kappa_2": "9.288052694e+35",
+        "L2_gram_G_lambda_min": "0.0001947391115",
+        "L2_gram_G_lambda_max": "8.454530413",
+        "L2_gram_G_kappa_2": "43414.65023",
+        "L2_orthonormal_Wtilde_lambda_min": "9.711372458e-41",
+        "L2_orthonormal_Wtilde_lambda_max": "0.5447241188",
+        "L2_orthonormal_Wtilde_kappa_2": "5.609136311e+39",
+        "kappa_improvement_factor": "0.000165588"
+      },
+      "N16": {
+        "N": 16,
+        "raw_W_lambda_min": "3.423727853e-49",
+        "raw_W_lambda_max": "0.000599626895",
+        "raw_W_kappa_2": "1.751385977e+45",
+        "L2_gram_G_lambda_min": "4.968897059e-5",
+        "L2_gram_G_lambda_max": "8.454530413",
+        "L2_gram_G_kappa_2": "170149.0353",
+        "L2_orthonormal_Wtilde_lambda_min": "1.487961104e-49",
+        "L2_orthonormal_Wtilde_lambda_max": "0.7359582336",
+        "L2_orthonormal_Wtilde_kappa_2": "4.94608516e+48",
+        "kappa_improvement_factor": "0.000354095"
+      }
+    },
+    "decay_slopes_dec_per_dim": {
+      "raw_W_lambda_min_slope": -2.8088,
+      "L2_orthonormal_Wtilde_lambda_min_slope": -2.7831,
+      "raw_W_kappa_2_slope": 2.9007,
+      "L2_orthonormal_Wtilde_kappa_2_slope": 3.0086
+    }
+  },
+  "c2048003_C0_horizon_N16": {
+    "c": 2048003,
+    "N": 16,
+    "gamma_max": 500.0,
+    "N16": {
+      "N": 16,
+      "chol_max_rel_err": "1.36879e-151",
+      "gamma_grid_count": 1945,
+      "detected_count": 1582,
+      "gamma_first": 344.75,
+      "first_miss": 345.0,
+      "gamma_last": 495.25,
+      "delta_crit_100": 0.232695792038,
+      "delta_crit_120": 0.257051616093,
+      "delta_crit_140": 0.26837073396,
+      "delta_crit_160": 0.285213142711,
+      "delta_crit_180": 0.316948817271,
+      "delta_crit_200": 0.332149440709,
+      "delta_crit_220": 0.354545068625
+    }
+  },
+  "W_2048003_C0_4x4_box_scale_tests": {
+    "scale_18": {
+      "scale_exp": 18,
+      "corners_ok": 1024,
+      "U11_lo_positive": true,
+      "U11_lo": "3835701913550036876799708495381058572039499535029020592847188065060163144669016352320",
+      "rational_box_50k_ok": 50000,
+      "negative_entries": []
+    }
+  },
+  "c2048003_c0_lean_cert": {
+    "file": "runs/riemann/lean/RiemannRationalBoxLiftC2048003C0.lean",
+    "theorem": "weil_c2048003_c0_4x4_rational_box_pos_def",
+    "lines": 163,
+    "scale_exp": 18,
+    "U11_lo": "3835701913550036876799708495381058572039499535029020592847188065060163144669016352320"
+  },
+  "adversarial_finding": "Two-Million Octave (11th consecutive octave): W_{2048003, C^0-Leg}^{(16)} > 0 dual-certified in 143.561s (152557 prime powers, L=7.266187865, dps=280; Sylvester & LDL^T positive N=4..16), L^2 decay slope=-2.7831 digits/dim, exact W_prime-inversion horizon at N=16: gamma_first=344.75, gamma_last=495.25, delta_crit_100=0.232695792038, delta_crit_160=0.285213142711, delta_crit_200=0.332149440709, delta_crit_220=0.354545068625; and generated 21st Lean 4.36.0 file RiemannRationalBoxLiftC2048003C0.lean (scale 10^18). Caveat: finite-dimensional positivity at c=2048003 NEVER proves the Riemann Hypothesis."
+}
