@@ -1,0 +1,27 @@
+{
+  "run_id": "riemann-r51-20261223",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-23T12:25:27+00:00",
+  "total_elapsed_seconds": 383.907,
+  "part_A_connes_kastoris_remark_10_3c_benchmark": {
+    "lambda_2.0": {"lambda": "2.0", "c_equals_lambda_sq": 4.0, "L_equals_log_lambda": "0.6931471806", "prime_powers_below_c": 2, "sylvester_N20_positive": true, "ldlt_N20_positive": true, "L2_lambda_min_N20": "9.63103e-13", "connes_kastoris_delta4_asymp": "1.78983e-13", "ratio_L2_N20_over_delta4": "5.381"},
+    "lambda_2.5": {"lambda": "2.5", "c_equals_lambda_sq": 6.25, "L_equals_log_lambda": "0.9162907319", "prime_powers_below_c": 4, "sylvester_N20_positive": true, "ldlt_N20_positive": true, "L2_lambda_min_N20": "5.1916e-22", "connes_kastoris_delta4_asymp": "7.00833e-25", "ratio_L2_N20_over_delta4": "740.78"},
+    "lambda_3.0": {"lambda": "3.0", "c_equals_lambda_sq": 9.0, "L_equals_log_lambda": "1.098612289", "prime_powers_below_c": 6, "sylvester_N20_positive": true, "ldlt_N20_positive": true, "L2_lambda_min_N20": "1.76476e-25", "connes_kastoris_delta4_asymp": "3.549e-39", "ratio_L2_N20_over_delta4": "4.9726e+13"},
+    "lambda_3.5": {"lambda": "3.5", "c_equals_lambda_sq": 12.25, "L_equals_log_lambda": "1.252762968", "prime_powers_below_c": 8, "sylvester_N20_positive": true, "ldlt_N20_positive": true, "L2_lambda_min_N20": "1.01239e-28", "connes_kastoris_delta4_asymp": "2.60456e-56", "ratio_L2_N20_over_delta4": "3.887e+27"},
+    "lambda_4.0": {"lambda": "4.0", "c_equals_lambda_sq": 16.0, "L_equals_log_lambda": "1.386294361", "prime_powers_below_c": 9, "sylvester_N20_positive": true, "ldlt_N20_positive": true, "L2_lambda_min_N20": "3.25869e-30", "connes_kastoris_delta4_asymp": "2.96494e-76", "ratio_L2_N20_over_delta4": "1.0991e+46"}
+  },
+  "part_B_smoothness_order_c16001_N12": {
+    "c": 16001,
+    "L": "4.84017309279",
+    "prime_powers_count": 1929,
+    "N": 12,
+    "iv_dps": 240,
+    "results": {
+      "m1_C0": {"m": 1, "smoothness_class": "C^0", "sylvester_all_positive": true, "ldlt_all_positive": true, "L2_lambda_min_N12": "3.151921211e-35", "L2_decay_slope": -2.5255, "gamma_first": 155.5, "gamma_last": 176.25, "delta_crit_100": 0.369997770262, "delta_crit_160": 0.474973588615},
+      "m2_C1": {"m": 2, "smoothness_class": "C^1", "sylvester_all_positive": true, "ldlt_all_positive": true, "L2_lambda_min_N12": "3.146644064e-36", "L2_decay_slope": -2.4214, "gamma_first": 125.25, "gamma_last": 160.25, "delta_crit_100": 0.370195866384, "delta_crit_160": null},
+      "m3_C2": {"m": 3, "smoothness_class": "C^2", "sylvester_all_positive": true, "ldlt_all_positive": true, "L2_lambda_min_N12": "1.832167088e-39", "L2_decay_slope": -2.492, "gamma_first": 119.25, "gamma_last": 126.25, "delta_crit_100": 0.393294331527, "delta_crit_160": null},
+      "m4_C3": {"m": 4, "smoothness_class": "C^3", "sylvester_all_positive": true, "ldlt_all_positive": true, "L2_lambda_min_N12": "2.586055541e-40", "L2_decay_slope": -2.4237, "gamma_first": 102.5, "gamma_last": 120.0, "delta_crit_100": 0.420174857439, "delta_crit_160": null}
+    }
+  },
+  "adversarial_finding": "Part A provides the first certified C^1-Legendre L^2-orthonormal upper bounds on the Connes-Kastoris (arXiv:2612.11934) smallest Weil eigenvalue epsilon_lambda for lambda in {2.0..4.0} (all N=20 dual-certified positive): at lambda=2.0, L2_lmin(N20)=9.631e-13 sits within 5.38x of delta_4(2.0)=1.790e-13, while for lambda>=3.0 fixed N=20 saturates against exp(-4*pi*lambda^2), numerically confirming Connes-Kastoris §9.3's polynomial N(lambda) requirement. Part B uncovers a sharp opposite smoothness trade-off at c=16001, N=12 (all C^0..C^3 dual-certified positive): increasing boundary vanishing order m=1->4 drives L2_lmin down by 1.22e5x (3.15e-35 -> 2.59e-40) while shrinking the off-line zero detection horizon (gamma_first 155.5 -> 102.5), showing C^0 (m=1) strictly dominates C^1..C^3 for detection bandwidth. Caveat: one-sided Rayleigh upper bounds and finite-dimensional positivity NEVER prove or disprove the Riemann Hypothesis."
+}
