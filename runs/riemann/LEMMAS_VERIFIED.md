@@ -68,6 +68,10 @@
 | 48 | `int_mul_upper_le_max4` | `(a_lo a a_hi b_lo b b_hi : Int) : a * b ≤ intMax (intMax (a_lo*b_lo) (a_lo*b_hi)) (intMax (a_hi*b_lo) (a_hi*b_hi))` (حصر علوي رباعي الرؤوس للضرب العابر للصفر) | `lean/RiemannIntervalMulBounds.lean` | `CI #24 ✓` (`be44943`) | نواة `Int` |
 | 49 | `int_mul_bounds_box` | `(a_lo a a_hi b_lo b b_hi : Int) : min4 ≤ a * b ∧ a * b ≤ max4` (إغلاق عائق R39 للفترات العابرة للصفر `lo < 0 < hi`) | `lean/RiemannIntervalMulBounds.lean` | `CI #24 ✓` (`be44943`) | `#47`, `#48` |
 | 50 | `int_sq_bounds_box` | `(a_lo a a_hi : Int) : 0 ≤ a * a ∧ a * a ≤ intMax (a_lo*a_lo) (a_hi*a_hi)` (حصر التربيع للفترات العابرة للصفر) | `lean/RiemannIntervalMulBounds.lean` | `CI #24 ✓` (`be44943`) | نواة `Int` |
+| 51 | `weil_c64007_4x4_s11_lower_bound` | `S11_lo = 1539538306665152604 > 0` (`c = 64007`, `6,505` قوة أولية) | `lean/RiemannRationalBoxLiftC64007.lean` | `CI #27 ✓` (`7b52bb8`) | نواة `Int` |
+| 52 | `weil_c64007_4x4_u11_lower_bound` | `U11_lo = 164353449797756751994588836762656814059444572490606411291629382131 > 0` | `lean/RiemannRationalBoxLiftC64007.lean` | `CI #27 ✓` (`7b52bb8`) | نواة `Int` |
+| 53 | `weil_c64007_4x4_pos_def_certified` | `(a..f x y z t : Int) ... (hne) : quad4 ... > 0` (تغطية الإشارات السالبة الثلاث `v, w, e < 0` عبر `#49`, `#50` دون تكرار نواة شور) | `lean/RiemannRationalBoxLiftC64007.lean` | `CI #27 ✓` (`7b52bb8`) | `#30`, `#49`, `#50`, `#51`, `#52` |
+| 54 | `weil_c64007_4x4_rational_box_pos_def` | `(D a..f x y z t : Int) (hD : D > 0) (D*lo_ij ≤ n_ij ≤ D*hi_ij) (hne) : quad4 ... > 0` (أول شهادة `c > 6×10^4` بدون تكرار كود عبر استيراد `RiemannSylvester4x4` + `RiemannIntervalMulBounds` + `RiemannRationalBoxLift`) | `lean/RiemannRationalBoxLiftC64007.lean` | `CI #27 ✓` (`7b52bb8`) | `#38`, `#53` |
 ## 3. العوائق والمسارات المرفوضة (لا تُكرَّر)
 
 - **ادعاء التعميم إلى $\mathbb{Q}^4$ دون برهان التجانس المتجهي `quad4_scale_vec` و`quad4_pos_of_scaled_vec` (مرفوض — تدقيق Red-Team):** إثبات الإيجابية على $\mathbb{Z}^4$ لا يعمم تلقائيًا إلى $\mathbb{Q}^4$ إلا بعد إثبات `quad4 (k*v) = (k*k) * quad4 v` ونزول الإيجابية عند `k ≠ 0`؛ أُغلق بـ `#45` و`#46` مع إزالة ~400 سطر مكرر عبر `import RiemannWeilC8009Cert4x4`.
