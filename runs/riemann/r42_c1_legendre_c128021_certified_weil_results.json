@@ -1,0 +1,30 @@
+{
+  "run_id": "riemann-r42-20261223",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "total_elapsed_seconds": 180.112,
+  "W_128021_C1_Legendre_N12": {
+    "c": 128021,
+    "L": "5.879974796",
+    "prime_powers_count": 12103,
+    "iv_dps": 220,
+    "certifications": {
+      "N4": {"N": 4, "sylvester_all_positive": true, "ldlt_all_positive": true, "det_N_lo": "5.08395384e-46", "det_N_width": "2.7864e-137", "D_N_lo": "5.550145445e-16", "lambda_min": "2.915088761e-18", "lambda_max": "2.228106736e-7", "kappa_2": "7.643358121e+10"},
+      "N8": {"N": 8, "sylvester_all_positive": true, "ldlt_all_positive": true, "det_N_lo": "4.792370209e-120", "det_N_width": "4.2824e-195", "D_N_lo": "3.79212831e-22", "lambda_min": "8.051359294e-29", "lambda_max": "5.631369448e-7", "kappa_2": "6.994308965e+21"},
+      "N12": {"N": 12, "sylvester_all_positive": true, "ldlt_all_positive": true, "det_N_lo": "2.947546452e-218", "det_N_width": "1.24e-270", "D_N_lo": "3.807827877e-27", "lambda_min": "3.081424024e-38", "lambda_max": "2.271449454e-6", "kappa_2": "7.371427743e+31"}
+    }
+  },
+  "W_128021_4x4_scale18_wrapping_barrier": {
+    "scale_exp": 18,
+    "corners_ok": 1024,
+    "U11_lo_positive": false,
+    "rational_box_50k_ok": 50000
+  },
+  "W_128021_4x4_scale20_remediation": {
+    "scale_exp": 20,
+    "corners_ok": 1024,
+    "U11_lo_positive": true,
+    "U11_lo": "9861968964707494597123608342608445047608291627392120889176058278261454191473991591",
+    "rational_box_50k_ok": 50000
+  },
+  "adversarial_finding": "Dual-certified W_{128021, C^1-Leg}^{(12)} > 0 (12,103 prime powers < 128021, L = 5.879974796, dps=220). Discovered concrete 10^18 interval-Schur wrapping threshold at kappa_2(N=4) = 7.64e10 (corners_ok=1024/1024 yet U11_lo_positive=false at 10^18), immediately remediated at scale 10^20 (U11_lo_positive=true, U11_lo = 9.862e81). Caveat: finite-dimensional positivity NEVER proves the Riemann Hypothesis."
+}
