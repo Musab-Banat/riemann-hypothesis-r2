@@ -1,0 +1,38 @@
+{
+  "run_id": "riemann-r47-20261223",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-23T07:32:52+00:00",
+  "total_elapsed_seconds": 82.081,
+  "assembly_seconds": 72.379,
+  "W_512009_C1_Legendre_N16_certified": {
+    "c": 512009,
+    "L": "6.573048741",
+    "prime_powers_count": 42632,
+    "iv_dps": 280,
+    "max_iv_entry_width": "1.9379e-119",
+    "certifications": {
+      "N4": {"N": 4, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "6.202776153e-47", "kappa_2": "6.268923215e+10"},
+      "N8": {"N": 8, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "3.048223071e-125", "kappa_2": "1.900438782e+23"},
+      "N12": {"N": 12, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "7.256200227e-229", "kappa_2": "7.203808673e+33"},
+      "N16": {"N": 16, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "7.809181529e-356", "D_N_lo": "5.376744159e-34", "lambda_min": "2.638882472e-49", "kappa_2": "3.498036142e+43"}
+    }
+  },
+  "W_512009_L2_generalized_spectrum": {
+    "decay_slopes_dec_per_dim": {"raw_W_lambda_min_slope": -2.5623, "L2_orthonormal_Wtilde_lambda_min_slope": -2.5424, "raw_W_kappa_2_slope": 2.7205, "L2_orthonormal_Wtilde_kappa_2_slope": 2.9211}
+  },
+  "c512009_exact_W_prime_inversion_horizon": {
+    "c": 512009,
+    "L": "6.573048741",
+    "prime_powers_count": 42632,
+    "horizons": {
+      "N8": {"N": 8, "gamma_first": 121.75, "gamma_last": 151.0, "delta_crit_100": 0.406344731794, "delta_crit_160": null, "delta_crit_200": null, "delta_crit_220": null},
+      "N12": {"N": 12, "gamma_first": 166.25, "gamma_last": 238.0, "delta_crit_100": 0.271913659882, "delta_crit_160": 0.386576151982, "delta_crit_200": null, "delta_crit_220": null},
+      "N16": {"N": 16, "gamma_first": 220.75, "gamma_last": 319.75, "delta_crit_100": 0.240012371276, "delta_crit_160": 0.333283470299, "delta_crit_200": 0.456541696796, "delta_crit_220": 0.478747792714}
+    }
+  },
+  "W_512009_4x4_box_scale_tests": {
+    "scale_20": {"scale_exp": 20, "corners_ok": 1024, "U11_lo_positive": true, "U11_lo": "355888864434861332283353472370387508391962237370020509109574615994866955814831597", "rational_box_50k_ok": 50000, "negative_entries": []}
+  },
+  "c512009_lean_cert": {"file": "runs/riemann/lean/RiemannRationalBoxLiftC512009.lean", "lines": 163, "scale_exp": 20},
+  "adversarial_finding": "Fast universal prime-power moment assembly certified W_{512009, C^1-Leg}^{(16)} > 0 in 72.379s (42632 prime powers < 512009, L = 6.573048741, dps=280; Sylvester & LDL^T positive for N=4,8,12,16), intrinsic L^2-orthonormal decay=-2.5424 digits/dim, exact W_prime-inversion horizon at N=16 breaks below delta_crit(100)=0.24001 (<0.25!) with gamma_last=319.75, and generated zero-duplication RiemannRationalBoxLiftC512009.lean at scale 10^20. Caveat: finite-dimensional positivity and bounded detection horizons at c=512009 NEVER prove the Riemann Hypothesis."
+}
