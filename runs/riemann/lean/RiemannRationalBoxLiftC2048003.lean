@@ -120,9 +120,9 @@ theorem weil_c2048003_4x4_rational_box_pos_def
     (hne : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0 ∨ t ≠ 0) :
     quad4 a b c g u v w d e f x y z t > 0 := by
   obtain ⟨a', b', c', g', u', v', w', d', e', f',
-    ha'0, ha'1, hb'0, hb'1, hc'0, hc'1, hg'0, hg'1,
-    hu'0, hu'1, hv'0, hv'1, hw'0, hw'1, hd'0, hd'1,
-    he'0, he'1, hf'0, hf'1, hge⟩ :=
+    ⟨ha'0, ha'1⟩, ⟨hb'0, hb'1⟩, ⟨hc'0, hc'1⟩, ⟨hg'0, hg'1⟩,
+    ⟨hu'0, hu'1⟩, ⟨hv'0, hv'1⟩, ⟨hw'0, hw'1⟩, ⟨hd'0, hd'1⟩, ⟨he'0, he'1⟩, ⟨hf'0, hf'1⟩,
+    hge⟩ :=
     quad4_rational_box_ge_corner D
       1723744769332 1723744769333 a
       1519156978646 1519156978647 b
