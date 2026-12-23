@@ -1,580 +1,127 @@
 /-
   runs/riemann/lean/RiemannRationalBoxLiftC16001.lean
-  Status: UNCOMPILED_PENDING_CI (ready for GitHub Actions CI #20 on Lean 4.36.0)
+  Status: REFACTORED_R42_PENDING_CI (zero-duplication modular import)
   Proof Gate: لم أثبت المسألة (Does NOT prove the Riemann Hypothesis).
-  Axiom Hygiene: 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `bv_decide`, 0 `_native.`, 0 imports.
+  Axiom Hygiene: 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `bv_decide`, 0 `_native.`.
   Standard axioms only: {propext, Classical.choice, Quot.sound}.
 
-  Lifts the CI #19-verified `10^18 * W_{16001, C^1-Leg}^{(4)}` certificate (FIRST c > 10^4
-  Lean 4.36.0 certificate, 1,921 prime powers < 16001, with negative off-diagonal intervals
-  `w ∈ [-4006874703, -4006874702]` and `e ∈ [-593204520, -593204519]`) from the 1024 integer
-  corners to the FULL rational 4x4 interval box over every common denominator `D > 0` and every
-  nonzero vector `(x, y, z, t) : Int^4` (and hence every nonzero rational vector in `Q^4`).
+  Zero-duplication full rational-box positivity certificate for `10^18 * W_{16001, C^1-Leg}^{(4)}`
+  (`c = 16001`, `1,921` prime powers, `L ≈ 4.840176383`).
+  Refactored in R42 to import `RiemannSylvester4x4`, `RiemannIntervalMulBounds`, and
+  `RiemannRationalBoxLift`, removing ~450 lines of duplicated Schur/box boilerplate.
 -/
+
+import RiemannSylvester4x4
+import RiemannIntervalMulBounds
+import RiemannRationalBoxLift
 
 namespace RiemannRationalBoxLiftC16001
 
-/-- 2x2 symmetric quadratic form `A*y^2 + 2*B*y*z + C*z^2`. -/
-def quad2 (A B C y z : Int) : Int :=
-  A * (y * y) + 2 * B * (y * z) + C * (z * z)
+open RiemannSylvester4x4 (quad4 sylvester_4x4_pos_def)
+open RiemannIntervalMulBounds (intMin intMax int_mul_bounds_box int_sq_bounds_box)
+open RiemannRationalBoxLift (quad4_rational_box_ge_corner)
 
-/-- 3x3 symmetric quadratic form `a*x^2 + b*y^2 + c*z^2 + 2*d*x*y + 2*e*x*z + 2*f*y*z`. -/
-def quad3 (a b c d e f x y z : Int) : Int :=
-  a * (x * x) + b * (y * y) + c * (z * z) +
-  2 * d * (x * y) + 2 * e * (x * z) + 2 * f * (y * z)
+private theorem mul_box_bounds {a_lo a a_hi b_lo b b_hi lo hi : Int}
+    (ha1 : a_lo ≤ a) (ha2 : a ≤ a_hi)
+    (hb1 : b_lo ≤ b) (hb2 : b ≤ b_hi)
+    (hlo : intMin (intMin (a_lo * b_lo) (a_lo * b_hi))
+                  (intMin (a_hi * b_lo) (a_hi * b_hi)) = lo)
+    (hhi : intMax (intMax (a_lo * b_lo) (a_lo * b_hi))
+                  (intMax (a_hi * b_lo) (a_hi * b_hi)) = hi) :
+    lo ≤ a * b ∧ a * b ≤ hi := by
+  have h := int_mul_bounds_box a_lo a a_hi b_lo b b_hi ha1 ha2 hb1 hb2
+  rw [hlo, hhi] at h
+  exact h
 
-/-- 4x4 symmetric quadratic form for `[[a, u, v, w], [u, b, d, e], [v, d, c, f], [w, e, f, g]]`. -/
-def quad4 (a b c g u v w d e f x y z t : Int) : Int :=
-  a * (x * x) + b * (y * y) + c * (z * z) + g * (t * t) +
-  2 * u * (x * y) + 2 * v * (x * z) + 2 * w * (x * t) +
-  2 * d * (y * z) + 2 * e * (y * t) + 2 * f * (z * t)
+private theorem sq_box_upper {a_lo a a_hi hi : Int}
+    (ha1 : a_lo ≤ a) (ha2 : a ≤ a_hi)
+    (hhi : intMax (a_lo * a_lo) (a_hi * a_hi) = hi) :
+    a * a ≤ hi := by
+  have h := (int_sq_bounds_box a_lo a a_hi ha1 ha2).2
+  rw [hhi] at h
+  exact h
 
-private theorem int_sq_nonneg (t : Int) : t * t ≥ 0 := by
-  by_cases h : t ≥ 0
-  · exact Int.mul_nonneg h h
-  · have hn : -t ≥ 0 := by omega
-    rw [← Int.neg_mul_neg]
-    exact Int.mul_nonneg hn hn
+private theorem u11_lower_bound :
+    (17679427879999839265104482527195531866240707008607971229848593817988606976 : Int) - 17647973004730193109804853539098149291875685984352613617899212088566528576 = 31454875269646155299628988097382574365021024255357611949381729422078400 := by
+  decide
 
-private theorem int_sq_pos (t : Int) (ht : t ≠ 0) : t * t > 0 := by
-  by_cases h : t > 0
-  · exact Int.mul_pos h h
-  · have hn : -t > 0 := by omega
-    rw [← Int.neg_mul_neg]
-    exact Int.mul_pos hn hn
-
-private theorem int_sq_le_sq_of_abs_le (b B : Int) (hlo : -B ≤ b) (hhi : b ≤ B) :
-    b * b ≤ B * B := by
-  have h1 : B - b ≥ 0 := by omega
-  have h2 : B + b ≥ 0 := by omega
-  have hprod : (B - b) * (B + b) ≥ 0 := Int.mul_nonneg h1 h2
-  have hexp : (B - b) * (B + b) = B * B - b * b := by
-    rw [Int.sub_mul, Int.mul_add, Int.mul_add, Int.mul_comm b B]
-    omega
-  rw [hexp] at hprod
-  omega
-
-private theorem int_mul_le_mul_of_nonneg (a_lo a c_lo c : Int)
-    (ha0 : a_lo ≥ 0) (hc0 : c_lo ≥ 0) (ha : a_lo ≤ a) (hc : c_lo ≤ c) :
-    a_lo * c_lo ≤ a * c := by
-  have hda : a - a_lo ≥ 0 := by omega
-  have hdc : c - c_lo ≥ 0 := by omega
-  have hc_nn : c ≥ 0 := by omega
-  have ht1 : (a - a_lo) * c ≥ 0 := Int.mul_nonneg hda hc_nn
-  have ht2 : a_lo * (c - c_lo) ≥ 0 := Int.mul_nonneg ha0 hdc
-  have hexp : (a - a_lo) * c + a_lo * (c - c_lo) = a * c - a_lo * c_lo := by
-    rw [Int.sub_mul, Int.mul_sub]
-    omega
-  omega
-
-private theorem int_eq_zero_of_mul_pos_eq_zero {k t : Int} (hk : k > 0) (h : k * t = 0) :
-    t = 0 := by
-  by_cases ht : t = 0
-  · exact ht
-  · by_cases hp : t > 0
-    · have hpos : k * t > 0 := Int.mul_pos hk hp
-      omega
-    · have hn : -t > 0 := by omega
-      have hpos : k * (-t) > 0 := Int.mul_pos hk hn
-      have hneg : k * (-t) = -(k * t) := Int.mul_neg k t
-      omega
-
-private theorem int_pos_of_mul_pos_pos {k t : Int} (hk : k > 0) (h : k * t > 0) :
-    t > 0 := by
-  by_cases ht : t > 0
-  · exact ht
-  · by_cases hz : t = 0
-    · subst hz
-      have h0 : k * 0 = 0 := Int.mul_zero k
-      omega
-    · have hn : -t > 0 := by omega
-      have hpos : k * (-t) > 0 := Int.mul_pos hk hn
-      have hneg : k * (-t) = -(k * t) := Int.mul_neg k t
-      omega
-
-private theorem mul_le_mul_right_of_nonneg {a b p : Int} (hab : a ≤ b) (hp : p ≥ 0) :
-    a * p ≤ b * p := by
-  have hd : b - a ≥ 0 := by omega
-  have hprod : (b - a) * p ≥ 0 := Int.mul_nonneg hd hp
-  rw [Int.sub_mul] at hprod
-  omega
-
-private theorem mul_le_mul_right_of_nonpos {a b p : Int} (hab : a ≤ b) (hp : p ≤ 0) :
-    b * p ≤ a * p := by
-  have hnp : -p ≥ 0 := by omega
-  have h := mul_le_mul_right_of_nonneg hab hnp
-  rw [Int.mul_neg, Int.mul_neg] at h
-  omega
-
-/-- Key rational-box endpoint lemma:
-    If `lo ≤ hi`, `D * lo ≤ n ≤ D * hi`, and `p : Int` is arbitrary, then one of
-    the two integer endpoints `m ∈ {lo, hi}` satisfies `D * (m * p) ≤ n * p`. -/
-theorem int_mul_between_box (D lo hi n p : Int)
-    (hloh : lo ≤ hi) (hlo : D * lo ≤ n) (hhi : n ≤ D * hi) :
-    ∃ m : Int, lo ≤ m ∧ m ≤ hi ∧ (m = lo ∨ m = hi) ∧ D * (m * p) ≤ n * p := by
-  by_cases hp : p ≥ 0
-  · refine ⟨lo, by omega, hloh, Or.inl rfl, ?_⟩
-    rw [← Int.mul_assoc]
-    exact mul_le_mul_right_of_nonneg hlo hp
-  · refine ⟨hi, hloh, by omega, Or.inr rfl, ?_⟩
-    rw [← Int.mul_assoc]
-    have hnp : p ≤ 0 := by omega
-    exact mul_le_mul_right_of_nonpos hhi hnp
-
-/-- For diagonal terms `p = t * t ≥ 0`, the lower endpoint `lo` always bounds `n * (t * t)`. -/
-private theorem int_diag_between_box (D lo n t : Int) (hlo : D * lo ≤ n) :
-    D * (lo * (t * t)) ≤ n * (t * t) := by
-  rw [← Int.mul_assoc]
-  exact mul_le_mul_right_of_nonneg hlo (int_sq_nonneg t)
-
-/-- Cleared-denominator rational-box lifting theorem for 4x4 symmetric quadratic forms:
-    For any common denominator `D` and any numerator matrix `(a, b, c, g, u, v, w, d, e, f)`
-    inside `[D * lo_ij, D * hi_ij]` (with `lo_ij ≤ hi_ij`), and any `(x, y, z, t) : Int^4`,
-    there exist corner values `(a', b', c', g', u', v', w', d', e', f')` in the box corners
-    `{lo_ij, hi_ij}` such that:
-      `D * quad4 a' b' c' g' u' v' w' d' e' f' x y z t ≤ quad4 a b c g u v w d e f x y z t`. -/
-theorem quad4_rational_box_ge_corner
-    (D : Int)
-    (a_lo a_hi a b_lo b_hi b c_lo c_hi c g_lo g_hi g : Int)
-    (u_lo u_hi u v_lo v_hi v w_lo w_hi w : Int)
-    (d_lo d_hi d e_lo e_hi e f_lo f_hi f : Int)
-    (x y z t : Int)
-    (ha_lh : a_lo ≤ a_hi) (ha_lo : D * a_lo ≤ a) (ha_hi : a ≤ D * a_hi)
-    (hb_lh : b_lo ≤ b_hi) (hb_lo : D * b_lo ≤ b) (hb_hi : b ≤ D * b_hi)
-    (hc_lh : c_lo ≤ c_hi) (hc_lo : D * c_lo ≤ c) (hc_hi : c ≤ D * c_hi)
-    (hg_lh : g_lo ≤ g_hi) (hg_lo : D * g_lo ≤ g) (hg_hi : g ≤ D * g_hi)
-    (hu_lh : u_lo ≤ u_hi) (hu_lo : D * u_lo ≤ u) (hu_hi : u ≤ D * u_hi)
-    (hv_lh : v_lo ≤ v_hi) (hv_lo : D * v_lo ≤ v) (hv_hi : v ≤ D * v_hi)
-    (hw_lh : w_lo ≤ w_hi) (hw_lo : D * w_lo ≤ w) (hw_hi : w ≤ D * w_hi)
-    (hd_lh : d_lo ≤ d_hi) (hd_lo : D * d_lo ≤ d) (hd_hi : d ≤ D * d_hi)
-    (he_lh : e_lo ≤ e_hi) (he_lo : D * e_lo ≤ e) (he_hi : e ≤ D * e_hi)
-    (hf_lh : f_lo ≤ f_hi) (hf_lo : D * f_lo ≤ f) (hf_hi : f ≤ D * f_hi) :
-    ∃ a' b' c' g' u' v' w' d' e' f' : Int,
-      (a_lo ≤ a' ∧ a' ≤ a_hi) ∧ (b_lo ≤ b' ∧ b' ≤ b_hi) ∧
-      (c_lo ≤ c' ∧ c' ≤ c_hi) ∧ (g_lo ≤ g' ∧ g' ≤ g_hi) ∧
-      (u_lo ≤ u' ∧ u' ≤ u_hi) ∧ (v_lo ≤ v' ∧ v' ≤ v_hi) ∧
-      (w_lo ≤ w' ∧ w' ≤ w_hi) ∧ (d_lo ≤ d' ∧ d' ≤ d_hi) ∧
-      (e_lo ≤ e' ∧ e' ≤ e_hi) ∧ (f_lo ≤ f' ∧ f' ≤ f_hi) ∧
-      D * quad4 a' b' c' g' u' v' w' d' e' f' x y z t ≤
-        quad4 a b c g u v w d e f x y z t := by
-  have ha := int_diag_between_box D a_lo a x ha_lo
-  have hb := int_diag_between_box D b_lo b y hb_lo
-  have hc := int_diag_between_box D c_lo c z hc_lo
-  have hg := int_diag_between_box D g_lo g t hg_lo
-  obtain ⟨u', hu1, hu2, _, hu_ineq⟩ := int_mul_between_box D u_lo u_hi u (2 * (x * y)) hu_lh hu_lo hu_hi
-  obtain ⟨v', hv1, hv2, _, hv_ineq⟩ := int_mul_between_box D v_lo v_hi v (2 * (x * z)) hv_lh hv_lo hv_hi
-  obtain ⟨w', hw1, hw2, _, hw_ineq⟩ := int_mul_between_box D w_lo w_hi w (2 * (x * t)) hw_lh hw_lo hw_hi
-  obtain ⟨d', hd1, hd2, _, hd_ineq⟩ := int_mul_between_box D d_lo d_hi d (2 * (y * z)) hd_lh hd_lo hd_hi
-  obtain ⟨e', he1, he2, _, he_ineq⟩ := int_mul_between_box D e_lo e_hi e (2 * (y * t)) he_lh he_lo he_hi
-  obtain ⟨f', hf1, hf2, _, hf_ineq⟩ := int_mul_between_box D f_lo f_hi f (2 * (z * t)) hf_lh hf_lo hf_hi
-  have _ := ha_hi; have _ := hb_hi; have _ := hc_hi; have _ := hg_hi
-  refine ⟨a_lo, b_lo, c_lo, g_lo, u', v', w', d', e', f',
-    ⟨by omega, ha_lh⟩, ⟨by omega, hb_lh⟩, ⟨by omega, hc_lh⟩, ⟨by omega, hg_lh⟩,
-    ⟨hu1, hu2⟩, ⟨hv1, hv2⟩, ⟨hw1, hw2⟩, ⟨hd1, hd2⟩, ⟨he1, he2⟩, ⟨hf1, hf2⟩, ?_⟩
-  have hrw_two : ∀ m p q : Int, 2 * m * (p * q) = m * (2 * (p * q)) := by
-    intro m p q
-    rw [Int.mul_comm 2 m, Int.mul_assoc m 2 (p * q)]
-  unfold quad4
-  rw [Int.mul_add, Int.mul_add, Int.mul_add, Int.mul_add, Int.mul_add,
-      Int.mul_add, Int.mul_add, Int.mul_add, Int.mul_add]
-  have h2u' : D * (2 * u' * (x * y)) = D * (u' * (2 * (x * y))) := by
-    congr 1; exact hrw_two u' x y
-  have h2v' : D * (2 * v' * (x * z)) = D * (v' * (2 * (x * z))) := by
-    congr 1; exact hrw_two v' x z
-  have h2w' : D * (2 * w' * (x * t)) = D * (w' * (2 * (x * t))) := by
-    congr 1; exact hrw_two w' x t
-  have h2d' : D * (2 * d' * (y * z)) = D * (d' * (2 * (y * z))) := by
-    congr 1; exact hrw_two d' y z
-  have h2e' : D * (2 * e' * (y * t)) = D * (e' * (2 * (y * t))) := by
-    congr 1; exact hrw_two e' y t
-  have h2f' : D * (2 * f' * (z * t)) = D * (f' * (2 * (z * t))) := by
-    congr 1; exact hrw_two f' z t
-  have h2u : 2 * u * (x * y) = u * (2 * (x * y)) := hrw_two u x y
-  have h2v : 2 * v * (x * z) = v * (2 * (x * z)) := hrw_two v x z
-  have h2w : 2 * w * (x * t) = w * (2 * (x * t)) := hrw_two w x t
-  have h2d : 2 * d * (y * z) = d * (2 * (y * z)) := hrw_two d y z
-  have h2e : 2 * e * (y * t) = e * (2 * (y * t)) := hrw_two e y t
-  have h2f : 2 * f * (z * t) = f * (2 * (z * t)) := hrw_two f z t
-  rw [h2u', h2v', h2w', h2d', h2e', h2f', h2u, h2v, h2w, h2d, h2e, h2f]
-  omega
-
-private theorem mul_pair_sq (p q : Int) :
-    (p * q) * (p * q) = p * (p * (q * q)) := by
-  rw [Int.mul_assoc p q (p * q), Int.mul_left_comm q p q]
-
-private theorem mul_pair_cross (p q r s : Int) :
-    (p * q) * (r * s) = p * (r * (q * s)) := by
-  rw [Int.mul_assoc p q (r * s), Int.mul_left_comm q r s]
-
-private theorem mul_two_assoc (a b c : Int) :
-    a * (2 * b * c) = 2 * (a * (b * c)) := by
-  rw [Int.mul_assoc 2 b c, Int.mul_left_comm a 2 (b * c)]
-
-private theorem two_mul_sub_assoc (p q c : Int) :
-    2 * (p - q) * c = 2 * (p * c) - 2 * (q * c) := by
-  rw [Int.mul_sub 2 p q, Int.sub_mul, Int.mul_assoc 2 p c, Int.mul_assoc 2 q c]
-
-private theorem sq_add3 (p q r : Int) :
-    (p + q + r) * (p + q + r) =
-      p * p + q * q + r * r + 2 * (p * q) + 2 * (p * r) + 2 * (q * r) := by
-  have h1 : (p + q + r) * (p + q + r) =
-      (p + q) * (p + q) + (p + q) * r + (r * (p + q) + r * r) := by
-    rw [Int.add_mul (p + q) r, Int.mul_add (p + q) (p + q) r, Int.mul_add r (p + q) r]
-  have h2 : (p + q) * (p + q) = p * p + p * q + (q * p + q * q) := by
-    rw [Int.add_mul p q, Int.mul_add p p q, Int.mul_add q p q]
-  have h3 : (p + q) * r = p * r + q * r := Int.add_mul p q r
-  have h4 : r * (p + q) = p * r + q * r := by
-    rw [Int.mul_add r p q, Int.mul_comm r p, Int.mul_comm r q]
-  rw [h1, h2, h3, h4, Int.mul_comm q p]
-  omega
-
-private theorem sq_add4 (p q r s : Int) :
-    (p + q + r + s) * (p + q + r + s) =
-      p * p + q * q + r * r + s * s +
-      2 * (p * q) + 2 * (p * r) + 2 * (p * s) +
-      2 * (q * r) + 2 * (q * s) + 2 * (r * s) := by
-  have h1 : (p + q + r + s) * (p + q + r + s) =
-      (p + q + r) * (p + q + r) + (p + q + r) * s + (s * (p + q + r) + s * s) := by
-    rw [Int.add_mul (p + q + r) s, Int.mul_add (p + q + r) (p + q + r) s,
-        Int.mul_add s (p + q + r) s]
-  have h2 : (p + q + r) * s = p * s + q * s + r * s := by
-    rw [Int.add_mul (p + q) r s, Int.add_mul p q s]
-  have h3 : s * (p + q + r) = p * s + q * s + r * s := by
-    rw [Int.mul_add s (p + q) r, Int.mul_add s p q,
-        Int.mul_comm s p, Int.mul_comm s q, Int.mul_comm s r]
-  rw [h1, sq_add3 p q r, h2, h3]
-  omega
-
-private theorem sylvester_2x2_quadratic_identity (A B C y z : Int) :
-    A * quad2 A B C y z =
-      (A * y + B * z) * (A * y + B * z) + (A * C - B * B) * (z * z) := by
-  have hL : A * quad2 A B C y z =
-      A * (A * (y * y)) + 2 * (A * (B * (y * z))) + A * (C * (z * z)) := by
-    simp only [quad2, Int.mul_add, mul_two_assoc]
-  have hR : (A * y + B * z) * (A * y + B * z) + (A * C - B * B) * (z * z) =
-      (A * (A * (y * y)) + A * (B * (y * z)) + (A * (B * (y * z)) + B * (B * (z * z)))) +
-      (A * (C * (z * z)) - B * (B * (z * z))) := by
-    rw [Int.add_mul, Int.mul_add, Int.mul_add,
-        Int.mul_comm (B * z) (A * y),
-        mul_pair_sq A y, mul_pair_sq B z, mul_pair_cross A y B z,
-        Int.sub_mul, Int.mul_assoc A C (z * z), Int.mul_assoc B B (z * z)]
-  rw [hL, hR]
-  omega
-
-private theorem sylvester_2x2_pos_def (A B C y z : Int)
-    (hA : A > 0) (hm : A * C - B * B > 0)
-    (hne : y ≠ 0 ∨ z ≠ 0) :
-    quad2 A B C y z > 0 := by
-  have hid := sylvester_2x2_quadratic_identity A B C y z
-  have hsq1 : (A * y + B * z) * (A * y + B * z) ≥ 0 := int_sq_nonneg _
-  have hpos : A * quad2 A B C y z > 0 := by
-    by_cases hz : z = 0
-    · have hy : y ≠ 0 := by
-        cases hne with
-        | inl h => exact h
-        | inr h => omega
-      subst hz
-      have hAy : A * y ≠ 0 := fun h0 => hy (int_eq_zero_of_mul_pos_eq_zero hA h0)
-      have hsq_pos : (A * y) * (A * y) > 0 := int_sq_pos (A * y) hAy
-      simp only [Int.mul_zero, Int.add_zero] at hid
-      omega
-    · have hz2_pos : z * z > 0 := int_sq_pos z hz
-      have hm_pos : (A * C - B * B) * (z * z) > 0 := Int.mul_pos hm hz2_pos
-      omega
-  exact int_pos_of_mul_pos_pos hA hpos
-
-private theorem schur_3x3_quadratic_identity (a b c d e f x y z : Int) :
-    a * quad3 a b c d e f x y z =
-      (a * x + d * y + e * z) * (a * x + d * y + e * z) +
-      quad2 (a * b - d * d) (a * f - d * e) (a * c - e * e) y z := by
-  have hL : a * quad3 a b c d e f x y z =
-      a * (a * (x * x)) + a * (b * (y * y)) + a * (c * (z * z)) +
-      2 * (a * (d * (x * y))) + 2 * (a * (e * (x * z))) + 2 * (a * (f * (y * z))) := by
-    simp only [quad3, Int.mul_add, mul_two_assoc]
-  have hsq : (a * x + d * y + e * z) * (a * x + d * y + e * z) =
-      a * (a * (x * x)) + d * (d * (y * y)) + e * (e * (z * z)) +
-      2 * (a * (d * (x * y))) + 2 * (a * (e * (x * z))) + 2 * (d * (e * (y * z))) := by
-    rw [sq_add3 (a * x) (d * y) (e * z),
-        mul_pair_sq a x, mul_pair_sq d y, mul_pair_sq e z,
-        mul_pair_cross a x d y, mul_pair_cross a x e z, mul_pair_cross d y e z]
-  have hq2 : quad2 (a * b - d * d) (a * f - d * e) (a * c - e * e) y z =
-      (a * (b * (y * y)) - d * (d * (y * y))) +
-      (2 * (a * (f * (y * z))) - 2 * (d * (e * (y * z)))) +
-      (a * (c * (z * z)) - e * (e * (z * z))) := by
-    unfold quad2
-    rw [Int.sub_mul, Int.sub_mul, two_mul_sub_assoc,
-        Int.mul_assoc a b (y * y), Int.mul_assoc d d (y * y),
-        Int.mul_assoc a c (z * z), Int.mul_assoc e e (z * z),
-        Int.mul_assoc a f (y * z), Int.mul_assoc d e (y * z)]
-  rw [hL, hsq, hq2]
-  omega
-
-private theorem sylvester_3x3_pos_def (a b c d e f x y z : Int)
-    (ha : a > 0) (hm2 : a * b - d * d > 0)
-    (hm3 : (a * b - d * d) * (a * c - e * e) - (a * f - d * e) * (a * f - d * e) > 0)
-    (hne : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) :
-    quad3 a b c d e f x y z > 0 := by
-  have hid := schur_3x3_quadratic_identity a b c d e f x y z
-  have hsq_nonneg : (a * x + d * y + e * z) * (a * x + d * y + e * z) ≥ 0 := int_sq_nonneg _
-  have hpos : a * quad3 a b c d e f x y z > 0 := by
-    by_cases hyz : y = 0 ∧ z = 0
-    · obtain ⟨hy, hz⟩ := hyz
-      have hx : x ≠ 0 := by
-        cases hne with
-        | inl h => exact h
-        | inr h =>
-          cases h with
-          | inl hy' => exact absurd hy hy'
-          | inr hz' => exact absurd hz hz'
-      subst hy; subst hz
-      have hax : a * x ≠ 0 := fun h => hx (int_eq_zero_of_mul_pos_eq_zero ha h)
-      have hsq_pos : (a * x) * (a * x) > 0 := int_sq_pos (a * x) hax
-      simp only [quad2, Int.mul_zero, Int.add_zero] at hid
-      omega
-    · have hyz_ne : y ≠ 0 ∨ z ≠ 0 := by
-        by_cases hy : y = 0
-        · right; intro hz; exact hyz ⟨hy, hz⟩
-        · left; exact hy
-      have hq2_pos : quad2 (a * b - d * d) (a * f - d * e) (a * c - e * e) y z > 0 :=
-        sylvester_2x2_pos_def (a * b - d * d) (a * f - d * e) (a * c - e * e) y z hm2 hm3 hyz_ne
-      omega
-  exact int_pos_of_mul_pos_pos ha hpos
-
-private theorem schur_4x4_quadratic_identity (a b c g u v w d e f x y z t : Int) :
-    a * quad4 a b c g u v w d e f x y z t =
-      (a * x + u * y + v * z + w * t) * (a * x + u * y + v * z + w * t) +
-      quad3 (a * b - u * u) (a * c - v * v) (a * g - w * w)
-            (a * d - u * v) (a * e - u * w) (a * f - v * w) y z t := by
-  have hL : a * quad4 a b c g u v w d e f x y z t =
-      a * (a * (x * x)) + a * (b * (y * y)) + a * (c * (z * z)) + a * (g * (t * t)) +
-      2 * (a * (u * (x * y))) + 2 * (a * (v * (x * z))) + 2 * (a * (w * (x * t))) +
-      2 * (a * (d * (y * z))) + 2 * (a * (e * (y * t))) + 2 * (a * (f * (z * t))) := by
-    simp only [quad4, Int.mul_add, mul_two_assoc]
-  have hsq : (a * x + u * y + v * z + w * t) * (a * x + u * y + v * z + w * t) =
-      a * (a * (x * x)) + u * (u * (y * y)) + v * (v * (z * z)) + w * (w * (t * t)) +
-      2 * (a * (u * (x * y))) + 2 * (a * (v * (x * z))) + 2 * (a * (w * (x * t))) +
-      2 * (u * (v * (y * z))) + 2 * (u * (w * (y * t))) + 2 * (v * (w * (z * t))) := by
-    rw [sq_add4 (a * x) (u * y) (v * z) (w * t),
-        mul_pair_sq a x, mul_pair_sq u y, mul_pair_sq v z, mul_pair_sq w t,
-        mul_pair_cross a x u y, mul_pair_cross a x v z, mul_pair_cross a x w t,
-        mul_pair_cross u y v z, mul_pair_cross u y w t, mul_pair_cross v z w t]
-  have hq3 : quad3 (a * b - u * u) (a * c - v * v) (a * g - w * w)
-                   (a * d - u * v) (a * e - u * w) (a * f - v * w) y z t =
-      (a * (b * (y * y)) - u * (u * (y * y))) +
-      (a * (c * (z * z)) - v * (v * (z * z))) +
-      (a * (g * (t * t)) - w * (w * (t * t))) +
-      (2 * (a * (d * (y * z))) - 2 * (u * (v * (y * z)))) +
-      (2 * (a * (e * (y * t))) - 2 * (u * (w * (y * t)))) +
-      (2 * (a * (f * (z * t))) - 2 * (v * (w * (z * t)))) := by
-    unfold quad3
-    rw [Int.sub_mul, Int.sub_mul, Int.sub_mul,
-        two_mul_sub_assoc, two_mul_sub_assoc, two_mul_sub_assoc,
-        Int.mul_assoc a b (y * y), Int.mul_assoc u u (y * y),
-        Int.mul_assoc a c (z * z), Int.mul_assoc v v (z * z),
-        Int.mul_assoc a g (t * t), Int.mul_assoc w w (t * t),
-        Int.mul_assoc a d (y * z), Int.mul_assoc u v (y * z),
-        Int.mul_assoc a e (y * t), Int.mul_assoc u w (y * t),
-        Int.mul_assoc a f (z * t), Int.mul_assoc v w (z * t)]
-  rw [hL, hsq, hq3]
-  omega
-
-private theorem sylvester_4x4_pos_def (a b c g u v w d e f x y z t : Int)
-    (ha : a > 0)
-    (hs1 : a * b - u * u > 0)
-    (hs2 : (a * b - u * u) * (a * c - v * v) - (a * d - u * v) * (a * d - u * v) > 0)
-    (hs3 :
-      ((a * b - u * u) * (a * c - v * v) - (a * d - u * v) * (a * d - u * v)) *
-      ((a * b - u * u) * (a * g - w * w) - (a * e - u * w) * (a * e - u * w)) -
-      ((a * b - u * u) * (a * f - v * w) - (a * d - u * v) * (a * e - u * w)) *
-      ((a * b - u * u) * (a * f - v * w) - (a * d - u * v) * (a * e - u * w)) > 0)
+private theorem pos_def_corners
+    (a b c g u v w d e f x y z t : Int)
+    (ha1 : 57823842964 ≤ a) (ha2 : a ≤ 57823842965)
+    (hb1 : 44142820408 ≤ b) (hb2 : b ≤ 44142820409)
+    (hc1 : 21018226740 ≤ c) (hc2 : c ≤ 21018226741)
+    (hg1 : 21648686557 ≤ g) (hg2 : g ≤ 21648686558)
+    (hu1 : 50297702122 ≤ u) (hu2 : u ≤ 50297702123)
+    (hv1 : 30790168382 ≤ v) (hv2 : v ≤ 30790168383)
+    (hw1 : (-4006874703 : Int) ≤ w) (hw2 : w ≤ (-4006874702 : Int))
+    (hd1 : 28128181266 ≤ d) (hd2 : d ≤ 28128181267)
+    (he1 : (-593204520 : Int) ≤ e) (he2 : e ≤ (-593204519 : Int))
+    (hf1 : 7804997958 ≤ f) (hf2 : f ≤ 7804997959)
     (hne : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0 ∨ t ≠ 0) :
     quad4 a b c g u v w d e f x y z t > 0 := by
-  have hid := schur_4x4_quadratic_identity a b c g u v w d e f x y z t
-  have hsq_nonneg : (a * x + u * y + v * z + w * t) * (a * x + u * y + v * z + w * t) ≥ 0 :=
-    int_sq_nonneg _
-  have hpos : a * quad4 a b c g u v w d e f x y z t > 0 := by
-    by_cases hyzt : y = 0 ∧ z = 0 ∧ t = 0
-    · obtain ⟨hy, hz, ht⟩ := hyzt
-      have hx : x ≠ 0 := by
-        cases hne with
-        | inl h => exact h
-        | inr h =>
-          cases h with
-          | inl hy' => exact absurd hy hy'
-          | inr h' =>
-            cases h' with
-            | inl hz' => exact absurd hz hz'
-            | inr ht' => exact absurd ht ht'
-      subst hy; subst hz; subst ht
-      have hax : a * x ≠ 0 := fun h => hx (int_eq_zero_of_mul_pos_eq_zero ha h)
-      have hsq_pos : (a * x) * (a * x) > 0 := int_sq_pos (a * x) hax
-      simp only [quad3, Int.mul_zero, Int.add_zero] at hid
-      omega
-    · have hyzt_ne : y ≠ 0 ∨ z ≠ 0 ∨ t ≠ 0 := by
-        by_cases hy : y = 0
-        · by_cases hz : z = 0
-          · right; right; intro ht; exact hyzt ⟨hy, hz, ht⟩
-          · right; left; exact hz
-        · left; exact hy
-      have hq_pos :
-          quad3 (a * b - u * u) (a * c - v * v) (a * g - w * w)
-                (a * d - u * v) (a * e - u * w) (a * f - v * w) y z t > 0 :=
-        sylvester_3x3_pos_def
-          (a * b - u * u) (a * c - v * v) (a * g - w * w)
-          (a * d - u * v) (a * e - u * w) (a * f - v * w)
-          y z t hs1 hs2 hs3 hyzt_ne
-      omega
-  exact int_pos_of_mul_pos_pos ha hpos
-
-private theorem weil_c16001_4x4_u11_lower_bound :
-    (858257256078266064707924247447528192 : Int) * 20599217489619009496762537426143017828 -
-      4200949060001822148946130070293136024 * 4200949060001822148946130070293136024 =
-      31454875269646155299628988097382574365021024255357611949381729422078400 := by
-  omega
-
-/-- Concrete certified strict positive-definiteness of any symmetric 4x4 matrix
-    lying inside the R36/R37 `mpmath.iv`-certified enclosure of `10^18 * W_{16001, C^1-Leg}^{(4)}`.
-    Handles negative off-diagonal intervals `w < 0` and `e < 0` with exact sign-aware bounds. -/
-private theorem weil_c16001_4x4_corner_pos_def (a b c g u v w d e f x y z t : Int)
-    (ha_lo : (57823842964 : Int) ≤ a)  (ha_hi : a ≤ 57823842965)
-    (hb_lo : (44142820408 : Int) ≤ b)  (hb_hi : b ≤ 44142820409)
-    (hc_lo : (21018226740 : Int) ≤ c)  (_hc_hi : c ≤ 21018226741)
-    (hg_lo : (21648686557 : Int) ≤ g)  (_hg_hi : g ≤ 21648686558)
-    (hu_lo : (50297702122 : Int) ≤ u)  (hu_hi : u ≤ 50297702123)
-    (hv_lo : (30790168382 : Int) ≤ v)  (hv_hi : v ≤ 30790168383)
-    (hw_lo : (-4006874703 : Int) ≤ w)  (hw_hi : w ≤ -4006874702)
-    (hd_lo : (28128181266 : Int) ≤ d)  (hd_hi : d ≤ 28128181267)
-    (he_lo : (-593204520 : Int) ≤ e)  (he_hi : e ≤ -593204519)
-    (hf_lo : (7804997958 : Int) ≤ f)  (hf_hi : f ≤ 7804997959)
-    (hne : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0 ∨ t ≠ 0) :
-    quad4 a b c g u v w d e f x y z t > 0 := by
-  have ha_pos : a > 0 := by omega
-  -- Positive negations for negative off-diagonal intervals w < 0, e < 0
-  have hnw_lo : (4006874702 : Int) ≤ -w := by omega
-  have hnw_hi : -w ≤ 4006874703 := by omega
-  have hne_lo : (593204519 : Int) ≤ -e := by omega
-  have hne_hi : -e ≤ 593204520 := by omega
-  -- Level 1 Schur entries S_ij
-  have hab_lo : (57823842964 : Int) * 44142820408 ≤ a * b :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) ha_lo hb_lo
-  have hab_hi : a * b ≤ (57823842965 : Int) * 44142820409 :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) ha_hi hb_hi
-  have hu2_lo : (50297702122 : Int) * 50297702122 ≤ u * u :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hu_lo hu_lo
-  have hu2_hi : u * u ≤ (50297702123 : Int) * 50297702123 :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hu_hi hu_hi
-  have hS11_lo : (22648676406207702183 : Int) ≤ a * b - u * u := by omega
+  have ⟨hab1, hab2⟩ := mul_box_bounds ha1 ha2 hb1 hb2 (lo := 2552507515260246409312) (hi := 2552507515362213072685) (by decide) (by decide)
+  have ⟨huu1, huu2⟩ := mul_box_bounds hu1 hu2 hu1 hu2 (lo := 2529858838753443302884) (hi := 2529858838854038707129) (by decide) (by decide)
+  have ⟨hac1, hac2⟩ := mul_box_bounds ha1 ha2 hc1 hc2 (lo := 1215354642395505657360) (hi := 1215354642474347727065) (by decide) (by decide)
+  have ⟨hvv1, hvv2⟩ := mul_box_bounds hv1 hv2 hv1 hv2 (lo := 948034468991912497924) (hi := 948034469053492834689) (by decide) (by decide)
+  have ⟨hag1, hag2⟩ := mul_box_bounds ha1 ha2 hg1 hg2 (lo := 1251810251848825834948) (hi := 1251810251928298364470) (by decide) (by decide)
+  have ⟨hww1, hww2⟩ := mul_box_bounds hw1 hw2 hw1 hw2 (lo := 16055044877527588804) (hi := 16055044885541338209) (by decide) (by decide)
+  have ⟨had1, had2⟩ := mul_box_bounds ha1 ha2 hd1 hd2 (lo := 1626479536388110712424) (hi := 1626479536474062736655) (by decide) (by decide)
+  have ⟨huv1, huv2⟩ := mul_box_bounds hu1 hu2 hv1 hv2 (lo := 1548674717564058706604) (hi := 1548674717645146577109) (by decide) (by decide)
+  have ⟨hae1, hae2⟩ := mul_box_bounds ha1 ha2 he1 he2 (lo := (-34301365010608201800 : Int)) (hi := (-34301364952191154316 : Int)) (by decide) (by decide)
+  have ⟨huw1, huw2⟩ := mul_box_bounds hu1 hu2 hw1 hw2 (lo := (-201536590255678094469 : Int)) (hi := (-201536590201373517644 : Int)) (by decide) (by decide)
+  have ⟨haf1, haf2⟩ := mul_box_bounds ha1 ha2 hf1 hf2 (lo := 451314976257732667512) (hi := 451314976323361508435) (by decide) (by decide)
+  have ⟨hvw1, hvw2⟩ := mul_box_bounds hv1 hv2 hw1 hw2 (lo := (-123372346794953115249 : Int)) (hi := (-123372346760156072164 : Int)) (by decide) (by decide)
+  have hS11_lo : 22648676406207702183 ≤ a * b - u * u := by omega
   have hS11_hi : a * b - u * u ≤ 22648676608769769801 := by omega
-  have hs1 : a * b - u * u > 0 := by omega
-  have hac_lo : (57823842964 : Int) * 21018226740 ≤ a * c :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) ha_lo hc_lo
-  have hv2_hi : v * v ≤ (30790168383 : Int) * 30790168383 :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hv_hi hv_hi
-  have hS22_lo : (267320173342012822671 : Int) ≤ a * c - v * v := by omega
-  have hag_lo : (57823842964 : Int) * 21648686557 ≤ a * g :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) ha_lo hg_lo
-  have hw2_hi : w * w ≤ (4006874703 : Int) * 4006874703 :=
-    int_sq_le_sq_of_abs_le w 4006874703 (by omega) (by omega)
-  have hS33_lo : (1235755206963284496739 : Int) ≤ a * g - w * w := by omega
-  have had_lo : (57823842964 : Int) * 28128181266 ≤ a * d :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) ha_lo hd_lo
-  have had_hi : a * d ≤ (57823842965 : Int) * 28128181267 :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) ha_hi hd_hi
-  have huv_lo : (50297702122 : Int) * 30790168382 ≤ u * v :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hu_lo hv_lo
-  have huv_hi : u * v ≤ (50297702123 : Int) * 30790168383 :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hu_hi hv_hi
-  have hS12_lo : (77804818742964135315 : Int) ≤ a * d - u * v := by omega
+  have hS22_lo : 267320173342012822671 ≤ a * c - v * v := by omega
+  have hS22_hi : a * c - v * v ≤ 267320173482435229141 := by omega
+  have hS33_lo : 1235755206963284496739 ≤ a * g - w * w := by omega
+  have hS33_hi : a * g - w * w ≤ 1235755207050770775666 := by omega
+  have hS12_lo : 77804818742964135315 ≤ a * d - u * v := by omega
   have hS12_hi : a * d - u * v ≤ 77804818910004030051 := by omega
-  -- S13 = a * e - u * w = u * (-w) - a * (-e)
-  have hane_lo : (57823842964 : Int) * 593204519 ≤ a * (-e) :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) ha_lo hne_lo
-  have hane_hi : a * (-e) ≤ (57823842965 : Int) * 593204520 :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) ha_hi hne_hi
-  have hunw_lo : (50297702122 : Int) * 4006874702 ≤ u * (-w) :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hu_lo hnw_lo
-  have hunw_hi : u * (-w) ≤ (50297702123 : Int) * 4006874703 :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hu_hi hnw_hi
-  have hae_neg : a * (-e) = -(a * e) := Int.mul_neg a e
-  have huw_neg : u * (-w) = -(u * w) := Int.mul_neg u w
-  have hS13_lo : (167235225190765315844 : Int) ≤ a * e - u * w := by omega
+  have hS13_lo : 167235225190765315844 ≤ a * e - u * w := by omega
   have hS13_hi : a * e - u * w ≤ 167235225303486940153 := by omega
-  -- S23 = a * f - v * w = a * f + v * (-w)
-  have haf_lo : (57823842964 : Int) * 7804997958 ≤ a * f :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) ha_lo hf_lo
-  have haf_hi : a * f ≤ (57823842965 : Int) * 7804997959 :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) ha_hi hf_hi
-  have hvnw_lo : (30790168382 : Int) * 4006874702 ≤ v * (-w) :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hv_lo hnw_lo
-  have hvnw_hi : v * (-w) ≤ (30790168383 : Int) * 4006874703 :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hv_hi hnw_hi
-  have hvw_neg : v * (-w) = -(v * w) := Int.mul_neg v w
-  have hS23_lo : (574687323017888739676 : Int) ≤ a * f - v * w := by omega
+  have hS23_lo : 574687323017888739676 ≤ a * f - v * w := by omega
   have hS23_hi : a * f - v * w ≤ 574687323118314623684 := by omega
-  -- Level 2 Schur entries T_11, T_22, T_12
-  have hS11S22 : (22648676406207702183 : Int) * 267320173342012822671 ≤ (a * b - u * u) * (a * c - v * v) :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hS11_lo hS22_lo
-  have hS12sq : (a * d - u * v) * (a * d - u * v) ≤ (77804818910004030051 : Int) * 77804818910004030051 :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hS12_hi hS12_hi
-  have hT11_lo : (858257256078266064707924247447528192 : Int) ≤
-      (a * b - u * u) * (a * c - v * v) - (a * d - u * v) * (a * d - u * v) := by omega
-  have hs2 : (a * b - u * u) * (a * c - v * v) - (a * d - u * v) * (a * d - u * v) > 0 := by omega
-  have hS11S33 : (22648676406207702183 : Int) * 1235755206963284496739 ≤ (a * b - u * u) * (a * g - w * w) :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hS11_lo hS33_lo
-  have hS13sq : (a * e - u * w) * (a * e - u * w) ≤ (167235225303486940153 : Int) * 167235225303486940153 :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hS13_hi hS13_hi
-  have hT22_lo : (20599217489619009496762537426143017828 : Int) ≤
-      (a * b - u * u) * (a * g - w * w) - (a * e - u * w) * (a * e - u * w) := by omega
-  have hS11S23_lo : (22648676406207702183 : Int) * 574687323017888739676 ≤ (a * b - u * u) * (a * f - v * w) :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hS11_lo hS23_lo
-  have hS11S23_hi : (a * b - u * u) * (a * f - v * w) ≤ (22648676608769769801 : Int) * 574687323118314623684 :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hS11_hi hS23_hi
-  have hS12S13_lo : (77804818742964135315 : Int) * 167235225190765315844 ≤ (a * d - u * v) * (a * e - u * w) :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hS12_lo hS13_lo
-  have hS12S13_hi : (a * d - u * v) * (a * e - u * w) ≤ (77804818910004030051 : Int) * 167235225303486940153 :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hS12_hi hS13_hi
-  have hT12_lo : (-4200949060001822148946130070293136024 : Int) ≤
-      (a * b - u * u) * (a * f - v * w) - (a * d - u * v) * (a * e - u * w) := by omega
-  have hT12_hi :
-      (a * b - u * u) * (a * f - v * w) - (a * d - u * v) * (a * e - u * w) ≤
-      4200949060001822148946130070293136024 := by omega
-  have hT12sq :
-      ((a * b - u * u) * (a * f - v * w) - (a * d - u * v) * (a * e - u * w)) *
-      ((a * b - u * u) * (a * f - v * w) - (a * d - u * v) * (a * e - u * w)) ≤
-      (4200949060001822148946130070293136024 : Int) * 4200949060001822148946130070293136024 :=
-    int_sq_le_sq_of_abs_le _ _ hT12_lo hT12_hi
-  have hTprod :
-      (858257256078266064707924247447528192 : Int) * 20599217489619009496762537426143017828 ≤
-      ((a * b - u * u) * (a * c - v * v) - (a * d - u * v) * (a * d - u * v)) *
-      ((a * b - u * u) * (a * g - w * w) - (a * e - u * w) * (a * e - u * w)) :=
-    int_mul_le_mul_of_nonneg _ _ _ _ (by omega) (by omega) hT11_lo hT22_lo
-  have hu11_eq := weil_c16001_4x4_u11_lower_bound
+  have ⟨hS11S22_1, hS11S22_2⟩ := mul_box_bounds hS11_lo hS11_hi hS22_lo hS22_hi (lo := 6054448102874598968941214069308758590793) (hi := 6054448160203907669865746277059256970941) (by decide) (by decide)
+  have ⟨hS12sq_1, hS12sq_2⟩   := mul_box_bounds hS12_lo hS12_hi hS12_lo hS12_hi (lo := 6053589819625503209417601704365630149225) (hi := 6053589845618520702876506145061311062601) (by decide) (by decide)
+  have ⟨hS11S33_1, hS11S33_2⟩ := mul_box_bounds hS11_lo hS11_hi hS33_lo hS33_hi (lo := 27988219799797657543698064230856746681237) (hi := 27988220052096235775012735437809032462466) (by decide) (by decide)
+  have ⟨hS13sq_1, hS13sq_2⟩   := mul_box_bounds hS13_lo hS13_hi hS13_lo hS13_hi (lo := 27967620544605986071126215529061077432336) (hi := 27967620582308038534201301693430603663409) (by decide) (by decide)
+  have ⟨hS11S23_1, hS11S23_2⟩ := mul_box_bounds hS11_lo hS11_hi hS23_lo hS23_hi (lo := 13015907213781921225766138923737823912708) (hi := 13015907332466286980170141331200622566884) (by decide) (by decide)
+  have ⟨hS12S13_1, hS12S13_2⟩ := mul_box_bounds hS12_lo hS12_hi hS13_lo hS13_hi (lo := 13011706383406285158021195201130329430860) (hi := 13011706420111525136641142236076650537803) (by decide) (by decide)
+  have hT11_lo : 858257256078266064707924247447528192 ≤ (a * b - u * u) * (a * c - v * v) - (a * d - u * v) * (a * d - u * v) := by omega
+  have hT11_hi : (a * b - u * u) * (a * c - v * v) - (a * d - u * v) * (a * d - u * v) ≤ 858340578404460448144572693626821716 := by omega
+  have hT22_lo : 20599217489619009496762537426143017828 ≤ (a * b - u * u) * (a * g - w * w) - (a * e - u * w) * (a * e - u * w) := by omega
+  have hT22_hi : (a * b - u * u) * (a * g - w * w) - (a * e - u * w) * (a * e - u * w) ≤ 20599507490249703886519908747955030130 := by omega
+  have hT12_lo : 4200793670396089124996687661173374905 ≤ (a * b - u * u) * (a * f - v * w) - (a * d - u * v) * (a * e - u * w) := by omega
+  have hT12_hi : (a * b - u * u) * (a * f - v * w) - (a * d - u * v) * (a * e - u * w) ≤ 4200949060001822148946130070293136024 := by omega
+  have ⟨hT11T22_1, hT11T22_2⟩ := mul_box_bounds hT11_lo hT11_hi hT22_lo hT22_hi (lo := 17679427879999839265104482527195531866240707008607971229848593817988606976) (hi := 17681393174027946229348222034287449900028547974679693658346823566918303080) (by decide) (by decide)
+  have hT12sq := sq_box_upper hT12_lo hT12_hi (hi := 17647973004730193109804853539098149291875685984352613617899212088566528576) (by decide)
+  have hU11_eq := u11_lower_bound
   have hs3 :
       ((a * b - u * u) * (a * c - v * v) - (a * d - u * v) * (a * d - u * v)) *
       ((a * b - u * u) * (a * g - w * w) - (a * e - u * w) * (a * e - u * w)) -
       ((a * b - u * u) * (a * f - v * w) - (a * d - u * v) * (a * e - u * w)) *
       ((a * b - u * u) * (a * f - v * w) - (a * d - u * v) * (a * e - u * w)) > 0 := by
     omega
-  exact sylvester_4x4_pos_def a b c g u v w d e f x y z t ha_pos hs1 hs2 hs3 hne
+  exact sylvester_4x4_pos_def a b c g u v w d e f x y z t
+    (by omega) (by omega) (by omega) hs3 hne
 
-
-/-- Full rational-box positivity theorem for `10^18 * W_{16001, C^1-Leg}^{(4)}` (`1,921` prime powers):
-    For ANY common denominator `D > 0`, ANY symmetric 4x4 rational matrix `M = (n_ij / D)` inside
-    the certified R36/R37 `mpmath.iv` box (including negative off-diagonal intervals `w < 0, e < 0`),
-    and ANY nonzero vector `(x, y, z, t) : Int^4`, clearing `D` yields `quad4 n_ij x y z t > 0`. -/
+/-- Full cleared-denominator rational-box positivity theorem for `10^18 * W_{16001, C^1-Leg}^{(4)}`:
+    extends to all nonzero `v ∈ Q^4` via `RiemannRationalBoxLift.quad4_scale_vec` and `quad4_pos_of_scaled_vec`. -/
 theorem weil_c16001_4x4_rational_box_pos_def
     (D a b c g u v w d e f x y z t : Int)
     (hD : D > 0)
-    (ha_lo : D * 57823842964 ≤ a)   (ha_hi : a ≤ D * 57823842965)
-    (hb_lo : D * 44142820408 ≤ b)   (hb_hi : b ≤ D * 44142820409)
-    (hc_lo : D * 21018226740 ≤ c)   (hc_hi : c ≤ D * 21018226741)
-    (hg_lo : D * 21648686557 ≤ g)   (hg_hi : g ≤ D * 21648686558)
-    (hu_lo : D * 50297702122 ≤ u)   (hu_hi : u ≤ D * 50297702123)
-    (hv_lo : D * 30790168382 ≤ v)   (hv_hi : v ≤ D * 30790168383)
-    (hw_lo : D * (-4006874703) ≤ w) (hw_hi : w ≤ D * (-4006874702))
-    (hd_lo : D * 28128181266 ≤ d)   (hd_hi : d ≤ D * 28128181267)
-    (he_lo : D * (-593204520) ≤ e)  (he_hi : e ≤ D * (-593204519))
-    (hf_lo : D * 7804997958 ≤ f)    (hf_hi : f ≤ D * 7804997959)
+    (ha_lo : D * 57823842964 ≤ a) (ha_hi : a ≤ D * 57823842965)
+    (hb_lo : D * 44142820408 ≤ b) (hb_hi : b ≤ D * 44142820409)
+    (hc_lo : D * 21018226740 ≤ c) (hc_hi : c ≤ D * 21018226741)
+    (hg_lo : D * 21648686557 ≤ g) (hg_hi : g ≤ D * 21648686558)
+    (hu_lo : D * 50297702122 ≤ u) (hu_hi : u ≤ D * 50297702123)
+    (hv_lo : D * 30790168382 ≤ v) (hv_hi : v ≤ D * 30790168383)
+    (hw_lo : D * (-4006874703 : Int) ≤ w) (hw_hi : w ≤ D * (-4006874702 : Int))
+    (hd_lo : D * 28128181266 ≤ d) (hd_hi : d ≤ D * 28128181267)
+    (he_lo : D * (-593204520 : Int) ≤ e) (he_hi : e ≤ D * (-593204519 : Int))
+    (hf_lo : D * 7804997958 ≤ f) (hf_hi : f ≤ D * 7804997959)
     (hne : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0 ∨ t ≠ 0) :
     quad4 a b c g u v w d e f x y z t > 0 := by
   obtain ⟨a', b', c', g', u', v', w', d', e', f',
@@ -588,9 +135,9 @@ theorem weil_c16001_4x4_rational_box_pos_def
       21648686557 21648686558 g
       50297702122 50297702123 u
       30790168382 30790168383 v
-      (-4006874703) (-4006874702) w
+      (-4006874703 : Int) (-4006874702 : Int) w
       28128181266 28128181267 d
-      (-593204520) (-593204519) e
+      (-593204520 : Int) (-593204519 : Int) e
       7804997958 7804997959 f
       x y z t
       (by omega) ha_lo ha_hi
@@ -604,15 +151,14 @@ theorem weil_c16001_4x4_rational_box_pos_def
       (by omega) he_lo he_hi
       (by omega) hf_lo hf_hi
   have hcorner : quad4 a' b' c' g' u' v' w' d' e' f' x y z t > 0 :=
-    weil_c16001_4x4_corner_pos_def a' b' c' g' u' v' w' d' e' f' x y z t
+    pos_def_corners a' b' c' g' u' v' w' d' e' f' x y z t
       ha1 ha2 hb1 hb2 hc1 hc2 hg1 hg2
       hu1 hu2 hv1 hv2 hw1 hw2 hd1 hd2 he1 he2 hf1 hf2 hne
   have hDpos : D * quad4 a' b' c' g' u' v' w' d' e' f' x y z t > 0 :=
     Int.mul_pos hD hcorner
+  change D * quad4 a' b' c' g' u' v' w' d' e' f' x y z t ≤ quad4 a b c g u v w d e f x y z t at hge
   omega
 
-#print axioms int_mul_between_box
-#print axioms quad4_rational_box_ge_corner
 #print axioms weil_c16001_4x4_rational_box_pos_def
 
 end RiemannRationalBoxLiftC16001
