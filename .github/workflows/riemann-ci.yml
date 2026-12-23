@@ -43,7 +43,10 @@ jobs:
           lean --version
           mkdir -p /tmp/riemann_olean
           export LEAN_PATH="/tmp/riemann_olean"
+          lean -o /tmp/riemann_olean/RiemannSylvester4x4.olean runs/riemann/lean/RiemannSylvester4x4.lean
+          lean -o /tmp/riemann_olean/RiemannIntervalMulBounds.olean runs/riemann/lean/RiemannIntervalMulBounds.lean
           lean -o /tmp/riemann_olean/RiemannWeilC8009Cert4x4.olean runs/riemann/lean/RiemannWeilC8009Cert4x4.lean
+          lean -o /tmp/riemann_olean/RiemannRationalBoxLift.olean runs/riemann/lean/RiemannRationalBoxLift.lean
           python3 - << 'PYEOF'
           import glob, os, re, subprocess, sys
 
