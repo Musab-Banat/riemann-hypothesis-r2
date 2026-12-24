@@ -1,0 +1,41 @@
+{
+  "round": "R84",
+  "class": "D",
+  "topic": "Adaptive Argument-Principle contour (max_step < 0.35 rad) on [0.55, 1.0] x [0, 6.0] & Backlund/Riemann-von Mangoldt total strip zero-count N(3.0) for L(s, chi_-9239)",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 18,
+    "n_max_terms": 320
+  },
+  "prime_d": 9239,
+  "adaptive_offline_rectangle": {
+    "sigma_range": [
+      0.55,
+      1.0
+    ],
+    "t_range": [
+      0.0,
+      6.0
+    ],
+    "target_max_step_rad": 0.35,
+    "achieved_max_step_rad": 0.34156851559523244,
+    "phase_jump_safe": true,
+    "total_adaptive_evals": 144,
+    "min_abs_L_on_boundary": 0.10609642045876767,
+    "winding_number": -1.7255613506203976e-20,
+    "numeric_zero_count_in_rectangle": 0
+  },
+  "backlund_total_strip_count_T3": {
+    "T": 3.0,
+    "path": "1.1 + 0i -> 1.1 + 3i -> 0.5 + 3i",
+    "achieved_max_step_rad": 0.32900754990733627,
+    "phase_jump_safe": true,
+    "total_adaptive_evals": 56,
+    "N_T_computed": 4.0,
+    "N_T_integer": 4,
+    "R83_bracketed_critical_line_zeros": 4,
+    "all_zeros_in_strip_T3_on_critical_line_numeric": true
+  },
+  "scope_boundary": "Class D finite adaptive numerical audit for d = 9239: confirms 0 off-line zeros in [0.55, 1.0] x [0, 6.0] and N(3.0) = 4 matching the 4 R83 critical-line zeros with max phase step < 0.35 rad; does NOT constitute a rigorous interval-arithmetic proof or prove GRH."
+}
