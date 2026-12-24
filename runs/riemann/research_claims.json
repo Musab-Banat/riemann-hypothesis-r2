@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "repository": "Musab-Banat/riemann-hypothesis-r2",
   "branch": "exp/riemann",
-  "updated_round": "R82",
-  "updated_utc": "2026-12-24T21:18:00Z",
+  "updated_round": "R83",
+  "updated_utc": "2026-12-24T22:47:00Z",
   "proof_gate_statement": "لم أثبت المسألة (This repository does NOT prove the Riemann Hypothesis or GRH).",
   "baseline_ci": {
     "workflow": "Riemann Lean 4.36.0 CI",
-    "run_number": 98,
-    "commit_sha": "4468c40b764d4f8a545da63d0e9f31b9ce8ffac0",
+    "run_number": 101,
+    "commit_sha": "1881104e824e978912902d3f66038700e84190a5",
     "lean_toolchain": "leanprover/lean4:v4.36.0",
     "lean_files_compiled": 25,
     "total_public_theorems": 79,
@@ -193,8 +193,8 @@
     {
       "id": "RH-D-01",
       "class": "D",
-      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R82)",
-      "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096, R81 exact h(-d) for first 5 primes d==9239 mod 18480) and high-precision mpmath (50-dps R74 & R81; 30-dps R82 complex box 63 points & theta modular inversion rel_err < 1e-24).",
+      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R83)",
+      "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096, R81 exact h(-d) for first 5 primes d==9239 mod 18480) and high-precision mpmath (50-dps R74 & R81; 30-dps R82 complex box 63 points; 25-dps R83 critical-line Hardy zeros & Argument-Principle winding number on [0.55,1.0]x[0,6.0]).",
       "artifacts": [
         "r72_grh_step1_weights_verification.json",
         "r73_star_inequality_scale_tradeoff.json",
@@ -203,7 +203,8 @@
         "r78_legendre_odd_gain_audit.json",
         "r79_height_cancellation_threshold_audit.json",
         "r81_quadratic_twist_siegel_box_audit.json",
-        "r82_complex_box_theta_audit.json"
+        "r82_complex_box_theta_audit.json",
+        "r83_hardy_zeros_argument_principle.json"
       ],
       "scope_boundary": "Explanatory finite checks only; neither proves nor independently re-verifies the full lsernau/grh-lean proof."
     },
