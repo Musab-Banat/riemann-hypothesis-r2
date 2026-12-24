@@ -40,7 +40,6 @@ jobs:
           fi
           # manifest_strict_sha256_gate: enforce strict 64-hex format (fail-closed)
           grep -Ev '^[0-9a-f]{64}  [^ ]+$' MANIFEST.sha256 && { echo "ERROR: malformed hash line in MANIFEST.sha256"; exit 1; } || true
-          echo "LIVE_R72_SHA256: $(sha256sum r72_grh_step1_weights_verification.json)"
           sha256sum --strict -c MANIFEST.sha256
 
       - name: Install elan and Lean 4.36.0
