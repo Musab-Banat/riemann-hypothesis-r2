@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "repository": "Musab-Banat/riemann-hypothesis-r2",
   "branch": "exp/riemann",
-  "updated_round": "R80",
-  "updated_utc": "2026-12-24T19:46:00Z",
+  "updated_round": "R81",
+  "updated_utc": "2026-12-24T20:26:00Z",
   "proof_gate_statement": "لم أثبت المسألة (This repository does NOT prove the Riemann Hypothesis or GRH).",
   "baseline_ci": {
     "workflow": "Riemann Lean 4.36.0 CI",
-    "run_number": 91,
-    "commit_sha": "dff4600e0906e7f277c99ea53cb7b13f0253881c",
+    "run_number": 94,
+    "commit_sha": "c8387da66efa202a88da510a5cc990b0ba2e8420",
     "lean_toolchain": "leanprover/lean4:v4.36.0",
     "lean_files_compiled": 25,
     "total_public_theorems": 79,
@@ -193,15 +193,16 @@
     {
       "id": "RH-D-01",
       "class": "D",
-      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R79)",
-      "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096) and 50-digit mpmath (R74 product formula on 8 inert primes).",
+      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R81)",
+      "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096, R81 exact h(-d) for first 5 primes d==9239 mod 18480) and 50-digit mpmath (R74 product formula, R81 L(s, chi_-d) Mellin verification rel_err <= 6.4e-50).",
       "artifacts": [
         "r72_grh_step1_weights_verification.json",
         "r73_star_inequality_scale_tradeoff.json",
         "r74_height_product_twist_audit.json",
         "r77_lubin_tate_height2_divisibility.json",
         "r78_legendre_odd_gain_audit.json",
-        "r79_height_cancellation_threshold_audit.json"
+        "r79_height_cancellation_threshold_audit.json",
+        "r81_quadratic_twist_siegel_box_audit.json"
       ],
       "scope_boundary": "Explanatory finite checks only; neither proves nor independently re-verifies the full lsernau/grh-lean proof."
     },
