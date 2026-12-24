@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "repository": "Musab-Banat/riemann-hypothesis-r2",
+  "branch": "exp/riemann",
+  "updated_round": "R80",
+  "updated_utc": "2026-12-24T19:46:00Z",
+  "proof_gate_statement": "لم أثبت المسألة (This repository does NOT prove the Riemann Hypothesis or GRH).",
+  "baseline_ci": {
+    "workflow": "Riemann Lean 4.36.0 CI",
+    "run_number": 91,
+    "commit_sha": "dff4600e0906e7f277c99ea53cb7b13f0253881c",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "lean_files_compiled": 25,
+    "total_public_theorems": 79,
+    "banned_constructs_found": 0,
+    "manifest_gate": "manifest_strict_sha256_gate + sha256sum --strict -c MANIFEST.sha256"
+  },
+  "environment_audit": {
+    "python_version": "3.11.2",
+    "audit_method": "Live AST/comment-stripped scan over all 25 .lean files"
+  },
+  "class_definitions": {
+    "A": "Formally proved in Lean 4.36.0 CI and matches the stated elementary/algebraic mathematical claim (NOT RH).",
+    "B": "Formally verified conditional implication in Lean 4.36.0 CI (depends on explicit box/interval hypotheses).",
+    "C": "Finite computational certificate (exact rational/integer check on finite parameters; does NOT imply general RH).",
+    "D": "Numerical/empirical audit (Python exact/high-precision checks on finite ranges; explanatory only).",
+    "E": "Open conjecture / unproved full theorem in this repository (e.g., RiemannHypothesis, GRH, CM theta non-vanishing).",
+    "F": "Invalid, rejected, or remediated error/barrier (kept permanently to prevent repetition)."
+  },
+  "summary_counts_by_class": {
+    "A_lean_files": 9,
+    "A_theorems": 47,
+    "B_lean_files": 11,
+    "B_theorems": 18,
+    "C_lean_files": 5,
+    "C_theorems": 14
+  },
+  "claims": [
+    {
+      "id": "RH-A-01",
+      "class": "A",
+      "title": "Elementary algebraic identities & integer inequalities (Li delay core, Sylvester 2x2-4x4, interval arithmetic, congruence positivity, Step 1 prime-power weights, Legendre odd/even split, Act 3 h_main cancellation)",
+      "lean_5_point_check": {
+        "1_zero_sorry": true,
+        "2_zero_custom_axioms": true,
+        "3_standard_axioms_only": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "4_ci_verified": true,
+        "5_matches_intended_claim": "Matches ONLY the stated elementary integer/natural algebraic identities; explicitly does NOT prove RH, GRH, or analytic non-vanishing."
+      },
+      "modules": [
+        {
+          "file": "lean/RiemannCongruencePosDef.lean",
+          "public_theorems": 4
+        },
+        {
+          "file": "lean/RiemannIntervalMulBounds.lean",
+          "public_theorems": 4
+        },
+        {
+          "file": "lean/RiemannIntervalSylvester.lean",
+          "public_theorems": 4
+        },
+        {
+          "file": "lean/RiemannLegendreOddGain.lean",
+          "public_theorems": 5
+        },
+        {
+          "file": "lean/RiemannLiDelay.lean",
+          "public_theorems": 11
+        },
+        {
+          "file": "lean/RiemannStep1Weights.lean",
+          "public_theorems": 5
+        },
+        {
+          "file": "lean/RiemannSylvester3x3.lean",
+          "public_theorems": 7
+        },
+        {
+          "file": "lean/RiemannSylvester4x4.lean",
+          "public_theorems": 3
+        },
+        {
+          "file": "lean/RiemannTwistCostControl.lean",
+          "public_theorems": 4
+        }
+      ]
+    },
+    {
+      "id": "RH-B-01",
+      "class": "B",
+      "title": "Conditional rational box-lift theorems (11 modules: RiemannRationalBoxLift + c=16001..2048003)",
+      "lean_5_point_check": {
+        "1_zero_sorry": true,
+        "2_zero_custom_axioms": true,
+        "3_standard_axioms_only": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "4_ci_verified": true,
+        "5_matches_intended_claim": "Conditional on explicit interval-enclosure hypotheses for finite Gram entries; does NOT prove global Weil positivity."
+      },
+      "modules": [
+        {
+          "file": "lean/RiemannRationalBoxLift.lean",
+          "public_theorems": 5
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC1024021.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC1024021C0.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC128021.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC16001.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC2048003.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC2048003C0.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC256019.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC32003.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC512009.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC64007.lean",
+          "public_theorems": 4
+        }
+      ]
+    },
+    {
+      "id": "RH-C-01",
+      "class": "C",
+      "title": "Finite Weil Gram positive-definiteness certificates (N <= 4, c in {53, 2003, 4001, 8009, 16001})",
+      "lean_5_point_check": {
+        "1_zero_sorry": true,
+        "2_zero_custom_axioms": true,
+        "3_standard_axioms_only": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "4_ci_verified": true,
+        "5_matches_intended_claim": "Finite matrix certificates only (dim <= 4); extending N or c finitely can never prove RH."
+      },
+      "modules": [
+        {
+          "file": "lean/RiemannWeilC16001Cert4x4.lean",
+          "public_theorems": 3
+        },
+        {
+          "file": "lean/RiemannWeilC2003Cert3x3.lean",
+          "public_theorems": 3
+        },
+        {
+          "file": "lean/RiemannWeilC4001Cert4x4.lean",
+          "public_theorems": 3
+        },
+        {
+          "file": "lean/RiemannWeilC53Cert2x2.lean",
+          "public_theorems": 2
+        },
+        {
+          "file": "lean/RiemannWeilC8009Cert4x4.lean",
+          "public_theorems": 3
+        }
+      ]
+    },
+    {
+      "id": "RH-D-01",
+      "class": "D",
+      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R79)",
+      "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096) and 50-digit mpmath (R74 product formula on 8 inert primes).",
+      "artifacts": [
+        "r72_grh_step1_weights_verification.json",
+        "r73_star_inequality_scale_tradeoff.json",
+        "r74_height_product_twist_audit.json",
+        "r77_lubin_tate_height2_divisibility.json",
+        "r78_legendre_odd_gain_audit.json",
+        "r79_height_cancellation_threshold_audit.json"
+      ],
+      "scope_boundary": "Explanatory finite checks only; neither proves nor independently re-verifies the full lsernau/grh-lean proof."
+    },
+    {
+      "id": "RH-E-01",
+      "class": "E",
+      "title": "Full Riemann Hypothesis and Generalized Riemann Hypothesis (and analytic non-vanishing of CM theta derivatives / uniform Selmer bounds)",
+      "status": "UNPROVED in this repository (external formal proof lsernau/grh-lean Nov 2026 remains under ongoing human mathematical exposition and independent scrutiny)."
+    },
+    {
+      "id": "RH-F-01",
+      "class": "F",
+      "title": "Rejected/remediated barriers (Red-Team 2026-12-24): sha256sum -c without --strict (fail-open), classifying inert prime squares p^2 (769^2, 881^2, 1231^2) by chi_K(p^2)=+1 instead of chi_K(p)=-1, and treating finite Weil Gram scans as progress toward proving RH",
+      "remediation": "Closed via manifest_strict_sha256_gate + sha256sum --strict -c, fixed r72 JSON, and lean/RiemannStep1Weights.lean (CI #79)."
+    }
+  ]
+}
