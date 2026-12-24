@@ -84,6 +84,11 @@
 | 64 | `inert_odd_pow_eq_neg_one` | `(m : Nat) : ((-1 : Int) ^ (2 * m + 1)) = -1` (القوى الفردية للأولي الخامل تساوي `-1`) | `lean/RiemannStep1Weights.lean` | `CI #79 ✓` (`f27de0b`) | `#63` |
 | 65 | `inert_square_vs_base` | `(χ : Int) (h_inert : χ = -1) : χ = -1 ∧ χ ^ 2 = 1` (فصل `χ_K(p^2)=+1` عن `χ_K(p)=-1` للأوليات الخاملة مثل `769², 881², 1231²`) | `lean/RiemannStep1Weights.lean` | `CI #79 ✓` (`f27de0b`) | `Init` |
 | 66 | `step1_prime_power_weight_nonneg` | `(logW χ : Int) (k : Nat) (hlog : 0 ≤ logW) (hχ : IsQuadChar χ) : 0 ≤ logW * (1 - χ ^ k)` (لا-سلبية أوزان الخطوة الأولى لكل قوة أولية) | `lean/RiemannStep1Weights.lean` | `CI #79 ✓` (`f27de0b`) | `#62` |
+| 67 | `fullLegendreSum_eq_odd_add_even` | `(p a : Nat) : ∀ k, fullLegendreSum p a k = oddLegendreSum p a k + evenLegendreSum p a k` (تفكيك $v_p(a!)$ بالاستقراء إلى أسس فردية وزوجية) | `lean/RiemannLegendreOddGain.lean` | `CI #86 ✓` (`d7d5fdf`) | `Init` |
+| 68 | `div_mul_le_div` | `(a m p : Nat) : a / (m * p) ≤ a / m` (رتابة القسمة الصحيحة عبر `Nat.div_div_eq_div_mul`) | `lean/RiemannLegendreOddGain.lean` | `CI #86 ✓` (`d7d5fdf`) | `Init` |
+| 69 | `odd_step_ge_even_step` | `(p a j : Nat) : a / p ^ (2 * j + 2) ≤ a / p ^ (2 * j + 1)` (هيمنة كل حد فردي على الحد الزوجي المقابل) | `lean/RiemannLegendreOddGain.lean` | `CI #86 ✓` (`d7d5fdf`) | `#68` |
+| 70 | `oddLegendreSum_ge_evenLegendreSum` | `(p a : Nat) : ∀ k, evenLegendreSum p a k ≤ oddLegendreSum p a k` (حصة الارتفاع 2 الباقية $\ge 50\%$ من $v_p(a!)$ لكل $p, a, k$) | `lean/RiemannLegendreOddGain.lean` | `CI #86 ✓` (`d7d5fdf`) | `#69` |
+| 71 | `odd_legendre_rate_exceeds_half` | `(p : Int) (hp : 2 ≤ p) : p + 1 < 2 * p ∧ (p + 1) * (p - 1) = p * p - 1` (النواة الصحيحة لـ $\frac{p}{p^2-1} > \frac{1}{2(p-1)}$) | `lean/RiemannLegendreOddGain.lean` | `CI #86 ✓` (`d7d5fdf`) | `Init` |
 
 ## 3. العوائق والمسارات المرفوضة (لا تُكرَّر)
 - **تشغيل `sha256sum -c` دون `--strict` في `riemann-ci.yml` (مرفوض — تدقيق Red-Team `2026-12-24`):** أدى إلى نجاح كاذب (`fail-open`) في `CI #63` رغم سطر بصمة مبتور بـ 63 حرفًا؛ أُغلق نهائيًا بإضافة `manifest_strict_sha256_gate` (`grep -Ev '^[0-9a-f]{64}  [^ ]+$'`) و`sha256sum --strict -c MANIFEST.sha256`.
