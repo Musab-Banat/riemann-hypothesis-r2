@@ -38,7 +38,9 @@ jobs:
             cat /tmp/missing.txt
             exit 1
           fi
-          sha256sum -c MANIFEST.sha256
+          # manifest_strict_sha256_gate: enforce strict 64-hex format (fail-closed)
+          grep -Ev '^[0-9a-f]{64}  [^ ]+$' MANIFEST.sha256 && { echo "ERROR: malformed hash line in MANIFEST.sha256"; exit 1; } || true
+          sha256sum --strict -c MANIFEST.sha256
 
       - name: Install elan and Lean 4.36.0
         run: |
