@@ -89,6 +89,10 @@
 | 69 | `odd_step_ge_even_step` | `(p a j : Nat) : a / p ^ (2 * j + 2) ≤ a / p ^ (2 * j + 1)` (هيمنة كل حد فردي على الحد الزوجي المقابل) | `lean/RiemannLegendreOddGain.lean` | `CI #86 ✓` (`d7d5fdf`) | `#68` |
 | 70 | `oddLegendreSum_ge_evenLegendreSum` | `(p a : Nat) : ∀ k, evenLegendreSum p a k ≤ oddLegendreSum p a k` (حصة الارتفاع 2 الباقية $\ge 50\%$ من $v_p(a!)$ لكل $p, a, k$) | `lean/RiemannLegendreOddGain.lean` | `CI #86 ✓` (`d7d5fdf`) | `#69` |
 | 71 | `odd_legendre_rate_exceeds_half` | `(p : Int) (hp : 2 ≤ p) : p + 1 < 2 * p ∧ (p + 1) * (p - 1) = p * p - 1` (النواة الصحيحة لـ $\frac{p}{p^2-1} > \frac{1}{2(p-1)}$) | `lean/RiemannLegendreOddGain.lean` | `CI #86 ✓` (`d7d5fdf`) | `Init` |
+| 72 | `main_amount_cancellation` | `(U h_main m rem E_up E_lo : Int) : U ≤ h_main - m * rem + E_up → h_main - E_lo ≤ U → m * rem ≤ E_up + E_lo` (إلغاء $h_{\text{main}}$ بين الحد الأعلى والأدنى — فئة A جبر ابتدائي) | `lean/RiemannTwistCostControl.lean` | `CI #91 ✓` (`dff4600`) | `Init` |
+| 73 | `fit_twist_eliminates_linear_floor` | `(C_fixed C_sha c_bad m : Int) : C_sha < c_bad * m → C_fixed + C_sha < C_fixed + c_bad * m ∧ ...` (تفوّق الغطاء المنتظم على النمو الخطي — فئة A جبر ابتدائي) | `lean/RiemannTwistCostControl.lean` | `CI #91 ✓` (`dff4600`) | `Init` |
+| 74 | `tower_gain_beats_threshold` | `(m rem C_tot B : Int) : 0 < m → m * rem ≤ C_tot → C_tot < m * B → rem < B` (فرض $\mathrm{rem} < B$ بالقسمة على عمق البرج — فئة A جبر ابتدائي) | `lean/RiemannTwistCostControl.lean` | `CI #91 ✓` (`dff4600`) | `Init` |
+| 75 | `covolume_index_nonneg_bridge` | `(c δ n b h_main m rem : Int) : 0 ≤ c + 2 * δ + n * b → c ≤ h_main - m * rem → m * rem ≤ h_main + 2 * δ + n * b` (جسر متباينة الميل — فئة A جبر ابتدائي) | `lean/RiemannTwistCostControl.lean` | `CI #91 ✓` (`dff4600`) | `Init` |
 
 ## 3. العوائق والمسارات المرفوضة (لا تُكرَّر)
 - **تشغيل `sha256sum -c` دون `--strict` في `riemann-ci.yml` (مرفوض — تدقيق Red-Team `2026-12-24`):** أدى إلى نجاح كاذب (`fail-open`) في `CI #63` رغم سطر بصمة مبتور بـ 63 حرفًا؛ أُغلق نهائيًا بإضافة `manifest_strict_sha256_gate` (`grep -Ev '^[0-9a-f]{64}  [^ ]+$'`) و`sha256sum --strict -c MANIFEST.sha256`.
