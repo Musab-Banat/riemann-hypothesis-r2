@@ -23,7 +23,7 @@ def IsQuadChar (χ : Int) : Prop :=
 
 /-- Powers of a quadratic character value remain in `{-1, 0, 1}`. -/
 theorem isQuadChar_pow (χ : Int) (hχ : IsQuadChar χ) : ∀ k : Nat, IsQuadChar (χ ^ k)
-  | 0 => Or.inr (Or.inr rfl)
+  | 0 => Or.inr (Or.inr (by simp))
   | k + 1 => by
     have ih := isQuadChar_pow χ hχ k
     rw [Int.pow_succ]
