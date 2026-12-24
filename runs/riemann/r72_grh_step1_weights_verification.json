@@ -1,5 +1,5 @@
 {
-  "round": "R72",
+  "round": "R72 (Red-Team fixed in R75)",
   "topic": "Step 1 of lsernau/grh-lean (commit 72fead1): non-negative weights Lambda(n)(1 - chi_K(n)) in n == 1 (mod q0)",
   "parameters": {
     "q0": 18480,
@@ -15,7 +15,31 @@
     "non_negativity_min_weight": 0.0,
     "all_weights_nonnegative": true,
     "quadratic_reciprocity_checks_p_eq_1_mod_q0": 38,
-    "quadratic_reciprocity_mismatches": 0
+    "quadratic_reciprocity_mismatches": 0,
+    "classification_basis": "base_prime_p (chi_K(p)), separating chi_K(p^2)=+1 from chi_K(p)=-1",
+    "inert_prime_powers_k_ge_2": [
+      {
+        "n": 591361,
+        "p": 769,
+        "k": 2,
+        "chi_p": -1,
+        "chi_n": 1
+        },
+      {
+        "n": 776161,
+        "p": 881,
+        "k": 2,
+        "chi_p": -1,
+        "chi_n": 1
+        },
+      {
+       "n": 1515361,
+       "p": 1231,
+       "k": 2,
+       "chi_p": -1,
+       "chi_n": 1
+      }
+    ]
   },
   "checkpoints": [
     {
@@ -62,8 +86,8 @@
       "error_weighted": -153.663004,
       "normalized_error_weighted_over_sqrt_x": -0.153663,
       "error_unweighted": -6.843455,
-      "count_inert": 4,
-      "count_split": 17,
+      "count_inert": 6,
+      "count_split": 15,
       "count_ramified": 0
     },
     {
@@ -74,8 +98,8 @@
       "error_weighted": -129.288283,
       "normalized_error_weighted_over_sqrt_x": -0.091421,
       "error_unweighted": 9.529759,
-      "count_inert": 14,
-      "count_split": 27,
+      "count_inert": 17,
+      "count_split": 24,
       "count_ramified": 0
     }
   ]
