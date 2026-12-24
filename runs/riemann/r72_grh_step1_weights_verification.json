@@ -1,0 +1,82 @@
+{
+  "round": "R72",
+  "topic": "Step 1 of lsernau/grh-lean (commit 72fead1): non-negative weights Lambda(n)(1 - chi_K(n)) in n == 1 (mod q0)",
+  "parameters": {
+    "q0": 18480,
+    "q0_factorization": "16 * 3 * 5 * 7 * 11",
+    "phi_q0": 3840,
+    "smallest_prime_d_congruent_q0_half_minus_1": 9239,
+    "d_mod_8": 7,
+    "fundamental_discriminant_K": -9239,
+    "X_max": 2000000
+  },
+  "verified_identities": {
+    "d_is_prime": true,
+    "non_negativity_min_weight": 0.0,
+    "all_weights_nonnegative": true,
+    "quadratic_reciprocity_checks_p_eq_1_mod_q0": 38,
+    "quadratic_reciprocity_mismatches": 0
+  },
+  "checkpoints": [
+    {
+      "x": 100000,
+      "main_term_x_over_phi_q0": 26.041667,
+      "S_weighted_Lambda_1_minus_chiK": 0.0,
+      "S_unweighted_psi_1_mod_q0": 32.181466,
+      "error_weighted": -26.041667,
+      "normalized_error_weighted_over_sqrt_x": -0.082351,
+      "error_unweighted": 6.1398,
+      "count_inert": 0,
+      "count_split": 3,
+      "count_ramified": 0
+    },
+    {
+      "x": 250000,
+      "main_term_x_over_phi_q0": 65.104167,
+      "S_weighted_Lambda_1_minus_chiK": 0.0,
+      "S_unweighted_psi_1_mod_q0": 55.568041,
+      "error_weighted": -65.104167,
+      "normalized_error_weighted_over_sqrt_x": -0.130208,
+      "error_unweighted": -9.536125,
+      "count_inert": 0,
+      "count_split": 5,
+      "count_ramified": 0
+    },
+    {
+      "x": 500000,
+      "main_term_x_over_phi_q0": 130.208333,
+      "S_weighted_Lambda_1_minus_chiK": 24.927011,
+      "S_unweighted_psi_1_mod_q0": 145.077655,
+      "error_weighted": -105.281322,
+      "normalized_error_weighted_over_sqrt_x": -0.14889,
+      "error_unweighted": 14.869321,
+      "count_inert": 1,
+      "count_split": 11,
+      "count_ramified": 0
+    },
+    {
+      "x": 1000000,
+      "main_term_x_over_phi_q0": 260.416667,
+      "S_weighted_Lambda_1_minus_chiK": 106.753663,
+      "S_unweighted_psi_1_mod_q0": 253.573212,
+      "error_weighted": -153.663004,
+      "normalized_error_weighted_over_sqrt_x": -0.153663,
+      "error_unweighted": -6.843455,
+      "count_inert": 4,
+      "count_split": 17,
+      "count_ramified": 0
+    },
+    {
+      "x": 2000000,
+      "main_term_x_over_phi_q0": 520.833333,
+      "S_weighted_Lambda_1_minus_chiK": 391.54505,
+      "S_unweighted_psi_1_mod_q0": 530.363092,
+      "error_weighted": -129.288283,
+      "normalized_error_weighted_over_sqrt_x": -0.091421,
+      "error_unweighted": 9.529759,
+      "count_inert": 14,
+      "count_split": 27,
+      "count_ramified": 0
+    }
+  ]
+}
