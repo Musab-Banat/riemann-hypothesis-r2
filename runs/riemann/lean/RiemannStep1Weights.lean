@@ -23,11 +23,20 @@ def IsQuadChar (χ : Int) : Prop :=
 
 /-- Powers of a quadratic character value remain in `{-1, 0, 1}`. -/
 theorem isQuadChar_pow (χ : Int) (hχ : IsQuadChar χ) : ∀ k : Nat, IsQuadChar (χ ^ k)
-  | 0 => Or.inr (Or.inr (by simp))
+  | 0 => Or.inr (Or.inr rfl)
   | k + 1 => by
     have ih := isQuadChar_pow χ hχ k
-    rcases hχ with rfl | rfl | rfl <;> rcases ih with h | h | h <;>
-      simp [Int.pow_succ, h]
+    rw [Int.pow_succ]
+    rcases hχ with rfl | rfl | rfl <;> rcases ih with h | h | h
+    · exact Or.inr (Or.inr (by rw [h]; decide))
+    · exact Or.inr (Or.inl (by rw [h]; decide))
+    · exact Or.inl (by rw [h]; decide)
+    · exact Or.inr (Or.inl (by rw [h]; decide))
+    · exact Or.inr (Or.inl (by rw [h]; decide))
+    · exact Or.inr (Or.inl (by rw [h]; decide))
+    · exact Or.inl (by rw [h]; decide)
+    · exact Or.inr (Or.inl (by rw [h]; decide))
+    · exact Or.inr (Or.inr (by rw [h]; decide))
 
 /-- For an inert base prime (`χ = -1`), even powers satisfy `χ^(2*m) = 1`. -/
 theorem inert_even_pow_eq_one (m : Nat) : ((-1 : Int) ^ (2 * m)) = 1 := by
