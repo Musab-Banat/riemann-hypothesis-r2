@@ -1,0 +1,156 @@
+{
+  "round": "R106",
+  "class": "D",
+  "topic": "3-Mode Pure Odd-Channel Shifted Hermite-Gaussian Weil Gram matrix (phi_1, phi_3, phi_5) at (t0=3.2, alpha=0.10125) with dual N=100k vs N=300k prime-tail convergence audit across the 5-prime quintet",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 25,
+    "prime_power_cutoff_coarse": 100000,
+    "prime_power_cutoff_fine": 300000,
+    "t0": 3.2,
+    "sigma": 0.45,
+    "alpha": 0.10125,
+    "runtime_seconds": 15.48
+  },
+  "calibration_chi_neg4_odd3x3": {
+    "t0_cal": 6.02095,
+    "alpha_cal": 0.10125,
+    "abs_err_N100k": {
+      "11": "5.117e-06",
+      "13": "2.695e-05",
+      "15": "1.416e-04",
+      "33": "1.210e-04",
+      "35": "5.341e-04",
+      "55": "1.944e-03"
+    },
+    "abs_err_N300k": {
+      "11": "3.573e-07",
+      "13": "2.264e-06",
+      "15": "1.433e-05",
+      "33": "1.259e-05",
+      "35": "6.930e-05",
+      "55": "3.280e-04"
+    },
+    "max_abs_err_N100k": "1.944e-03",
+    "max_abs_err_N300k": "3.280e-04"
+  },
+  "quintet_odd_channel_weil_gram_3x3": [
+    {
+      "prime_d": 9239,
+      "eigenvalues_N100k": [
+        0.150656,
+        0.207304,
+        0.674528
+      ],
+      "eigenvalues_N300k": [
+        0.14924,
+        0.206872,
+        0.674514
+      ],
+      "strictly_positive_definite_N300k": true,
+      "condition_number_N100k": 4.477,
+      "condition_number_N300k": 4.52,
+      "max_entry_shift_100k_to_300k": "1.743e-03",
+      "critical_beta_odd3x3_N100k": 0.691627,
+      "critical_beta_odd3x3_N300k": 0.691079,
+      "beta_shift_100k_to_300k": 0.000548,
+      "critical_beta_r105_odd2x2": 0.737133,
+      "gain_over_r105": 0.046054
+    },
+    {
+      "prime_d": 46199,
+      "eigenvalues_N100k": [
+        0.150871,
+        0.175072,
+        0.77295
+      ],
+      "eigenvalues_N300k": [
+        0.149067,
+        0.174662,
+        0.772941
+      ],
+      "strictly_positive_definite_N300k": true,
+      "condition_number_N100k": 5.123,
+      "condition_number_N300k": 5.185,
+      "max_entry_shift_100k_to_300k": "2.081e-03",
+      "critical_beta_odd3x3_N100k": 0.664834,
+      "critical_beta_odd3x3_N300k": 0.664114,
+      "beta_shift_100k_to_300k": 0.00072,
+      "critical_beta_r105_odd2x2": 0.716813,
+      "gain_over_r105": 0.052699
+    },
+    {
+      "prime_d": 64679,
+      "eigenvalues_N100k": [
+        0.195669,
+        0.22568,
+        0.883884
+      ],
+      "eigenvalues_N300k": [
+        0.200871,
+        0.226493,
+        0.88395
+      ],
+      "strictly_positive_definite_N300k": true,
+      "condition_number_N100k": 4.517,
+      "condition_number_N300k": 4.401,
+      "max_entry_shift_100k_to_300k": "5.694e-03",
+      "critical_beta_odd3x3_N100k": 0.708513,
+      "critical_beta_odd3x3_N300k": 0.710109,
+      "beta_shift_100k_to_300k": 0.001596,
+      "critical_beta_r105_odd2x2": 0.763632,
+      "gain_over_r105": 0.053523
+    },
+    {
+      "prime_d": 138599,
+      "eigenvalues_N100k": [
+        0.155003,
+        0.196952,
+        0.980883
+      ],
+      "eigenvalues_N300k": [
+        0.154836,
+        0.196887,
+        0.980887
+      ],
+      "strictly_positive_definite_N300k": true,
+      "condition_number_N100k": 6.328,
+      "condition_number_N300k": 6.335,
+      "max_entry_shift_100k_to_300k": "1.944e-04",
+      "critical_beta_odd3x3_N100k": 0.676583,
+      "critical_beta_odd3x3_N300k": 0.676489,
+      "beta_shift_100k_to_300k": 9.4e-05,
+      "critical_beta_r105_odd2x2": 0.738167,
+      "gain_over_r105": 0.061678
+    },
+    {
+      "prime_d": 230999,
+      "eigenvalues_N100k": [
+        0.072658,
+        0.201652,
+        1.083636
+      ],
+      "eigenvalues_N300k": [
+        0.073937,
+        0.201914,
+        1.083675
+      ],
+      "strictly_positive_definite_N300k": true,
+      "condition_number_N100k": 14.914,
+      "condition_number_N300k": 14.657,
+      "max_entry_shift_100k_to_300k": "1.456e-03",
+      "critical_beta_odd3x3_N100k": 0.616367,
+      "critical_beta_odd3x3_N300k": 0.617269,
+      "beta_shift_100k_to_300k": 0.000902,
+      "critical_beta_r105_odd2x2": 0.704148,
+      "gain_over_r105": 0.086879
+    }
+  ],
+  "scope_boundary": "Class D finite 3x3 odd-channel shifted Weil Gram convergence audit across the 5-prime quintet (N=100k vs 300k); tests high-order moment tail stability and beta_crit saturation, and does NOT prove Weil positivity or GRH/RH.",
+  "adversarial_findings": [
+    "Dual-cutoff convergence verified: tripling N from 100k to 300k cuts chi_-4 calibration error by 6x-14x across all 6 entries (G11: 5.12e-6 -> 3.57e-7, G33: 1.21e-4 -> 1.26e-5, G55: 1.94e-3 -> 3.28e-4), while beta_crit across all 5 quintet primes shifts by <= 0.0016 (<= 0.2%), confirming genuine spectral gain rather than prime-tail artifact.",
+    "Odd-channel 3x3 (phi_1, phi_3, phi_5) pushes beta_crit down to 0.6173-0.7101 across the quintet (4/5 primes below 0.70; total drop up to -0.2920 vs R103 at d5=230999) while keeping conditioning modest (kappa = 4.40-14.66).",
+    "Diminishing-returns & tail-inflation frontier: marginal gain drops from 0.114-0.205 (phi_3) to 0.046-0.087 (phi_5), while G55's M_10 moment amplifies truncation error by ~918x over G11 at N=300k, flagging that higher odd modes (phi_7+) require substantially larger N cutoffs."
+  ]
+}
