@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "repository": "Musab-Banat/riemann-hypothesis-r2",
   "branch": "exp/riemann",
-  "updated_round": "R93",
-  "updated_utc": "2026-12-25T09:21:00Z",
+  "updated_round": "R94",
+  "updated_utc": "2026-12-25T09:37:00Z",
   "proof_gate_statement": "لم أثبت المسألة (This repository does NOT prove the Riemann Hypothesis or GRH).",
   "baseline_ci": {
     "workflow": "Riemann Lean 4.36.0 CI",
-    "run_number": 131,
-    "commit_sha": "754a97c792faab1e0e90fccc6748a26c1c2a9a98",
+    "run_number": 134,
+    "commit_sha": "befa7c6ce682e4403311c56868e9c0e941155bea",
     "lean_toolchain": "leanprover/lean4:v4.36.0",
     "lean_files_compiled": 25,
     "total_public_theorems": 79,
@@ -193,8 +193,8 @@
     {
       "id": "RH-D-01",
       "class": "D",
-      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R93)",
-      "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096, R81 exact h(-d) for first 5 primes d==9239 mod 18480) and high-precision mpmath / float64 prime-sieve audits (50-dps R74 & R81; 30-dps R82; 25-dps R83, R88-R92; 20-dps R93 N<=150000 bandwidth threshold; 18-dps R84; 16-dps R85; 22-dps R86; 26-dps R87).",
+      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R94)",
+      "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096, R81 exact h(-d) for first 5 primes d==9239 mod 18480) and high-precision mpmath / sieve audits (50-dps R74 & R81; 30-dps R82; 25-dps R83, R88-R92 & R94 T_max-independent c_d endpoint-bias audit; 20-dps R93; 18-dps R84; 16-dps R85; 22-dps R86; 26-dps R87).",
       "artifacts": [
         "r72_grh_step1_weights_verification.json",
         "r73_star_inequality_scale_tradeoff.json",
@@ -214,7 +214,8 @@
         "r90_weil_gram_blindspot_sensitivity_audit.json",
         "r91_shifted_weil_wavepacket_t6_audit.json",
         "r92_shifted_dual_mode_gram_t6_audit.json",
-        "r93_weil_gram_bandwidth_threshold_audit.json"
+        "r93_weil_gram_bandwidth_threshold_audit.json",
+        "r94_fourth_moment_cd_endpoint_bias_audit.json"
       ],
       "scope_boundary": "Explanatory finite checks only; neither proves nor independently re-verifies the full lsernau/grh-lean proof."
     },
