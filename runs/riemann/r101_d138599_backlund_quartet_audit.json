@@ -1,0 +1,148 @@
+{
+  "round": "R101",
+  "class": "D",
+  "topic": "4th admissible prime d4 = 138599: critical-line zeros, adaptive Backlund N(2.0), and shifted Gaussian-window leakage test across the quartet (9239, 46199, 64679, 138599)",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 16,
+    "theta_series_N_cut": 1314,
+    "runtime_seconds": 469.44
+  },
+  "prime_d4": 138599,
+  "fundamental_discriminant": -138599,
+  "central_value_L_half": 25.825845,
+  "critical_line_zeros_T2": [
+    {
+      "gamma": 0.803213321254,
+      "abs_Lambda_at_root": 5.144385247343125e-12
+    },
+    {
+      "gamma": 1.307980847474,
+      "abs_Lambda_at_root": 3.8704432765707135e-13
+    },
+    {
+      "gamma": 1.71852015007,
+      "abs_Lambda_at_root": 2.3218315716572073e-13
+    }
+  ],
+  "critical_line_zeros_T4": [
+    {
+      "gamma": 0.803213321254,
+      "abs_Lambda_at_root": 5.144385247343125e-12
+    },
+    {
+      "gamma": 1.307980847474,
+      "abs_Lambda_at_root": 3.8704432765707135e-13
+    },
+    {
+      "gamma": 1.71852015007,
+      "abs_Lambda_at_root": 2.3218315716572073e-13
+    },
+    {
+      "gamma": 2.30352225574,
+      "abs_Lambda_at_root": 3.299982056783389e-13
+    },
+    {
+      "gamma": 2.660258855624,
+      "abs_Lambda_at_root": 1.1026108575204637e-14
+    },
+    {
+      "gamma": 3.335025138741,
+      "abs_Lambda_at_root": 1.2444737140249737e-13
+    },
+    {
+      "gamma": 3.916724979153,
+      "abs_Lambda_at_root": 3.541600142442629e-13
+    }
+  ],
+  "backlund_total_strip_count_T2": {
+    "T": 2.0,
+    "path": "1.1 + 0i -> 1.1 + 2.0i -> 0.5 + 2.0i",
+    "target_max_step_rad": 0.34,
+    "achieved_max_step_rad": 0.170672,
+    "phase_jump_safe_below_0p35": true,
+    "vertical_dphi_rad": 9.8945433804,
+    "horizontal_dphi_rad": -0.4697654196,
+    "total_dphi_rad": 9.4247779608,
+    "total_adaptive_evals": 98,
+    "endpoint_Lambda_imag_rel_err": 0.0,
+    "min_abs_Lambda_on_contour": 1617.6443702380327,
+    "N_T_computed": 3.0,
+    "N_T_integer": 3,
+    "N_smooth_at_T2": 3.213962,
+    "S_T2_exact_minus_smooth": -0.213962,
+    "critical_line_zeros_count_T2": 3,
+    "all_zeros_in_strip_T2_on_critical_line_numeric": true
+  },
+  "fourth_moment_and_windows_T4": {
+    "I4_full_0_to_4": 108294.353,
+    "I4_central_0_to_gamma1": 108289.048,
+    "I4_off_gamma1_to_4": 5.304601,
+    "central_lobe_share_pct": 99.9951,
+    "windows": {
+      "naive_t2.5_s0.60": {
+        "t0": 2.5,
+        "sigma": 0.6,
+        "central_lobe_leakage_pct": 97.536068,
+        "passes_0p01pct": false,
+        "M4_off_weighted": 1.1479,
+        "I4_central_weighted": 67.75610467469681,
+        "I4_off_weighted": 1.711637679248942
+      },
+      "tight_t2.5_s0.32": {
+        "t0": 2.5,
+        "sigma": 0.32,
+        "central_lobe_leakage_pct": 0.001817,
+        "passes_0p01pct": true,
+        "M4_off_weighted": 0.7557,
+        "I4_central_weighted": 1.1012392233997022e-05,
+        "I4_off_weighted": 0.6061700077514967
+      },
+      "shifted_t3.2_s0.45": {
+        "t0": 3.2,
+        "sigma": 0.45,
+        "central_lobe_leakage_pct": 0.003068,
+        "passes_0p01pct": true,
+        "M4_off_weighted": 2.0569,
+        "I4_central_weighted": 6.85054767056679e-05,
+        "I4_off_weighted": 2.2326076108222472
+      }
+    }
+  },
+  "quartet_backlund_summary_T2": [
+    {
+      "prime_d": 9239,
+      "audit_round": "R83/R84",
+      "N_T2": 2,
+      "N_smooth_T2": 2.351931,
+      "S_T2": -0.351931,
+      "gamma1": 1.1023794105053
+    },
+    {
+      "prime_d": 46199,
+      "audit_round": "R85",
+      "N_T2": 3,
+      "N_smooth_T2": 2.864258,
+      "S_T2": 0.135742,
+      "gamma1": 0.981566137109
+    },
+    {
+      "prime_d": 64679,
+      "audit_round": "R99/R100",
+      "N_T2": 3,
+      "N_smooth_T2": 2.971363,
+      "S_T2": 0.028637,
+      "gamma1": 0.96174412179894
+    },
+    {
+      "prime_d": 138599,
+      "audit_round": "R101",
+      "N_T2": 3,
+      "N_smooth_T2": 3.213962,
+      "S_T2": -0.213962,
+      "gamma1": 0.803213321254
+    }
+  ],
+  "scope_boundary": "Class D finite adaptive numerical audit for d4 = 138599 on T <= 2.0 (Backlund) and T <= 4.0 (moments/windows); does NOT constitute a rigorous interval-arithmetic proof or prove GRH/RH."
+}
