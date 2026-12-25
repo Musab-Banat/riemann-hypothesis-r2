@@ -1,0 +1,39 @@
+{
+  "round": "R92",
+  "class": "D",
+  "topic": "2x2 Shifted Dual-Mode Weil Gram matrix at t0=6.0 (alpha=0.25, chi_-9239) testing derivative-channel off-line quartet detection",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 25,
+    "prime_power_cutoff_N": 20000,
+    "t0": 6.0,
+    "alpha": 0.25
+  },
+  "calibration_d4_t0_6p02095_abs_err": {
+    "00": "6.40653e-12",
+    "01": "9.78947e-12",
+    "11": "1.49827e-10"
+  },
+  "prime_d": 9239,
+  "base_gram_2x2": {
+    "G00": 5.340497586046882,
+    "G01": 0.06816541177676831,
+    "G11": 2.2010378592554067,
+    "det": 11.749990850788599,
+    "eigenvalues": [
+      2.1995585171666874,
+      5.341976928135601
+    ],
+    "strictly_positive_definite": true
+  },
+  "offline_quartet_dx0_detection_at_t0_6": {
+    "detected_within_beta_le_1": false,
+    "critical_delta_threshold": null,
+    "critical_beta_threshold": null,
+    "min_eig_at_beta_0p95": 1.2087106039127016,
+    "min_eig_at_beta_1p00": 0.9165264082624608
+  },
+  "structural_finding": "Adding the odd-order derivative mode phi1_hat(t) = (t-t0)*exp(-(t-t0)^2/(8a)) - (t+t0)*exp(-(t+t0)^2/(8a)) flips the centered off-line quartet contribution in G11 to NEGATIVE (-4*delta^2*exp(+delta^2/(4a))) and quantitatively tests whether a 2x2 shifted Gram matrix breaks the R90/R91 blind spot at gamma0=6.0.",
+  "scope_boundary": "Class D finite 2x2 shifted Gram audit for chi_-9239 at t0=6.0 (alpha=0.25, N<=20000); confirms G > 0 and measures derivative-channel detection threshold, but does NOT prove Weil positivity or GRH."
+}
