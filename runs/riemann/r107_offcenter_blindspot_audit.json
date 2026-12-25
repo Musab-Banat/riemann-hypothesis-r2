@@ -1,0 +1,231 @@
+{
+  "round": "R107",
+  "class": "D",
+  "topic": "Adversarial off-center quartet blind-spot scan z = (t0 + dt) +/- i*delta (dt in [0, 0.50]) comparing pure odd 3x3 (phi_1, phi_3, phi_5) vs mixed 4x4 (phi_0, phi_1, phi_3, phi_5) at (t0=3.2, alpha=0.10125, N=300k) on quintet endpoints d1=9239 and d5=230999",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 25,
+    "prime_power_cutoff_N": 300000,
+    "t0": 3.2,
+    "sigma": 0.45,
+    "alpha": 0.10125,
+    "runtime_seconds": 12.5
+  },
+  "endpoint_offcenter_audits": [
+    {
+      "prime_d": 9239,
+      "base_eigenvalues_4x4": [
+        0.132348,
+        0.204025,
+        0.658244,
+        2.981582
+      ],
+      "base_condition_number_4x4": 22.528,
+      "offcenter_scan_dt_0_to_0p50": [
+        {
+          "dt": 0.0,
+          "beta_crit_odd3": 0.691079,
+          "beta_crit_mixed4": 0.690006,
+          "gain_from_phi0": 0.001073,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.05,
+          "beta_crit_odd3": 0.703239,
+          "beta_crit_mixed4": 0.701123,
+          "gain_from_phi0": 0.002116,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.1,
+          "beta_crit_odd3": 0.744639,
+          "beta_crit_mixed4": 0.725104,
+          "gain_from_phi0": 0.019535,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.15,
+          "beta_crit_odd3": 0.839907,
+          "beta_crit_mixed4": 0.763415,
+          "gain_from_phi0": 0.076492,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.2,
+          "beta_crit_odd3": 0.948693,
+          "beta_crit_mixed4": 0.813971,
+          "gain_from_phi0": 0.134722,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.25,
+          "beta_crit_odd3": 0.967257,
+          "beta_crit_mixed4": 0.85951,
+          "gain_from_phi0": 0.107747,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.3,
+          "beta_crit_odd3": 0.947709,
+          "beta_crit_mixed4": 0.877318,
+          "gain_from_phi0": 0.070391,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.35,
+          "beta_crit_odd3": 0.909359,
+          "beta_crit_mixed4": 0.864969,
+          "gain_from_phi0": 0.04439,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.4,
+          "beta_crit_odd3": 0.861519,
+          "beta_crit_mixed4": 0.832175,
+          "gain_from_phi0": 0.029344,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.45,
+          "beta_crit_odd3": 0.814189,
+          "beta_crit_mixed4": 0.792096,
+          "gain_from_phi0": 0.022093,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.5,
+          "beta_crit_odd3": 0.775638,
+          "beta_crit_mixed4": 0.756066,
+          "gain_from_phi0": 0.019572,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        }
+      ],
+      "max_beta_crit_odd3_over_window": 0.967257,
+      "max_beta_crit_mixed4_over_window": 0.877318,
+      "any_blindspot_odd3": false,
+      "any_blindspot_mixed4": false
+    },
+    {
+      "prime_d": 230999,
+      "base_eigenvalues_4x4": [
+        0.065186,
+        0.201345,
+        1.082521,
+        3.454178
+      ],
+      "base_condition_number_4x4": 52.989,
+      "offcenter_scan_dt_0_to_0p50": [
+        {
+          "dt": 0.0,
+          "beta_crit_odd3": 0.617269,
+          "beta_crit_mixed4": 0.614376,
+          "gain_from_phi0": 0.002893,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.05,
+          "beta_crit_odd3": 0.631362,
+          "beta_crit_mixed4": 0.630457,
+          "gain_from_phi0": 0.000905,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.1,
+          "beta_crit_odd3": 0.676074,
+          "beta_crit_mixed4": 0.661539,
+          "gain_from_phi0": 0.014535,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.15,
+          "beta_crit_odd3": 0.779389,
+          "beta_crit_mixed4": 0.712678,
+          "gain_from_phi0": 0.066711,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.2,
+          "beta_crit_odd3": 0.980634,
+          "beta_crit_mixed4": 0.796325,
+          "gain_from_phi0": 0.184309,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.25,
+          "beta_crit_odd3": null,
+          "beta_crit_mixed4": 0.900994,
+          "gain_from_phi0": null,
+          "odd3_blind_within_strip": true,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.3,
+          "beta_crit_odd3": null,
+          "beta_crit_mixed4": 0.954936,
+          "gain_from_phi0": null,
+          "odd3_blind_within_strip": true,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.35,
+          "beta_crit_odd3": 0.985499,
+          "beta_crit_mixed4": 0.957911,
+          "gain_from_phi0": 0.027588,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.4,
+          "beta_crit_odd3": 0.941378,
+          "beta_crit_mixed4": 0.930171,
+          "gain_from_phi0": 0.011207,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.45,
+          "beta_crit_odd3": 0.885786,
+          "beta_crit_mixed4": 0.882152,
+          "gain_from_phi0": 0.003634,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        },
+        {
+          "dt": 0.5,
+          "beta_crit_odd3": 0.82514,
+          "beta_crit_mixed4": 0.824092,
+          "gain_from_phi0": 0.001048,
+          "odd3_blind_within_strip": false,
+          "mixed4_blind_within_strip": false
+        }
+      ],
+      "max_beta_crit_odd3_over_window": 0.985499,
+      "max_beta_crit_mixed4_over_window": 0.957911,
+      "any_blindspot_odd3": true,
+      "any_blindspot_mixed4": false
+    }
+  ],
+  "scope_boundary": "Class D finite off-center sensitivity scan on quintet endpoints (d1=9239, d5=230999, N=300k); tests whether odd-channel detection holds away from t0=3.2 and does NOT prove Weil positivity or GRH/RH.",
+  "adversarial_findings": [
+    "CRITICAL ADVERSARIAL CATCH — Off-center blind spot in pure odd channel: scanning z = (t0 + dt) +/- i*delta across dt in [0, 0.50] reveals that the pure odd 3x3 channel (phi_1, phi_3, phi_5) suffers a severe sensitivity collapse around dt = 0.20-0.30, spiking to beta_crit = 0.9673 on d1=9239 and going COMPLETELY BLIND inside the critical strip (beta_crit = None for beta <= 1) at dt = 0.25 and 0.30 on d5=230999.",
+    "Phase-quadrature mechanism: at dt > 0, the complex Gaussian factor exp(-((dt +/- i*delta)^2)/(4*alpha)) rotates by phase theta = dt*delta/(2*alpha); near theta ~ pi/2 (dt ~ 0.25-0.30), odd and even parity roles swap, turning odd modes positive-diagonal while even modes turn negative-diagonal.",
+    "Remediation verified: restoring the even mode phi_0 in the mixed 4x4 matrix (phi_0, phi_1, phi_3, phi_5) eliminates ALL blind spots across dt in [0, 0.50] on both endpoints (d1 max beta_crit = 0.8773 vs 0.9673; d5 max beta_crit = 0.9579 vs blind, and at dt=0.20 drops beta_crit from 0.9806 to 0.7963) while preserving kappa4 = 22.53 (d1) and 52.99 (d5)."
+  ]
+}
