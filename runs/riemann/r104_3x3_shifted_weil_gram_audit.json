@@ -1,0 +1,166 @@
+{
+  "round": "R104",
+  "class": "D",
+  "topic": "3x3 Shifted Hermite-Gaussian Weil Gram matrix (phi_0, phi_1, phi_2) at (t0=3.2, alpha=0.10125 <=> sigma=0.45, N=100,000) across the 5-prime quintet vs R103 2x2 baseline",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 25,
+    "prime_power_cutoff_N": 100000,
+    "t0": 3.2,
+    "sigma": 0.45,
+    "alpha": 0.10125,
+    "runtime_seconds": 10.6
+  },
+  "calibration_chi_neg4_3x3": {
+    "t0_cal": 6.02095,
+    "alpha_cal": 0.10125,
+    "explicit_minus_spectral_abs_err": {
+      "00": "9.358e-07",
+      "01": "7.520e-07",
+      "02": "5.307e-06",
+      "11": "5.117e-06",
+      "12": "3.704e-06",
+      "22": "2.596e-05"
+    },
+    "max_abs_err": "2.596e-05"
+  },
+  "quintet_shifted_weil_gram_3x3": [
+    {
+      "prime_d": 9239,
+      "G_entries_00_01_02_11_12_22": [
+        2.945572,
+        0.203554,
+        0.076121,
+        0.672599,
+        0.141368,
+        0.279916
+      ],
+      "eigenvalues_3x3": [
+        0.23428,
+        0.697238,
+        2.96657
+      ],
+      "strictly_positive_definite": true,
+      "condition_number_3x3": 12.6625,
+      "condition_number_2x2_r103": 4.528,
+      "kappa_ratio_3x3_over_2x2": 2.796,
+      "min_eig_at_beta_0p95": -0.693566,
+      "min_eig_at_beta_1p00": -1.203995,
+      "critical_beta_3x3": 0.837167,
+      "critical_beta_2x2_r103": 0.850926,
+      "delta_beta_improvement": 0.013759,
+      "drops_below_0p80": false
+    },
+    {
+      "prime_d": 46199,
+      "G_entries_00_01_02_11_12_22": [
+        3.634521,
+        0.274849,
+        0.019296,
+        0.755287,
+        -0.025988,
+        0.375568
+      ],
+      "eigenvalues_3x3": [
+        0.373328,
+        0.731438,
+        3.660608
+      ],
+      "strictly_positive_definite": true,
+      "condition_number_3x3": 9.8053,
+      "condition_number_2x2_r103": 5.0193,
+      "kappa_ratio_3x3_over_2x2": 1.954,
+      "min_eig_at_beta_0p95": -0.588388,
+      "min_eig_at_beta_1p00": -1.105987,
+      "critical_beta_3x3": 0.86597,
+      "critical_beta_2x2_r103": 0.866222,
+      "delta_beta_improvement": 0.000252,
+      "drops_below_0p80": false
+    },
+    {
+      "prime_d": 64679,
+      "G_entries_00_01_02_11_12_22": [
+        3.576158,
+        -0.073989,
+        0.158152,
+        0.882324,
+        0.02662,
+        0.305156
+      ],
+      "eigenvalues_3x3": [
+        0.295972,
+        0.881928,
+        3.585738
+      ],
+      "strictly_positive_definite": true,
+      "condition_number_3x3": 12.1151,
+      "condition_number_2x2_r103": 4.0648,
+      "kappa_ratio_3x3_over_2x2": 2.98,
+      "min_eig_at_beta_0p95": -0.453722,
+      "min_eig_at_beta_1p00": -0.972044,
+      "critical_beta_3x3": 0.88933,
+      "critical_beta_2x2_r103": 0.889364,
+      "delta_beta_improvement": 3.4e-05,
+      "drops_below_0p80": false
+    },
+    {
+      "prime_d": 138599,
+      "G_entries_00_01_02_11_12_22": [
+        3.832484,
+        -0.014415,
+        0.194989,
+        0.971068,
+        -0.03184,
+        0.370853
+      ],
+      "eigenvalues_3x3": [
+        0.358338,
+        0.972543,
+        3.843524
+      ],
+      "strictly_positive_definite": true,
+      "condition_number_3x3": 10.726,
+      "condition_number_2x2_r103": 3.947,
+      "kappa_ratio_3x3_over_2x2": 2.718,
+      "min_eig_at_beta_0p95": -0.365404,
+      "min_eig_at_beta_1p00": -0.883486,
+      "critical_beta_3x3": 0.902903,
+      "critical_beta_2x2_r103": 0.903137,
+      "delta_beta_improvement": 0.000234,
+      "drops_below_0p80": false
+    },
+    {
+      "prime_d": 230999,
+      "G_entries_00_01_02_11_12_22": [
+        3.443707,
+        -0.096829,
+        0.316855,
+        1.014206,
+        0.032922,
+        0.498249
+      ],
+      "eigenvalues_3x3": [
+        0.461192,
+        1.014071,
+        3.480899
+      ],
+      "strictly_positive_definite": true,
+      "condition_number_3x3": 7.5476,
+      "condition_number_2x2_r103": 3.4122,
+      "kappa_ratio_3x3_over_2x2": 2.212,
+      "min_eig_at_beta_0p95": -0.322251,
+      "min_eig_at_beta_1p00": -0.840511,
+      "critical_beta_3x3": 0.909245,
+      "critical_beta_2x2_r103": 0.909272,
+      "delta_beta_improvement": 2.7e-05,
+      "drops_below_0p80": false
+    }
+  ],
+  "adversarial_findings": [
+    "All 6 symmetric entries of the 3x3 shifted Hermite-Gaussian Weil Gram matrix calibrate against chi_-4 spectral sums to <= 2.596e-05.",
+    "Refutation of even-mode detection gain: adding the orthogonalized 2nd-order even mode phi_2 = ((t-t0)^2 - 2*alpha)*e_- + ((t+t0)^2 - 2*alpha)*e_+ keeps kappa3 well-conditioned (7.55-12.66 vs 3.41-5.02), but fails to drop beta_crit below 0.80 across all 5 quintet primes (gain only 0.000027 to 0.013759).",
+    "Exact parity mechanism: at a centered off-line quartet z = t0 +/- i*delta, even modes phi_{2k}(z) are real so phi_{2k}(z)^2 > 0 (positive diagonal shift), whereas odd modes phi_{2k+1}(z) are purely imaginary so phi_{2k+1}(z)^2 < 0 (strictly negative diagonal shift). Improving beta_crit therefore requires odd-order Hermite modes (phi_3, phi_5, ...) rather than even modes (phi_2)."
+  ],
+  "scope_boundary": "Class D finite 3x3 shifted Weil Gram audit across the 5-prime quintet (N<=100,000); confirms strict positive definiteness and measures 3x3 vs 2x2 detection gain, and does NOT prove Weil positivity or GRH/RH."
+}
