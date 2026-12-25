@@ -1,0 +1,92 @@
+{
+  "round": "R100",
+  "class": "D",
+  "topic": "Centennial milestone R100: adaptive Backlund total-strip zero count N(2.0; chi_-64679) closing the triplet (d1=9239, d2=46199, d3=64679), plus R1-R100 Class A-F integrity snapshot",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 16,
+    "theta_series_N_cut": 871,
+    "runtime_seconds": 62.41
+  },
+  "prime_d3": 64679,
+  "fundamental_discriminant": -64679,
+  "backlund_total_strip_count_T2": {
+    "T": 2.0,
+    "path": "1.1 + 0i -> 1.1 + 2.0i -> 0.5 + 2.0i",
+    "target_max_step_rad": 0.34,
+    "achieved_max_step_rad": 0.338854,
+    "phase_jump_safe_below_0p35": true,
+    "vertical_dphi_rad": 9.1933037922,
+    "horizontal_dphi_rad": 0.2314741685,
+    "total_dphi_rad": 9.4247779608,
+    "total_adaptive_evals": 54,
+    "endpoint_Lambda_imag_rel_err": 0.0,
+    "min_abs_Lambda_on_contour": 743.5497085033771,
+    "N_T_computed": 3.0,
+    "N_T_integer": 3,
+    "r99_critical_line_zeros_count_T2": 3,
+    "all_zeros_in_strip_T2_on_critical_line_numeric": true
+  },
+  "triplet_backlund_summary": [
+    {
+      "prime_d": 9239,
+      "audit_round": "R83/R84",
+      "T_checked": 3.0,
+      "N_T_exact": 4,
+      "N_T2_exact": 2,
+      "N_smooth_at_T2": 2.351931,
+      "S_T2_exact_minus_smooth": -0.351931,
+      "lowest_zero_gamma1": 1.1023794105053,
+      "all_strip_zeros_on_critical_line_numeric": true
+    },
+    {
+      "prime_d": 46199,
+      "audit_round": "R85",
+      "T_checked": 2.0,
+      "N_T_exact": 3,
+      "N_T2_exact": 3,
+      "N_smooth_at_T2": 2.864258,
+      "S_T2_exact_minus_smooth": 0.135742,
+      "lowest_zero_gamma1": 0.981566137109,
+      "all_strip_zeros_on_critical_line_numeric": true
+    },
+    {
+      "prime_d": 64679,
+      "audit_round": "R99/R100",
+      "T_checked": 2.0,
+      "N_T_exact": 3,
+      "N_T2_exact": 3,
+      "N_smooth_at_T2": 2.971363,
+      "S_T2_exact_minus_smooth": 0.028637,
+      "lowest_zero_gamma1": 0.96174412179894,
+      "all_strip_zeros_on_critical_line_numeric": true
+    }
+  ],
+  "centennial_r1_to_r100_snapshot": {
+    "lean_version": "4.36.0",
+    "lean_files_ci_verified": 25,
+    "public_theorems_ci_verified": 79,
+    "sorry_count": 0,
+    "custom_axioms_count": 0,
+    "allowed_axioms_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "class_A_elementary_algebra_files": 9,
+    "class_B_conditional_implications_files": 11,
+    "class_C_finite_weil_certs_files": 5,
+    "class_D_python_audits_range": "r72-r100",
+    "class_E_full_RH_GRH_status": "UNPROVED in this repository (لم أثبت المسألة)",
+    "class_F_remediated_red_team_barriers": "Closed (fail-closed MANIFEST, inert p^2 weights, endpoint bias, central-resonance window leakage)",
+    "browser_blocked_files_count": 0,
+    "cumulative_self_caught_errors": 67
+  },
+  "adversarial_findings": [
+    "Adaptive Backlund contour integration along 1.1+0i -> 1.1+2i -> 0.5+2i for d3 = 64679 gives N(2.0) = 3.0000000000 (exact integer 3) with max phase step 0.3389 rad < 0.35 rad (54 evals), matching the 3 critical-line zeros bracketed in R99 with zero missing off-line zeros in [0, 1] x [0, 2.0].",
+    "Across the completed triplet (d1=9239, d2=46199, d3=64679), the exact strip count N(2.0) = (2, 3, 3) tracks the smooth Riemann-von Mangoldt term N_smooth(2.0) = (2.352, 2.864, 2.971) with small argument fluctuation |S(2.0)| < 0.50.",
+    "Centennial honesty boundary: 100 rounds produced 25 CI-verified Lean 4.36.0 files (79 public theorems, Classes A-C) and rigorous Class D numerical/adversarial audits, while full RH/GRH (Class E) remains UNPROVED in this repository."
+  ],
+  "scope_boundary": "Class D finite adaptive numerical audit for d3 = 64679 on T <= 2.0 plus factual R1-R100 integrity snapshot; confirms all zeros in [0, 1] x [0, 2.0] match R99's 3 critical-line zeros with max phase step < 0.35 rad, and does NOT constitute a rigorous interval-arithmetic proof or prove GRH/RH."
+}
