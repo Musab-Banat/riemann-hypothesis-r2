@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "repository": "Musab-Banat/riemann-hypothesis-r2",
   "branch": "exp/riemann",
-  "updated_round": "R87",
-  "updated_utc": "2026-12-25T02:51:00Z",
+  "updated_round": "R88",
+  "updated_utc": "2026-12-25T03:52:00Z",
   "proof_gate_statement": "لم أثبت المسألة (This repository does NOT prove the Riemann Hypothesis or GRH).",
   "baseline_ci": {
     "workflow": "Riemann Lean 4.36.0 CI",
-    "run_number": 113,
-    "commit_sha": "1dcb48cbbad8892420e46b74eba758ae88f0c642",
+    "run_number": 116,
+    "commit_sha": "0c783e3eb1d025668a9ace865b3b5f7fb3649603",
     "lean_toolchain": "leanprover/lean4:v4.36.0",
     "lean_files_compiled": 25,
     "total_public_theorems": 79,
@@ -193,8 +193,8 @@
     {
       "id": "RH-D-01",
       "class": "D",
-      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R87)",
-      "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096, R81 exact h(-d) for first 5 primes d==9239 mod 18480) and high-precision mpmath (50-dps R74 & R81; 30-dps R82; 25-dps R83; 18-dps R84; 16-dps R85; 22-dps R86; 26-dps R87 dual-radius Cauchy lambda_1..lambda_8 for d1=9239).",
+      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R88)",
+      "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096, R81 exact h(-d) for first 5 primes d==9239 mod 18480) and high-precision mpmath (50-dps R74 & R81; 30-dps R82; 25-dps R83 & R88 twisted Weil explicit formula on Gaussians calibrated on d=4 to 1e-10; 18-dps R84; 16-dps R85; 22-dps R86; 26-dps R87).",
       "artifacts": [
         "r72_grh_step1_weights_verification.json",
         "r73_star_inequality_scale_tradeoff.json",
@@ -208,7 +208,8 @@
         "r84_adaptive_contour_backlund_audit.json",
         "r85_d46199_backlund_zeros_audit.json",
         "r86_twisted_li_coefficients_audit.json",
-        "r87_twisted_li_asymptotic_n8_audit.json"
+        "r87_twisted_li_asymptotic_n8_audit.json",
+        "r88_twisted_weil_explicit_gaussian_audit.json"
       ],
       "scope_boundary": "Explanatory finite checks only; neither proves nor independently re-verifies the full lsernau/grh-lean proof."
     },
