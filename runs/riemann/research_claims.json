@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "repository": "Musab-Banat/riemann-hypothesis-r2",
   "branch": "exp/riemann",
-  "updated_round": "R107",
+  "updated_round": "R108",
   "updated_utc": "2026-12-25T10:33:00Z",
   "proof_gate_statement": "لم أثبت المسألة (This repository does NOT prove the Riemann Hypothesis or GRH).",
   "baseline_ci": {
@@ -228,7 +228,8 @@
         "r104_3x3_shifted_weil_gram_audit.json",
         "r105_odd_channel_phi1_phi3_weil_gram_audit.json",
         "r106_odd_3x3_phi135_convergence_audit.json",
-        "r107_offcenter_blindspot_audit.json"
+        "r107_offcenter_blindspot_audit.json",
+        "r108_balanced_quadrature_hermite_audit.json"
       ],
       "scope_boundary": "Explanatory finite checks only; neither proves nor independently re-verifies the full lsernau/grh-lean proof."
     },
