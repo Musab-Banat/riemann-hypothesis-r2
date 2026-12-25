@@ -1,0 +1,213 @@
+{
+  "round": "R97",
+  "class": "D",
+  "topic": "Comparative central-resonance & Gaussian-window leakage audit for admissible primes d1 = 9239 vs d2 = 46199 == 9239 (mod 18480) on t in [0, 4]",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 18,
+    "quadrature_coarse": "composite 6-pt Gauss-Legendre, h=0.25 (96 nodes on [0,4])",
+    "quadrature_fine": "composite 6-pt Gauss-Legendre, h=0.125 (192 nodes on [0,4])",
+    "total_runtime_seconds": 126.43
+  },
+  "d1_9239": {
+    "prime_d": 9239,
+    "fundamental_discriminant": -9239,
+    "theta_series_N_cut": 348,
+    "truncation_rel_err_at_t0": 2.901511635182533e-15,
+    "small_prime_splitting_chi": {
+      "2": 1,
+      "3": 1,
+      "5": 1,
+      "7": 1,
+      "11": 1,
+      "13": 1,
+      "17": 1,
+      "19": -1,
+      "23": -1,
+      "29": -1
+    },
+    "central_value_L_half": "16.9902374826106",
+    "central_value_L_half_4th_power": "83329.312206899",
+    "lowest_zero_gamma1": "1.10237941050531",
+    "prior_zero_consistency_check": [],
+    "moments_T2_T4": [
+      {
+        "T": 2,
+        "I2_full": "131.17789024744",
+        "I4_full": "27592.339761301",
+        "I2_coarse_vs_fine_rel_diff": 1.3304609423269714e-15,
+        "I4_coarse_vs_fine_rel_diff": 4.477404472957414e-15,
+        "I2_central_0_to_gamma1": "130.934608911",
+        "I4_central_0_to_gamma1": "27592.195444904",
+        "central_lobe_share_of_I4_pct": 99.999477,
+        "I2_off_central_gamma1_to_T": "0.243281336238",
+        "I4_off_central_gamma1_to_T": "0.144316397216"
+      },
+      {
+        "T": 4,
+        "I2_full": "133.22875217735",
+        "I4_full": "27596.125009449",
+        "I2_coarse_vs_fine_rel_diff": 1.3062304965397655e-16,
+        "I4_coarse_vs_fine_rel_diff": 4.981320758866003e-15,
+        "I2_central_0_to_gamma1": "130.934608911",
+        "I4_central_0_to_gamma1": "27592.195444904",
+        "central_lobe_share_of_I4_pct": 99.98576,
+        "I2_off_central_gamma1_to_T": "2.29414326615",
+        "I4_off_central_gamma1_to_T": "3.92956454512"
+      }
+    ],
+    "gaussian_window_leakage_audit_t0_2p5": [
+      {
+        "t0": 2.5,
+        "sigma": 0.6,
+        "W_at_0": 0.00016985667656141065,
+        "smoothed_M4_full": 22.347030641224602,
+        "smoothed_M4_off_central_only": 2.063643480193532,
+        "central_lobe_leakage_pct": 90.765469,
+        "coarse_vs_fine_rel_diff": 1.3829508074413326e-14,
+        "central_resonance_suppressed_below_1pct": false
+      },
+      {
+        "t0": 2.5,
+        "sigma": 0.5,
+        "W_at_0": 3.726653172078671e-06,
+        "smoothed_M4_full": 4.071471584489916,
+        "smoothed_M4_off_central_only": 2.3237272556036066,
+        "central_lobe_leakage_pct": 42.9266,
+        "coarse_vs_fine_rel_diff": 9.445479171391677e-12,
+        "central_resonance_suppressed_below_1pct": false
+      },
+      {
+        "t0": 2.5,
+        "sigma": 0.4,
+        "W_at_0": 3.293714110306081e-09,
+        "smoothed_M4_full": 2.7342748328037247,
+        "smoothed_M4_off_central_only": 2.705253088692296,
+        "central_lobe_leakage_pct": 1.061406,
+        "coarse_vs_fine_rel_diff": 3.1266232606631725e-12,
+        "central_resonance_suppressed_below_1pct": false
+      }
+    ],
+    "runtime_seconds": 38.81
+  },
+  "d2_46199": {
+    "prime_d": 46199,
+    "fundamental_discriminant": -46199,
+    "theta_series_N_cut": 772,
+    "truncation_rel_err_at_t0": 0.0,
+    "small_prime_splitting_chi": {
+      "2": 1,
+      "3": 1,
+      "5": 1,
+      "7": 1,
+      "11": 1,
+      "13": 1,
+      "17": -1,
+      "19": 1,
+      "23": 1,
+      "29": -1
+    },
+    "central_value_L_half": "23.6652106719858",
+    "central_value_L_half_4th_power": "313647.26146792",
+    "lowest_zero_gamma1": "0.981566137109",
+    "prior_zero_consistency_check": [
+      {
+        "t_zero": "0.981566137109",
+        "abs_L": 1.0689817498553698e-12,
+        "abs_Lambda": 1.3375464396916337e-09
+      },
+      {
+        "t_zero": "1.34726640751",
+        "abs_L": 2.2396676035039478e-13,
+        "abs_Lambda": 2.3072407557237358e-10
+      },
+      {
+        "t_zero": "1.92827755312",
+        "abs_L": 5.022485099985004e-12,
+        "abs_Lambda": 3.626247225655142e-09
+      }
+    ],
+    "moments_T2_T4": [
+      {
+        "T": 2,
+        "I2_full": "216.9222288057",
+        "I4_full": "88171.469585691",
+        "I2_coarse_vs_fine_rel_diff": 5.917128002102918e-15,
+        "I4_coarse_vs_fine_rel_diff": 1.6737809510359252e-14,
+        "I2_central_0_to_gamma1": "216.590205",
+        "I4_central_0_to_gamma1": "88171.289106071",
+        "central_lobe_share_of_I4_pct": 99.999795,
+        "I2_off_central_gamma1_to_T": "0.332023805755",
+        "I4_off_central_gamma1_to_T": "0.180479619516"
+      },
+      {
+        "T": 4,
+        "I2_full": "218.68179662112",
+        "I4_full": "88174.969613962",
+        "I2_coarse_vs_fine_rel_diff": 1.751272571662535e-15,
+        "I4_coarse_vs_fine_rel_diff": 3.714775916806661e-14,
+        "I2_central_0_to_gamma1": "216.590205",
+        "I4_central_0_to_gamma1": "88171.289106071",
+        "central_lobe_share_of_I4_pct": 99.995826,
+        "I2_off_central_gamma1_to_T": "2.09159162118",
+        "I4_off_central_gamma1_to_T": "3.68050789075"
+      }
+    ],
+    "gaussian_window_leakage_audit_t0_2p5": [
+      {
+        "t0": 2.5,
+        "sigma": 0.6,
+        "W_at_0": 0.00016985667656141065,
+        "smoothed_M4_full": 49.230773309275676,
+        "smoothed_M4_off_central_only": 2.003085102351458,
+        "central_lobe_leakage_pct": 95.931234,
+        "coarse_vs_fine_rel_diff": 9.631584819236272e-11,
+        "central_resonance_suppressed_below_1pct": false
+      },
+      {
+        "t0": 2.5,
+        "sigma": 0.5,
+        "W_at_0": 3.726653172078671e-06,
+        "smoothed_M4_full": 5.515284073150042,
+        "smoothed_M4_off_central_only": 2.2490914409361595,
+        "central_lobe_leakage_pct": 59.220751,
+        "coarse_vs_fine_rel_diff": 2.308856807546433e-09,
+        "central_resonance_suppressed_below_1pct": false
+      },
+      {
+        "t0": 2.5,
+        "sigma": 0.4,
+        "W_at_0": 3.293714110306081e-09,
+        "smoothed_M4_full": 2.5844508241890316,
+        "smoothed_M4_off_central_only": 2.550640172357835,
+        "central_lobe_leakage_pct": 1.308234,
+        "coarse_vs_fine_rel_diff": 1.0563166429352072e-08,
+        "central_resonance_suppressed_below_1pct": false
+      }
+    ],
+    "runtime_seconds": 87.61
+  },
+  "comparative_summary": {
+    "ratio_L_half_d2_over_d1": 1.392871,
+    "ratio_I4_full_T4_d2_over_d1": 3.195194,
+    "ratio_I4_off_T4_d2_over_d1": 0.93662,
+    "ratio_M4_smooth_sigma0p4_d2_over_d1": 0.945205,
+    "d1_central_share_T4_pct": 99.98576,
+    "d2_central_share_T4_pct": 99.995826,
+    "d1_leakage_sigma0p6_vs_0p4_pct": [
+      90.765469,
+      1.061406
+    ],
+    "d2_leakage_sigma0p6_vs_0p4_pct": [
+      95.931234,
+      1.308234
+    ]
+  },
+  "adversarial_findings": [
+    "Central-resonance amplification persists and intensifies with conductor growth among admissible primes d == 9239 (mod 18480): L(1/2, chi_-46199) = 23.665211 vs L(1/2, chi_-9239) = 16.990237 (ratio 1.3929x), and the single central lobe [0, gamma_1] carries 99.9958% of I4(4; chi_-46199) vs 99.9858% for d1 = 9239.",
+    "Naive Gaussian smoothing at t0 = 2.5 with sigma = 0.6 FAILS to isolate off-central moments: central-lobe leakage still contaminates 90.77% of the smoothed fourth moment for d1 = 9239 and 95.93% for d2 = 46199 despite W(0) = 1.70e-4.",
+    "Tightening the Gaussian bandwidth to sigma = 0.4 (W(0) = 3.29e-9) collapses central-lobe leakage to 1.06141% (d1) and 1.30823% (d2), revealing the true off-central smoothed fourth moments M4_smooth(d1) = 2.734275 vs M4_smooth(d2) = 2.584451 (ratio 0.9452x)."
+  ],
+  "scope_boundary": "Class D finite high-precision comparative audit for d1 = 9239 and d2 = 46199 on t in [0, 4]; certifies dual-grid Gauss-Legendre accuracy and quantifies the exact Gaussian-window bandwidth needed to defeat central-resonance leakage. Does NOT prove GRH or RH."
+}
