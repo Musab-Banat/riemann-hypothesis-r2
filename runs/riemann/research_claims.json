@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "repository": "Musab-Banat/riemann-hypothesis-r2",
   "branch": "exp/riemann",
-  "updated_round": "R84",
-  "updated_utc": "2026-12-24T23:08:00Z",
+  "updated_round": "R85",
+  "updated_utc": "2026-12-25T01:16:00Z",
   "proof_gate_statement": "لم أثبت المسألة (This repository does NOT prove the Riemann Hypothesis or GRH).",
   "baseline_ci": {
     "workflow": "Riemann Lean 4.36.0 CI",
-    "run_number": 104,
-    "commit_sha": "a237dadada090d7597433567437029bdcbb3854c",
+    "run_number": 107,
+    "commit_sha": "6363ab55d1eab2822d5b6493f210787f8c8d254a",
     "lean_toolchain": "leanprover/lean4:v4.36.0",
     "lean_files_compiled": 25,
     "total_public_theorems": 79,
@@ -193,8 +193,8 @@
     {
       "id": "RH-D-01",
       "class": "D",
-      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R84)",
-      "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096, R81 exact h(-d) for first 5 primes d==9239 mod 18480) and high-precision mpmath (50-dps R74 & R81; 30-dps R82; 25-dps R83; 18-dps R84 adaptive contour max_step < 0.35 rad & Backlund N(3.0)=4).",
+      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R85)",
+      "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096, R81 exact h(-d) for first 5 primes d==9239 mod 18480) and high-precision mpmath (50-dps R74 & R81; 30-dps R82; 25-dps R83; 18-dps R84 adaptive contour & Backlund N(3.0)=4 for d1=9239; 16-dps R85 adaptive Backlund & critical-line zeros for d2=46199 on T<=2.0).",
       "artifacts": [
         "r72_grh_step1_weights_verification.json",
         "r73_star_inequality_scale_tradeoff.json",
@@ -205,7 +205,8 @@
         "r81_quadratic_twist_siegel_box_audit.json",
         "r82_complex_box_theta_audit.json",
         "r83_hardy_zeros_argument_principle.json",
-        "r84_adaptive_contour_backlund_audit.json"
+        "r84_adaptive_contour_backlund_audit.json",
+        "r85_d46199_backlund_zeros_audit.json"
       ],
       "scope_boundary": "Explanatory finite checks only; neither proves nor independently re-verifies the full lsernau/grh-lean proof."
     },
