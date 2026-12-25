@@ -1,0 +1,94 @@
+{
+  "round": "R86",
+  "class": "D",
+  "topic": "Twisted Li coefficients lambda_n(chi_-d) (n=1..4) via Cauchy-Taylor derivatives of log Lambda(s, chi_-d) at s=1 vs low-lying critical-line zero contributions for d1=9239 and d2=46199",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 22,
+    "cauchy_circle_radius": 0.05,
+    "cauchy_circle_points": 24
+  },
+  "all_lambda_n_positive_and_exceed_low_zero_partials": true,
+  "cases": [
+    {
+      "prime_d": 9239,
+      "n_max_terms": 360,
+      "bracketed_low_zeros_count": 4,
+      "lambda_1_cauchy": "1.8075955409219",
+      "lambda_1_analytic_formula": "1.8075955409179",
+      "lambda_1_two_method_rel_err": "2.23407e-12",
+      "L_prime_1_over_L_1": "-1.89702615054",
+      "li_coefficients_n1_to_n4": [
+        {
+          "n": 1,
+          "full_lambda_n": 1.807595540921917,
+          "low_zeros_partial_sum": 1.3470681149227521,
+          "residual_from_higher_zeros": 0.46052742599916496,
+          "strictly_positive_and_exceeds_partial": true
+        },
+        {
+          "n": 2,
+          "full_lambda_n": 6.58261100433192,
+          "low_zeros_partial_sum": 4.753345230727491,
+          "residual_from_higher_zeros": 1.8292657736044284,
+          "strictly_positive_and_exceeds_partial": true
+        },
+        {
+          "n": 3,
+          "full_lambda_n": 12.747064914828176,
+          "low_zeros_partial_sum": 8.678729482170693,
+          "residual_from_higher_zeros": 4.0683354326574825,
+          "strictly_positive_and_exceeds_partial": true
+        },
+        {
+          "n": 4,
+          "full_lambda_n": 18.658196706929868,
+          "low_zeros_partial_sum": 11.54145747798017,
+          "residual_from_higher_zeros": 7.116739228949699,
+          "strictly_positive_and_exceeds_partial": true
+        }
+      ]
+    },
+    {
+      "prime_d": 46199,
+      "n_max_terms": 680,
+      "bracketed_low_zeros_count": 3,
+      "lambda_1_cauchy": "2.3588219081539",
+      "lambda_1_analytic_formula": "2.358821908148",
+      "lambda_1_two_method_rel_err": "2.51341e-12",
+      "L_prime_1_over_L_1": "-2.15056203238",
+      "li_coefficients_n1_to_n4": [
+        {
+          "n": 1,
+          "full_lambda_n": 2.358821908153924,
+          "low_zeros_partial_sum": 1.5603133392467123,
+          "residual_from_higher_zeros": 0.7985085689072117,
+          "strictly_positive_and_exceeds_partial": true
+        },
+        {
+          "n": 2,
+          "full_lambda_n": 8.403954467872357,
+          "low_zeros_partial_sum": 5.264158493922749,
+          "residual_from_higher_zeros": 3.1397959739496084,
+          "strictly_positive_and_exceeds_partial": true
+        },
+        {
+          "n": 3,
+          "full_lambda_n": 15.73750304160569,
+          "low_zeros_partial_sum": 8.86943917312376,
+          "residual_from_higher_zeros": 6.868063868481929,
+          "strictly_positive_and_exceeds_partial": true
+        },
+        {
+          "n": 4,
+          "full_lambda_n": 22.162075132940494,
+          "low_zeros_partial_sum": 10.416417711425112,
+          "residual_from_higher_zeros": 11.745657421515382,
+          "strictly_positive_and_exceeds_partial": true
+        }
+      ]
+    }
+  ],
+  "scope_boundary": "Class D finite numerical audit for n=1..4 on d1=9239 and d2=46199; confirms positivity of lambda_1..lambda_4 and strict dominance over bracketed low-lying critical-line zeros, but finite positivity of lambda_n does NOT prove GRH."
+}
