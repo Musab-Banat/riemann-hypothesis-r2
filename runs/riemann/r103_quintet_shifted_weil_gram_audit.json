@@ -1,0 +1,166 @@
+{
+  "round": "R103",
+  "class": "D",
+  "topic": "Quintet synthesis: 2x2 Shifted Dual-Mode Weil Gram matrix at (t0=3.2, alpha=0.10125 <=> sigma=0.45) across all 5 admissible primes (9239, 46199, 64679, 138599, 230999) + normalized zero-gap explanation of the d5=230999 off-central M4 jump",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 25,
+    "prime_power_cutoff_N": 100000,
+    "t0": 3.2,
+    "sigma": 0.45,
+    "alpha": 0.10125,
+    "gaussian_tail_at_N100000": "1.485e-06",
+    "runtime_seconds": 4.7
+  },
+  "calibration_chi_neg4": {
+    "t0_cal": 6.02095,
+    "alpha_cal": 0.10125,
+    "zeros_d4_used": [
+      6.0209489047,
+      10.2437703042,
+      12.9880980123
+    ],
+    "explicit_minus_spectral_abs_err": {
+      "00": "9.358e-07",
+      "01": "7.520e-07",
+      "11": "5.117e-06"
+    },
+    "explicit_G": [
+      1.9999990642,
+      -1.4386e-06,
+      5.1175e-06
+    ],
+    "spectral_G": [
+      2.0,
+      -2.1906e-06,
+      0.0
+    ]
+  },
+  "quintet_shifted_weil_gram_2x2": [
+    {
+      "prime_d": 9239,
+      "G00": 2.945572,
+      "G01": 0.203554,
+      "G11": 0.672599,
+      "det": 1.939755,
+      "lambda_min": 0.654514,
+      "lambda_max": 2.963657,
+      "condition_number": 4.528,
+      "strictly_positive_definite": true,
+      "min_eig_at_beta_0p95": -0.666924,
+      "min_eig_at_beta_1p00": -1.184875,
+      "detected_within_critical_strip": true,
+      "critical_delta_threshold": 0.350926,
+      "critical_beta_threshold": 0.850926
+    },
+    {
+      "prime_d": 46199,
+      "G00": 3.634521,
+      "G01": 0.274849,
+      "G11": 0.755287,
+      "det": 2.669563,
+      "lambda_min": 0.729285,
+      "lambda_max": 3.660523,
+      "condition_number": 5.0193,
+      "strictly_positive_definite": true,
+      "min_eig_at_beta_0p95": -0.587162,
+      "min_eig_at_beta_1p00": -1.104814,
+      "detected_within_critical_strip": true,
+      "critical_delta_threshold": 0.366222,
+      "critical_beta_threshold": 0.866222
+    },
+    {
+      "prime_d": 64679,
+      "G00": 3.576158,
+      "G01": -0.073989,
+      "G11": 0.882324,
+      "det": 3.149856,
+      "lambda_min": 0.880293,
+      "lambda_max": 3.578189,
+      "condition_number": 4.0648,
+      "strictly_positive_definite": true,
+      "min_eig_at_beta_0p95": -0.453655,
+      "min_eig_at_beta_1p00": -0.972019,
+      "detected_within_critical_strip": true,
+      "critical_delta_threshold": 0.389364,
+      "critical_beta_threshold": 0.889364
+    },
+    {
+      "prime_d": 138599,
+      "G00": 3.832484,
+      "G01": -0.014415,
+      "G11": 0.971068,
+      "det": 3.721393,
+      "lambda_min": 0.970995,
+      "lambda_max": 3.832557,
+      "condition_number": 3.947,
+      "strictly_positive_definite": true,
+      "min_eig_at_beta_0p95": -0.364416,
+      "min_eig_at_beta_1p00": -0.882836,
+      "detected_within_critical_strip": true,
+      "critical_delta_threshold": 0.403137,
+      "critical_beta_threshold": 0.903137
+    },
+    {
+      "prime_d": 230999,
+      "G00": 3.443707,
+      "G01": -0.096829,
+      "G11": 1.014206,
+      "det": 3.483251,
+      "lambda_min": 1.010353,
+      "lambda_max": 3.44756,
+      "condition_number": 3.4122,
+      "strictly_positive_definite": true,
+      "min_eig_at_beta_0p95": -0.322164,
+      "min_eig_at_beta_1p00": -0.840482,
+      "detected_within_critical_strip": true,
+      "critical_delta_threshold": 0.409272,
+      "critical_beta_threshold": 0.909272
+    }
+  ],
+  "quintet_zero_gap_vs_M4_off": [
+    {
+      "prime_d": 9239,
+      "mean_spacing_at_t3p2": 0.743,
+      "bracketing_zeros_around_3p2": [
+        2.954903,
+        3.742691
+      ],
+      "gap_width": 0.787788,
+      "normalized_gap_delta_over_mean": 1.0603,
+      "M4_off_shifted_3p2_0p45": 1.7813,
+      "leakage_pct_shifted_3p2_0p45": 0.007
+    },
+    {
+      "prime_d": 138599,
+      "mean_spacing_at_t3p2": 0.5628,
+      "bracketing_zeros_around_3p2": [
+        2.660259,
+        3.335025
+      ],
+      "gap_width": 0.674766,
+      "normalized_gap_delta_over_mean": 1.199,
+      "M4_off_shifted_3p2_0p45": 2.0569,
+      "leakage_pct_shifted_3p2_0p45": 0.003068
+    },
+    {
+      "prime_d": 230999,
+      "mean_spacing_at_t3p2": 0.5382,
+      "bracketing_zeros_around_3p2": [
+        3.112062,
+        3.954065
+      ],
+      "gap_width": 0.842003,
+      "normalized_gap_delta_over_mean": 1.5646,
+      "M4_off_shifted_3p2_0p45": 14.0405,
+      "leakage_pct_shifted_3p2_0p45": 9.6e-05
+    }
+  ],
+  "adversarial_findings": [
+    "At the quintet-validated shifted window (t0=3.2, sigma=0.45 <=> alpha=0.10125), the 2x2 shifted dual-mode Weil Gram matrix is strictly positive definite and well-conditioned across all 5 admissible primes (9239..230999).",
+    "Conductor scaling of off-line quartet detection: as d grows 25x from 9239 to 230999, G11 grows slowly with log(d/pi), gently shifting beta_crit upward while preserving detection inside the critical strip (beta_crit < 1) across the entire quintet.",
+    "The 6.8x jump of M4_off at d5=230999 (14.0405 vs 1.78-2.26) aligns with an unusually wide normalized zero gap around t0=3.2 relative to the shrinking mean spacing 2*pi/log(d*t/(2*pi))."
+  ],
+  "scope_boundary": "Class D finite 2x2 shifted Weil Gram and zero-gap audit across the 5-prime quintet (N<=100,000); confirms strict positive definiteness and finite-cutoff detection thresholds, and does NOT prove Weil positivity or GRH/RH."
+}
