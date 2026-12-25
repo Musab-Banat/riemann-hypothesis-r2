@@ -1,0 +1,54 @@
+{
+  "round": "R85",
+  "class": "D",
+  "topic": "Second prime d2 = 46199 == 9239 (mod 18480): critical-line Hardy Lambda(1/2+it) zero-bracketing & adaptive Backlund total strip count N(2.0)",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 16,
+    "n_max_terms": 650
+  },
+  "prime_d": 46199,
+  "fundamental_discriminant": -46199,
+  "critical_line_reality_max_imag": "4.64377e-12",
+  "critical_line_scan_interval": [
+    0.0,
+    2.0
+  ],
+  "critical_line_zeros_found": 3,
+  "critical_line_zeros": [
+    {
+      "t_zero": "0.981566137109",
+      "abs_L_at_root": "1.4192e-12",
+      "abs_Lambda_at_root": "1.7757e-9"
+    },
+    {
+      "t_zero": "1.34726640751",
+      "abs_L_at_root": "4.0954e-13",
+      "abs_Lambda_at_root": "4.219e-10"
+    },
+    {
+      "t_zero": "1.92827755312",
+      "abs_L_at_root": "6.9605e-13",
+      "abs_Lambda_at_root": "5.0255e-10"
+    }
+  ],
+  "backlund_total_strip_count_T2": {
+    "T": 2.0,
+    "path": "1.1 + 0i -> 1.1 + 2i -> 0.5 + 2i",
+    "target_max_step_rad": 0.35,
+    "achieved_max_step_rad": 0.34846271565840614,
+    "phase_jump_safe": true,
+    "total_adaptive_evals": 42,
+    "N_T_computed": 3.0,
+    "N_T_integer": 3,
+    "all_zeros_in_strip_T2_on_critical_line_numeric": true
+  },
+  "comparison_with_d1_9239": {
+    "d1_lowest_zero_t1": 1.1023794105053,
+    "d2_lowest_zero_t1": 0.981566137109,
+    "d1_zeros_up_to_T2": 2,
+    "d2_zeros_up_to_T2": 3
+  },
+  "scope_boundary": "Class D finite adaptive numerical audit for d2 = 46199 on T <= 2.0; confirms all zeros in [0, 1] x [0, 2.0] match the bracketed critical-line zeros with max phase step < 0.35 rad, and does NOT constitute a rigorous interval-arithmetic proof or prove GRH."
+}
