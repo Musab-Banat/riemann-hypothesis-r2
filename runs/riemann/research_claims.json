@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "repository": "Musab-Banat/riemann-hypothesis-r2",
   "branch": "exp/riemann",
-  "updated_round": "R95",
+  "updated_round": "R96",
   "updated_utc": "2026-12-25T10:33:00Z",
   "proof_gate_statement": "لم أثبت المسألة (This repository does NOT prove the Riemann Hypothesis or GRH).",
   "baseline_ci": {
@@ -216,7 +216,8 @@
         "r92_shifted_dual_mode_gram_t6_audit.json",
         "r93_weil_gram_bandwidth_threshold_audit.json",
         "r94_fourth_moment_cd_endpoint_bias_audit.json",
-        "r95_perron_p4_divisor_diagonal_audit.json"
+        "r95_perron_p4_divisor_diagonal_audit.json",
+        "r96_twisted_fourth_moment_peaks_audit.json"
       ],
       "scope_boundary": "Explanatory finite checks only; neither proves nor independently re-verifies the full lsernau/grh-lean proof."
     },
