@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "repository": "Musab-Banat/riemann-hypothesis-r2",
   "branch": "exp/riemann",
-  "updated_round": "R110",
-  "updated_utc": "2026-12-26T00:48:00Z",
+  "updated_round": "R111",
+  "updated_utc": "2026-12-26T02:05:00Z",
   "proof_gate_statement": "لم أثبت المسألة (This repository does NOT prove the Riemann Hypothesis or GRH).",
   "baseline_ci": {
     "workflow": "Riemann Lean 4.36.0 CI",
@@ -231,7 +231,8 @@
         "r107_offcenter_blindspot_audit.json",
         "r108_balanced_quadrature_hermite_audit.json",
         "runs/riemann/r109_bal6_strip_tiling_audit.json",
-        "runs/riemann/r110_quintet_tiling_and_kappa_audit.json"
+        "runs/riemann/r110_quintet_tiling_and_kappa_audit.json",
+"runs/riemann/r111_upper_strip_t5p7_to_8p7_audit.json"
       ],
       "scope_boundary": "Explanatory finite checks only; neither proves nor independently re-verifies the full lsernau/grh-lean proof."
     },
