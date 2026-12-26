@@ -1,0 +1,224 @@
+{
+  "artifact": "ag1_conductor_threshold_audit",
+  "branch": "ag1/riemann-quadrature",
+  "class": "D",
+  "companion_lean_module": "runs/riemann/lean/RiemannWeilConductorThreshold.lean",
+  "environment": {
+    "python_version": "3.12.16",
+    "arithmetic": "IEEE 754 float64 (kappa <= 35 in orthonormal basis; recommend mpmath dps>=25 on merge)",
+    "t0": 3.2,
+    "runtime_seconds": 16.2
+  },
+  "orthonormal_quintet_bracket_sigma0p45_M5_N300k": [
+    {
+      "lmin": 0.593434,
+      "lmax": 5.651342,
+      "kappa_orthonormal": 9.523,
+      "strictly_pos_def": true,
+      "blind_lb_max": 0.5,
+      "exact_max": 0.714925,
+      "cert_ub_max": 0.783652,
+      "prime_d": 9239,
+      "c0_conductor": 2.867523,
+      "perturbation_norm_eps": 2.783819
+    },
+    {
+      "lmin": 1.71706,
+      "lmax": 5.563689,
+      "kappa_orthonormal": 3.24,
+      "strictly_pos_def": true,
+      "blind_lb_max": 0.5,
+      "exact_max": 0.730859,
+      "cert_ub_max": 0.781892,
+      "prime_d": 46199,
+      "c0_conductor": 3.445419,
+      "perturbation_norm_eps": 2.11827
+    },
+    {
+      "lmin": 2.473379,
+      "lmax": 5.394025,
+      "kappa_orthonormal": 2.181,
+      "strictly_pos_def": true,
+      "blind_lb_max": 0.5,
+      "exact_max": 0.71829,
+      "cert_ub_max": 0.778414,
+      "prime_d": 64679,
+      "c0_conductor": 3.566231,
+      "perturbation_norm_eps": 1.827794
+    },
+    {
+      "lmin": 2.181479,
+      "lmax": 6.344072,
+      "kappa_orthonormal": 2.908,
+      "strictly_pos_def": true,
+      "blind_lb_max": 0.5,
+      "exact_max": 0.733786,
+      "cert_ub_max": 0.796807,
+      "prime_d": 138599,
+      "c0_conductor": 3.839879,
+      "perturbation_norm_eps": 2.504193
+    },
+    {
+      "lmin": 0.657797,
+      "lmax": 7.942916,
+      "kappa_orthonormal": 12.075,
+      "strictly_pos_def": true,
+      "blind_lb_max": 0.5,
+      "exact_max": 0.763557,
+      "cert_ub_max": 0.822807,
+      "prime_d": 230999,
+      "c0_conductor": 4.023291,
+      "perturbation_norm_eps": 3.919625
+    }
+  ],
+  "truncation_redteam_sigma0p32_M5": [
+    {
+      "config": "sigma=0.32, M=5, d=9239, N=300k (UNDERCUTOFF COUNTEREXAMPLE)",
+      "x_peak": 9.882,
+      "log_N_safe_estimate": 17.695,
+      "N_safe_estimate": "4.84e+07",
+      "lmin": -0.254415,
+      "lmax": 4.310783,
+      "c0_conductor": 2.039127,
+      "false_non_pd_from_truncation": true
+    }
+  ],
+  "sigma0p32_M3_dual_cutoff_300k_vs_1M": [
+    {
+      "prime_d": 9239,
+      "c0_conductor": 2.039127,
+      "N300k": {
+        "lmin": 0.29395,
+        "lmax": 3.898574,
+        "kappa_orthonormal": 13.263,
+        "strictly_pos_def": true,
+        "blind_lb_max": 0.5,
+        "exact_max": 0.67843,
+        "cert_ub_max": 0.742838
+      },
+      "N1M": {
+        "lmin": 0.29704,
+        "lmax": 3.893559,
+        "kappa_orthonormal": 13.108,
+        "strictly_pos_def": true,
+        "blind_lb_max": 0.5,
+        "exact_max": 0.678326,
+        "cert_ub_max": 0.742712
+      },
+      "max_entry_shift_300k_to_1M": "9.542e-03",
+      "exact_max_shift_300k_to_1M": 0.000104
+    },
+    {
+      "prime_d": 230999,
+      "c0_conductor": 2.861007,
+      "N300k": {
+        "lmin": 0.228383,
+        "lmax": 5.702314,
+        "kappa_orthonormal": 24.968,
+        "strictly_pos_def": true,
+        "blind_lb_max": 0.5,
+        "exact_max": 0.735764,
+        "cert_ub_max": 0.781191
+      },
+      "N1M": {
+        "lmin": 0.208627,
+        "lmax": 5.672207,
+        "kappa_orthonormal": 27.188,
+        "strictly_pos_def": true,
+        "blind_lb_max": 0.5,
+        "exact_max": 0.735932,
+        "cert_ub_max": 0.780559
+      },
+      "max_entry_shift_300k_to_1M": "4.042e-02",
+      "exact_max_shift_300k_to_1M": 0.000168
+    }
+  ],
+  "conductor_only_asymptotic_collapse": [
+    {
+      "sigma": 0.45,
+      "M": 5,
+      "L_turn_2sqrt2M_over_sigma": 14.055,
+      "x_peak_sqrt2M_over_sigma": 7.027,
+      "worst_beta_crit_phase_uniform": {
+        "1e5": 0.7104,
+        "1e10": 0.7796,
+        "1e20": 0.8543,
+        "1e50": 0.9571,
+        "1e100": null
+      }
+    },
+    {
+      "sigma": 0.45,
+      "M": 10,
+      "L_turn_2sqrt2M_over_sigma": 19.876,
+      "x_peak_sqrt2M_over_sigma": 9.938,
+      "worst_beta_crit_phase_uniform": {
+        "1e5": 0.6328,
+        "1e10": 0.6794,
+        "1e20": 0.7314,
+        "1e50": 0.8055,
+        "1e100": 0.8633
+      }
+    },
+    {
+      "sigma": 0.45,
+      "M": 20,
+      "L_turn_2sqrt2M_over_sigma": 28.109,
+      "x_peak_sqrt2M_over_sigma": 14.055,
+      "worst_beta_crit_phase_uniform": {
+        "1e5": 0.5817,
+        "1e10": 0.6119,
+        "1e20": 0.6467,
+        "1e50": 0.6972,
+        "1e100": 0.7372
+      }
+    },
+    {
+      "sigma": 0.3,
+      "M": 5,
+      "L_turn_2sqrt2M_over_sigma": 21.082,
+      "x_peak_sqrt2M_over_sigma": 10.541,
+      "worst_beta_crit_phase_uniform": {
+        "1e5": 0.6225,
+        "1e10": 0.6664,
+        "1e20": 0.7168,
+        "1e50": 0.7913,
+        "1e100": 0.8493
+      }
+    },
+    {
+      "sigma": 0.3,
+      "M": 10,
+      "L_turn_2sqrt2M_over_sigma": 29.814,
+      "x_peak_sqrt2M_over_sigma": 14.907,
+      "worst_beta_crit_phase_uniform": {
+        "1e5": 0.5747,
+        "1e10": 0.6027,
+        "1e20": 0.6352,
+        "1e50": 0.6835,
+        "1e100": 0.723
+      }
+    },
+    {
+      "sigma": 0.3,
+      "M": 20,
+      "L_turn_2sqrt2M_over_sigma": 42.164,
+      "x_peak_sqrt2M_over_sigma": 21.082,
+      "worst_beta_crit_phase_uniform": {
+        "1e5": 0.5454,
+        "1e10": 0.5631,
+        "1e20": 0.5843,
+        "1e50": 0.6165,
+        "1e100": 0.6426
+      }
+    }
+  ],
+  "key_findings": [
+    "Normalizing the Hermite basis by sqrt(k! * (2*alpha)^k) cuts kappa(cons6) ~7x (72.62/83.13 -> 9.52/12.08), revealing that the conductor term is literally c0 * I_{M+1} with c0 = sqrt(2v/pi)*log(d/pi).",
+    "The Lean-proved phase-uniform upper certificate lmax*R < 4*S tracks the true worst-case beta_crit over dt in [0, 0.50] within +0.059 to +0.069 across all 5 quintet primes at (sigma=0.45, M=5).",
+    "Heisenberg-Slepian collapse: asymptotic detection depends primarily on L_turn = 2*sqrt(2M)/sigma, so (sigma=0.30, M=5) [L_turn=21.08] strictly beats (sigma=0.45, M=10) [L_turn=19.88] out to d=10^100 with half the matrix order.",
+    "Truncation red-team rule: log N >= (sqrt(2M) + 2.5)/sigma is mandatory; violating it at (sigma=0.32, M=5, d=9239, N=300k) produces a FAKE negative eigenvalue lmin = -0.254.",
+    "Smaller-sigma 4x4 test (sigma=0.32, M=3, moments <= M_6) stays strictly PD with dual-cutoff check N=300k vs N=1M on endpoints d1=9239 and d5=230999."
+  ],
+  "scope_boundary": "Class D finite numerical & asymptotic scaling audit accompanying pure Lean 4.36.0 Class A algebraic theorems; does NOT prove Weil positivity, GRH, or RH (لم أثبت المسألة)."
+}
