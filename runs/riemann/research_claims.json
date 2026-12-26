@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "repository": "Musab-Banat/riemann-hypothesis-r2",
   "branch": "exp/riemann",
-  "updated_round": "R124",
-  "updated_utc": "2026-12-26T15:06:00Z",
+  "updated_round": "R125",
+  "updated_utc": "2026-12-26T16:28:00Z",
   "proof_gate_statement": "لم أثبت المسألة (This repository does NOT prove the Riemann Hypothesis or GRH).",
   "baseline_ci": {
     "workflow": "Riemann Lean 4.36.0 CI",
@@ -193,7 +193,7 @@
     {
       "id": "RH-D-01",
       "class": "D",
-      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R124)",
+      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R125)",
       "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096, R81 exact h(-d) for first 5 primes d==9239 mod 18480) and high-precision mpmath / sieve audits (50-dps R74 & R81; 30-dps R82 & R95 5-term Perron P4 residue polynomial; 25-dps R83, R88-R92, R94; 20-dps R93; 18-dps R84; 16-dps R85; 22-dps R86; 26-dps R87).",
       "artifacts": [
         "r72_grh_step1_weights_verification.json",
@@ -245,7 +245,8 @@
         "runs/riemann/r121_ultra_high_zero_law_and_d9_audit.json",
         "runs/riemann/r122_d10_decad_and_adaptive_a0p07_audit.json",
         "runs/riemann/r123_d10_n2p4m_cutoff_and_ultra_high_a0p07_audit.json",
-        "runs/riemann/r124_dim_vs_bandwidth_frontier_d10_audit.json"
+        "runs/riemann/r124_dim_vs_bandwidth_frontier_d10_audit.json",
+"runs/riemann/r125_bal8_out_of_sample_stress_audit.json"
       ],
       "scope_boundary": "Explanatory finite checks only; neither proves nor independently re-verifies the full lsernau/grh-lean proof."
     },
