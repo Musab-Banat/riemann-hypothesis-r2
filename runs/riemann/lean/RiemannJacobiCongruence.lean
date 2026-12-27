@@ -206,10 +206,10 @@ private theorem finSum_pos_of_nonneg_of_pos {n : Nat} (f : Fin n → Int)
              (fun i => hf ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩)
              ⟨⟨idx.val, hlt⟩, hidx⟩
         omega
-      · have heq : idx = ⟨k, Nat.lt_succ_self k⟩ := by
-          apply Fin.ext
-          have : idx.val < k + 1 := idx.isLt
+      · have hval : idx.val = k := by
+          have hlt_succ : idx.val < k + 1 := idx.isLt
           omega
+        have heq : idx = ⟨k, Nat.lt_succ_self k⟩ := Fin.ext hval
         rw [heq] at hidx
         omega
 
@@ -231,12 +231,12 @@ private theorem finSum_single {n : Nat} (idx : Fin n) (f : Fin n → Int)
           apply hzero ⟨j.val, Nat.lt_succ_of_lt j.isLt⟩
           intro heq
           apply hj
-          apply Fin.ext
-          exact congrArg Fin.val heq)
-    · have heq : idx = ⟨k, Nat.lt_succ_self k⟩ := by
-        apply Fin.ext
-        have : idx.val < k + 1 := idx.isLt
+          have hv : j.val = idx.val := congrArg Fin.val heq
+          exact Fin.ext hv)
+    · have hval : idx.val = k := by
+        have hlt_succ : idx.val < k + 1 := idx.isLt
         omega
+      have heq : idx = ⟨k, Nat.lt_succ_self k⟩ := Fin.ext hval
       have hprefix : finSum (fun i : Fin k => f ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩) = 0 := by
         rw [finSum_congr (fun i : Fin k => f ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩)
               (fun _ => 0)
@@ -266,9 +266,9 @@ private theorem mulVec_diagMat {n : Nat} (d v : Vec n) :
     finSum_single i (fun j => (if i = j then d i else 0) * v j)
       (fun j hj => by
         have hne : i ≠ j := fun h => hj h.symm
-        simp only [if_neg hne, Int.zero_mul])
+        simp [hne])
   rw [hsingle]
-  simp only [if_pos rfl]
+  simp
 
 private theorem matMul_mulVec {n : Nat} (A B : Mat n) (v : Vec n) :
     mulVec (matMul A B) v = mulVec A (mulVec B v) := by
