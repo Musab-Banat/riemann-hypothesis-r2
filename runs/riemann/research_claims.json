@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "repository": "Musab-Banat/riemann-hypothesis-r2",
   "branch": "exp/riemann",
-  "updated_round": "R152",
-  "updated_utc": "2026-12-27T18:46:00Z",
+  "updated_round": "R153",
+  "updated_utc": "2026-12-27T20:07:00Z",
   "proof_gate_statement": "لم أثبت المسألة (This repository does NOT prove the Riemann Hypothesis or GRH).",
   "baseline_ci": {
     "workflow": "Riemann Lean 4.36.0 CI",
@@ -193,7 +193,7 @@
     {
       "id": "RH-D-01",
       "class": "D",
-      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R152)",
+      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms (R72-R153)",
       "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096, R81 exact h(-d) for first 5 primes d==9239 mod 18480) and high-precision mpmath / sieve audits (50-dps R74 & R81; 30-dps R82 & R95 5-term Perron P4 residue polynomial; 25-dps R83, R88-R92, R94; 20-dps R93; 18-dps R84; 16-dps R85; 22-dps R86; 26-dps R87).",
       "artifacts": [
         "r72_grh_step1_weights_verification.json",
@@ -247,7 +247,7 @@
         "runs/riemann/r123_d10_n2p4m_cutoff_and_ultra_high_a0p07_audit.json",
         "runs/riemann/r124_dim_vs_bandwidth_frontier_d10_audit.json",
 "runs/riemann/r125_bal8_out_of_sample_stress_audit.json",
-  "runs/riemann/r126_bal8_conductor_threshold_and_kappa_gate_audit.json", "runs/riemann/r127_full_decad_dual_gate_bal8_closure_audit.json", "runs/riemann/r128_d11_and_bal10_frontier_audit.json", "runs/riemann/r129_d12_and_bal10_ultra_high_frontier_audit.json", "runs/riemann/r130_d13_and_bal10_4tier_threshold_audit.json", "runs/riemann/r131_d13_4800k_and_d14_frontier_audit.json", "runs/riemann/r132_bal12_d13_and_d15_frontier_audit.json", "runs/riemann/r133_bal12_d15_and_d16_million_frontier_audit.json", "runs/riemann/r134_d16_4800k_and_bal14_d15_audit.json", "runs/riemann/r135_jacobi_bal14_and_d17_audit.json", "runs/riemann/r136_jacobi_bal12_and_d18_triple_audit.json", "runs/riemann/r137_bal12_d18_and_d19_frontier_audit.json", "runs/riemann/r138_bal12_d19_and_d20_milestone_audit.json", "runs/riemann/r139_bal12_d20_and_20prime_synthesis.json", "runs/riemann/r140_d20_bal12_7200k_jacobi_audit.json", "runs/riemann/r141_d19_bal12_7200k_and_d21_frontier_audit.json", "runs/riemann/r142_d21_bal12_7200k_and_d22_frontier_audit.json", "runs/riemann/r143_d22_bal12_7200k_and_d23_frontier_audit.json", "runs/riemann/r144_d22_bal12_9600k_and_d23_4800k_audit.json", "runs/riemann/r145_d23_bal12_9600k_and_d24_4800k_audit.json", "runs/riemann/r146_d24_bal12_9600k_and_d25_quarter_century_audit.json", "runs/riemann/r147_d25_bal12_9600k_and_d26_7200k_audit.json", "runs/riemann/r148_d26_bal12_9600k_and_d27_7200k_audit.json", "runs/riemann/r149_d27_bal12_9600k_and_d28_7200k_audit.json", "runs/riemann/r150_d28_bal12_9600k_and_d29_7200k_audit.json", "runs/riemann/r151_d29_bal12_9600k_and_d30_7200k_audit.json", "runs/riemann/r152_d30_bal12_9600k_and_d31_7200k_audit.json"      
+  "runs/riemann/r126_bal8_conductor_threshold_and_kappa_gate_audit.json", "runs/riemann/r127_full_decad_dual_gate_bal8_closure_audit.json", "runs/riemann/r128_d11_and_bal10_frontier_audit.json", "runs/riemann/r129_d12_and_bal10_ultra_high_frontier_audit.json", "runs/riemann/r130_d13_and_bal10_4tier_threshold_audit.json", "runs/riemann/r131_d13_4800k_and_d14_frontier_audit.json", "runs/riemann/r132_bal12_d13_and_d15_frontier_audit.json", "runs/riemann/r133_bal12_d15_and_d16_million_frontier_audit.json", "runs/riemann/r134_d16_4800k_and_bal14_d15_audit.json", "runs/riemann/r135_jacobi_bal14_and_d17_audit.json", "runs/riemann/r136_jacobi_bal12_and_d18_triple_audit.json", "runs/riemann/r137_bal12_d18_and_d19_frontier_audit.json", "runs/riemann/r138_bal12_d19_and_d20_milestone_audit.json", "runs/riemann/r139_bal12_d20_and_20prime_synthesis.json", "runs/riemann/r140_d20_bal12_7200k_jacobi_audit.json", "runs/riemann/r141_d19_bal12_7200k_and_d21_frontier_audit.json", "runs/riemann/r142_d21_bal12_7200k_and_d22_frontier_audit.json", "runs/riemann/r143_d22_bal12_7200k_and_d23_frontier_audit.json", "runs/riemann/r144_d22_bal12_9600k_and_d23_4800k_audit.json", "runs/riemann/r145_d23_bal12_9600k_and_d24_4800k_audit.json", "runs/riemann/r146_d24_bal12_9600k_and_d25_quarter_century_audit.json", "runs/riemann/r147_d25_bal12_9600k_and_d26_7200k_audit.json", "runs/riemann/r148_d26_bal12_9600k_and_d27_7200k_audit.json", "runs/riemann/r149_d27_bal12_9600k_and_d28_7200k_audit.json", "runs/riemann/r150_d28_bal12_9600k_and_d29_7200k_audit.json", "runs/riemann/r151_d29_bal12_9600k_and_d30_7200k_audit.json", "runs/riemann/r152_d30_bal12_9600k_and_d31_7200k_audit.json", "runs/riemann/r153_d31_bal12_9600k_and_d32_7200k_audit.json"      
       ],
       "scope_boundary": "Explanatory finite checks only; neither proves nor independently re-verifies the full lsernau/grh-lean proof."
     },
