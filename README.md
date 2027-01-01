@@ -21,8 +21,20 @@
 ## Local Verification
 
 ```bash
+# Strict manifest verification (must run inside runs/riemann/)
+(cd runs/riemann && sha256sum --strict -c MANIFEST.sha256)
+
+# Reproducibility smoke test for certified Weil C^1-Legendre generators (run_r29 / run_r36)
+python3 runs/riemann/smoke_check_weil_generators.py
+
+# Strict Red-Team Jacobi decoupling & drift gate (rejects J/raw > 10x, drift > 5%, bal12 < 1.80x, bal10 < 1.40x)
+python3 runs/riemann/audit_jacobi_decoupling_gate.py
+
+# Full pre-push audit (Lean 4.36.0 + axiom whitelist + manifest)
 python3 pre_push_audit.py --run-lean --lean-bin lean
 ```
+
+> **Red-Team Policy Notice (`2027-01-01`):** Pushing `bal12` below `1.80×` cutoff/conductor ratio and `bal10` toward `< 1.40×` is **HALTED** following the `R230` record Jacobi/raw decoupling (`J/raw = 186.50×`) and multi-step `> 5%` drift audits. All future numerical audits must pass `audit_jacobi_decoupling_gate.py` (`J/raw ≤ 10×`, all-step drift `≤ 5%`).
 
 ---
 
