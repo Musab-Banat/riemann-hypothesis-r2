@@ -2,18 +2,21 @@
   "schema_version": "1.0",
   "repository": "Musab-Banat/riemann-hypothesis-r2",
   "branch": "exp/riemann",
-  "updated_round": "R155",
-  "updated_utc": "2026-12-27T21:15:00Z",
+  "updated_round": "R263 (CI-synced to R230 @ eac03ed; R231-R263 local/pending & Red-Team halted)",
+  "updated_utc": "2027-01-01T21:10:00Z",
   "proof_gate_statement": "لم أثبت المسألة (This repository does NOT prove the Riemann Hypothesis or GRH).",
   "baseline_ci": {
     "workflow": "Riemann Lean 4.36.0 CI",
-    "run_number": 137,
-    "commit_sha": "1eaa546434aca1f86530d7214072de3999a1fbe8",
+    "run_number": 490,
+    "commit_sha": "eac03ed33c95d7a247109107adb6f5523f990135",
     "lean_toolchain": "leanprover/lean4:v4.36.0",
     "lean_files_compiled": 26,
     "total_public_theorems": 87,
     "banned_constructs_found": 0,
-    "manifest_gate": "manifest_strict_sha256_gate + sha256sum --strict -c MANIFEST.sha256"
+    "manifest_gate": "(cd runs/riemann && sha256sum --strict -c MANIFEST.sha256) + manifest_strict_sha256_gate + smoke_check_weil_generators.py",
+    "run_id": 52953250668,
+    "ci_verified_commit_sha": "63e74fe1fc02834de59ea297e6fac6a3da9b26be",
+    "manifest_tracked_files_at_eac03ed": 251
   },
   "environment_audit": {
     "python_version": "3.11.2",
@@ -197,7 +200,7 @@
     {
       "id": "RH-D-01",
       "class": "D",
-      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms and Jacobi-preconditioned Weil Gram ladders (R72-R155)",
+      "title": "Finite-cutoff numerical Weil-Gram / Jacobi audits across admissible primes d1..d140 (R156-R230 CI-pushed at eac03ed; R231-R263 local/pending and HALTED per 2027-01-01 Red-Team directive)",
       "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096, R81-R154 exact h(-d) & L(1, chi_{-d}) for 33 admissible primes d1=9239..d33=2042039 mod 18480); high-precision mpmath / sieve audits (50-dps R74 & R81; 30-dps R82 & R95 5-term Perron P4 residue polynomial; 25-dps R83, R88-R92, R94; 20-dps R93; 18-dps R84; 16-dps R85; 22-dps R86; 26-dps R87); and double-precision IEEE-754 NumPy/SciPy explicit-formula prime-power sieves (R96-R155) up to N=9.6M (bal12, dim=12, alpha=0.10) and N=7.2M (bal10, dim=10, alpha=0.09) with mandatory Jacobi diagonal preconditioning G_J = D^{-1/2} G D^{-1/2} (R135-R155) and Dual-Gate certification (kappa_J <= 1000, jacobi_rel_drift < 5%, 3/3 tiles required for certified envelopes).",
       "artifacts": [
         "r72_grh_step1_weights_verification.json",
@@ -282,13 +285,17 @@
         "runs/riemann/r154_d32_bal12_9600k_and_d33_7200k_audit.json",
         "runs/riemann/r155_redteam_audit_remediation_and_lean_unfreeze.json"
       ],
-      "scope_boundary": "Explanatory finite checks only; neither proves nor independently re-verifies the full lsernau/grh-lean proof."
+      "scope_boundary": "Explanatory finite checks only; neither proves nor independently re-verifies the full lsernau/grh-lean proof.",
+      "ci_pushed_rounds_range": "R1..R230 (251/251 MANIFEST at eac03ed, CI #490)",
+      "local_pending_halted_rounds_range": "R231..R263 (halted on bal12 < 1.80x and bal10 < 1.40x)",
+      "strict_gate_script": "runs/riemann/audit_jacobi_decoupling_gate.py",
+      "reproducibility_smoke_script": "runs/riemann/smoke_check_weil_generators.py"
     },
     {
       "id": "RH-E-01",
       "class": "E",
       "title": "Full Riemann Hypothesis and Generalized Riemann Hypothesis (and analytic non-vanishing of CM theta derivatives / uniform Selmer bounds)",
-      "status": "UNPROVED in this repository (external formal proof lsernau/grh-lean Nov 2026 remains under ongoing human mathematical exposition and independent scrutiny)."
+      "status": "UNPROVED in this repository («لم أثبت المسألة»). Both RH and GRH remain open under peer-reviewed mathematics (including external unverified Nov/Dec 2026 claims such as lsernau/grh-lean and OpenAI Family 389)."
     },
     {
       "id": "RH-F-01",
@@ -301,6 +308,12 @@
       "class": "F",
       "title": "Red-Team 2026-12-26/27 Delta remediations (R155): 186-commit Lean freeze broken, R125 kappa_6=6029.749 fallback rejected in favor of bal4_a0p06 (kappa_4=464.5), R134 bal14 (3/3) retroactively invalidated by R135 Jacobi drift (7.55%-7.63%), R137-R138 d18/d19 bal12 envelopes retroactively decertified (certified: false), and bal8_a0p08 negative eigenvalues re-attributed from 'rank starvation' to PNT-weighted Hermite degree-14 tail truncation (x_peak^PNT=11.046 vs bare 9.354)",
       "remediation": "Closed in R155 via lean/RiemannJacobiCongruence.lean + updated lean/RiemannTwistCostControl.lean (26 files, 87 theorems), retroactive JSON patches on R125/R134/R137/R138, r155_redteam_audit_remediation_and_lean_unfreeze.json, README_ARABIC_GUIDE.md v16, and synced MANIFEST.sha256."
+    },
+    {
+      "id": "RH-F-03",
+      "class": "F",
+      "title": "Red-Team 2027-01-01 Delta remediations: HARD HALT on pushing bal12 < 1.80x and bal10 < 1.40x (R230 d105 t0=16.5 record J/raw=186.50x decoupling despite good conditioning; R260 20.05x, R262 54.00x, R263 10.03x; hidden >5% pre-step drift loopholes), missing run_r29_c1_legendre_c1009_certified_weil.py causing run_r36 ModuleNotFoundError, broken root sha256sum command in README.md, and 75-round / 8-theorem sync lag in research_claims.json & LEMMAS_VERIFIED.md",
+      "remediation": "Closed via hard halt after R263, strict gate runs/riemann/audit_jacobi_decoupling_gate.py (rejecting J/raw > 10x and any drift > 5%), depositing run_r29_c1_legendre_c1009_certified_weil.py + CI smoke test runs/riemann/smoke_check_weil_generators.py, fixing README.md command to (cd runs/riemann && sha256sum --strict -c MANIFEST.sha256), and syncing LEMMAS_VERIFIED.md (87/87) & research_claims.json."
     }
   ]
 }
