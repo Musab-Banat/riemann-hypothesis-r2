@@ -1,0 +1,181 @@
+{
+  "run_id": "riemann-r20-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-22T02:00:03.494837+00:00",
+  "elapsed_seconds": 54.484,
+  "cutoff_c": 53,
+  "prime_powers_count": 23,
+  "N": 8,
+  "iv_dps": 125,
+  "series_params": {
+    "x0": "0.5",
+    "M_bernoulli": 120,
+    "K_geom": 175
+  },
+  "max_entry_interval_width": "4.53731e-71",
+  "max_region1_tail_bound": "1.13433e-71",
+  "max_region2_tail_bound": "5.49724e-78",
+  "all_8_sylvester_minors_certified_positive": true,
+  "all_8_ldlt_pivots_certified_positive": true,
+  "sylvester_minors_iv": [
+    {
+      "k": 1,
+      "lo": "7.883980087e-7",
+      "hi": "7.883980087e-7",
+      "width": "2.19893e-77",
+      "rel_width": "2.789e-71",
+      "certified_strictly_positive": true,
+      "midpoint_contained": true
+    },
+    {
+      "k": 2,
+      "lo": "3.76789463e-16",
+      "hi": "3.76789463e-16",
+      "width": "5.30425e-83",
+      "rel_width": "1.408e-67",
+      "certified_strictly_positive": true,
+      "midpoint_contained": true
+    },
+    {
+      "k": 3,
+      "lo": "1.418580806e-27",
+      "hi": "1.418580806e-27",
+      "width": "7.41503e-91",
+      "rel_width": "5.227e-64",
+      "certified_strictly_positive": true,
+      "midpoint_contained": true
+    },
+    {
+      "k": 4,
+      "lo": "4.274267514e-41",
+      "hi": "4.274267514e-41",
+      "width": "2.74782e-100",
+      "rel_width": "6.429e-60",
+      "certified_strictly_positive": true,
+      "midpoint_contained": true
+    },
+    {
+      "k": 5,
+      "lo": "2.784661368e-56",
+      "hi": "2.784661368e-56",
+      "width": "1.83505e-111",
+      "rel_width": "6.59e-56",
+      "certified_strictly_positive": true,
+      "midpoint_contained": true
+    },
+    {
+      "k": 6,
+      "lo": "7.135286729e-73",
+      "hi": "7.135286729e-73",
+      "width": "5.5724e-124",
+      "rel_width": "7.81e-52",
+      "certified_strictly_positive": true,
+      "midpoint_contained": true
+    },
+    {
+      "k": 7,
+      "lo": "1.160454916e-90",
+      "hi": "1.160454916e-90",
+      "width": "1.46129e-137",
+      "rel_width": "1.259e-47",
+      "certified_strictly_positive": true,
+      "midpoint_contained": true
+    },
+    {
+      "k": 8,
+      "lo": "4.658757434e-109",
+      "hi": "4.658757434e-109",
+      "width": "7.62373e-152",
+      "rel_width": "1.636e-43",
+      "certified_strictly_positive": true,
+      "midpoint_contained": true
+    }
+  ],
+  "ldlt_pivots_iv": [
+    {
+      "k": 1,
+      "lo": "7.883980087e-7",
+      "hi": "7.883980087e-7",
+      "width": "2.19893e-77",
+      "rel_width": "2.789e-71",
+      "certified_strictly_positive": true
+    },
+    {
+      "k": 2,
+      "lo": "4.779178269e-10",
+      "hi": "4.779178269e-10",
+      "width": "1.15601e-76",
+      "rel_width": "2.419e-67",
+      "certified_strictly_positive": true
+    },
+    {
+      "k": 3,
+      "lo": "3.76491634e-12",
+      "hi": "3.76491634e-12",
+      "width": "8.34512e-75",
+      "rel_width": "2.217e-63",
+      "certified_strictly_positive": true
+    },
+    {
+      "k": 4,
+      "lo": "3.013058894e-14",
+      "hi": "3.013058894e-14",
+      "width": "1.7555e-72",
+      "rel_width": "5.826e-59",
+      "certified_strictly_positive": true
+    },
+    {
+      "k": 5,
+      "lo": "6.514944045e-16",
+      "hi": "6.514944045e-16",
+      "width": "8.18731e-70",
+      "rel_width": "1.257e-54",
+      "certified_strictly_positive": true
+    },
+    {
+      "k": 6,
+      "lo": "2.562353473e-17",
+      "hi": "2.562353473e-17",
+      "width": "7.9493e-67",
+      "rel_width": "3.102e-50",
+      "certified_strictly_positive": true
+    },
+    {
+      "k": 7,
+      "lo": "1.626360594e-18",
+      "hi": "1.626360594e-18",
+      "width": "1.67762e-63",
+      "rel_width": "1.032e-45",
+      "certified_strictly_positive": true
+    },
+    {
+      "k": 8,
+      "lo": "4.014595801e-19",
+      "hi": "4.014595801e-19",
+      "width": "1.10133e-59",
+      "rel_width": "2.743e-41",
+      "certified_strictly_positive": true
+    }
+  ],
+  "det8_from_ldlt_product": {
+    "lo": "4.658757434e-109",
+    "hi": "4.658757434e-109",
+    "width": "1.27809e-149"
+  },
+  "midpoint_spectrum": {
+    "lambda_min": "1.036979266e-28",
+    "lambda_max": "0.001412763032",
+    "kappa_2": "1.362383104e+25",
+    "all_eigenvalues": [
+      "1.0369793e-28",
+      "2.7176776e-23",
+      "1.1799358e-18",
+      "1.3318343e-14",
+      "3.8576641e-11",
+      "3.2748156e-8",
+      "5.8940383e-6",
+      "0.001412763"
+    ]
+  },
+  "adversarial_finding": "Rigorous mpmath.iv certification of the FULL N=8 C^1 Hann compact time-domain Weil Gram matrix W_{53}^{(8)} (iv.dps=125, M_bernoulli=120, K_geom=175, max entry width=4.537e-71): Sylvester 8/8=True, LDL^T 8/8=True, det_8=4.65876e-109, kappa_2=1.36238e+25. Closes the R13/R14 uncertified N=8 gap with dual interval criteria. Caveat: finite-cutoff positivity W_{53}^{(8)} > 0 is a certified partial result and NEVER proves the Riemann Hypothesis."
+}

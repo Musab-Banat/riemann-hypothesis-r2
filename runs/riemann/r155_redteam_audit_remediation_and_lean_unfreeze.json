@@ -1,0 +1,76 @@
+{
+  "round": "R155",
+  "class": "D (audit ledger) + A (Lean 4.36.0 unfreeze)",
+  "topic": "Red-Team Audit Remediation (2026-12-26/27 Delta): Lean Freeze Break, kappa<=1000 Gate, bal12/bal14 Retroactive Decertification, Hermite Deg-14 PNT Peak Fix, and Docs/Manifest Sync",
+  "proof_gate": "لم أثبت المسألة (Does NOT prove the Riemann Hypothesis or GRH).",
+  "audit_utc": "2026-12-27T21:15:00Z",
+  "item_1_lean_unfreeze": {
+    "freeze_commits_broken": 186,
+    "new_module": "runs/riemann/lean/RiemannJacobiCongruence.lean",
+    "updated_module": "runs/riemann/lean/RiemannTwistCostControl.lean",
+    "toolchain": "leanprover/lean4:v4.36.0 (Pure Init, 0 imports, 0 banned constructs, 100% #print axioms)",
+    "new_theorems_added": [
+      "RiemannJacobiCongruence.jacobi_congruence_preserves_posDef",
+      "RiemannJacobiCongruence.jacobi_diag_congruence_preserves_posDef",
+      "RiemannJacobiCongruence.jacobi_congruence_rayleigh_invariant",
+      "RiemannJacobiCongruence.gram_sum_posSemidef_no_negative_eig",
+      "RiemannJacobiCongruence.hermite_pnt_peak_ge_bare_peak",
+      "RiemannJacobiCongruence.hermite_deg14_pnt_peak_strict",
+      "RiemannTwistCostControl.covolume_index_nonneg_h_main_cancelled",
+      "RiemannTwistCostControl.covolume_h_main_cancelled_beats_threshold"
+    ],
+    "total_lean_files": 26,
+    "total_public_theorems": 87
+  },
+  "item_2_kappa_1000_fallback_gate": {
+    "target": "R125 (d1=9239, t0=27.5)",
+    "rule_enforced": "Any fallback tier with kappa > 1000 is strictly rejected even if rel_drift < 5%.",
+    "rejected_tier": {
+      "tier": "bal6_a0p07",
+      "kappa_2400k": 6029.749,
+      "rel_drift": 0.04762
+    },
+    "accepted_tier": {
+      "tier": "bal4_a0p06",
+      "kappa_2400k": 464.5,
+      "improvement_factor": 12.98
+    },
+    "retracted_claim": "v10 100% hierarchical rescue claim retracted."
+  },
+  "item_3_bal12_bal14_retroactive_decertification": {
+    "r134_bal14_d15": {
+      "previous_status": "3/3 raw pass",
+      "corrected_status": "certified: false, invalidated_by_r135_jacobi: true",
+      "evidence": "R135 Jacobi preconditioning yielded jacobi_rel_drift_2400k_to_4800k = 7.55% (t0=15.5) and 7.63% (t0=16.5), failing 2/3 tiles."
+    },
+    "r137_bal12_d18": {
+      "prime_d": 1099559,
+      "previous_status": "uniform_below_0p66: true (max=0.653581)",
+      "corrected_status": "certified: false, uniform_below_0p66_certified: false",
+      "evidence": "Failed 2/3 tiles under Jacobi Dual-Gate (t0=14.5: 5.994%, t0=15.5: 26.571% Jacobi / 24.73% raw)."
+    },
+    "r138_bal12_d19": {
+      "prime_d": 1210439,
+      "previous_status": "uniform_below_0p66: true (max=0.655263 at t=15.05)",
+      "corrected_status": "certified: false, uniform_below_0p66_certified: false",
+      "evidence": "Failed t0=15.5 under Jacobi Dual-Gate (19.496% Jacobi drift), with max_beta_crit occurring on the failing tile."
+    },
+    "standing_policy": "No envelope may be marked certified: true unless pass_jacobi_dual_gate_tiles == total_tiles (already enforced in R148-R154)."
+  },
+  "item_4_hermite_deg14_pnt_peak_correction": {
+    "target": "bal8_a0p08 negative eigenvalues in R123-R125 (t0=26.5: -4.8e-5 -> -2.04e-4, 4.25x deeper at N=2.4M)",
+    "retracted_misdiagnosis": "rank starvation + two-point (d1, d10) phase-transition claim",
+    "verified_cause": "PNT-weighted Hermite degree-14 tail truncation: x^14 * exp(-0.08*x^2 + 0.5*x)",
+    "x_peak_bare": 9.354143,
+    "x_peak_pnt": 11.046244,
+    "tail_mass_past_1p2M_pct": 7.26,
+    "tail_mass_past_2p4M_pct": 3.6,
+    "gram_psd_theorem": "RiemannJacobiCongruence.gram_sum_posSemidef_no_negative_eig"
+  },
+  "item_5_docs_and_manifest_sync": {
+    "readme_version": "v16 (Section 7.18)",
+    "research_claims_updated_round": "R155 (precision_and_inputs updated from R95 through R155)",
+    "manifest_synced_in_same_push": true
+  },
+  "scope_boundary": "Class A Lean theorems cover exact finite-dimensional algebraic congruence, Gram PSD non-negative eigenvalues, Hermite peak shift, and h_main cancellation. Class D audits are finite empirical checks. Neither proves RH or GRH."
+}

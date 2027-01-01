@@ -1,0 +1,82 @@
+{
+  "round": "R81",
+  "class": "D",
+  "topic": "Exact class number h(-d) & real-axis Siegel-zero box audit for first 5 primes d == 9239 (mod 18480) in lsernau/grh-lean Step 1 / QuadraticTwist.lean",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 50
+  },
+  "q0": 18480,
+  "congruence_residue": 9239,
+  "all_two_class_number_formulas_match": true,
+  "all_positive_on_real_grid_0p75_to_1": true,
+  "candidates": [
+    {
+      "k_index": 0,
+      "prime_d": 9239,
+      "fundamental_discriminant": -9239,
+      "exact_class_number_h_neg_d": 139,
+      "class_number_two_formulas_match": true,
+      "L_1_chi_exact_50dps": "4.543098881140428",
+      "L_1_theta_mellin_rel_err": "7.05976e-51",
+      "L_0p95_chi": "5.01139900794",
+      "L_0p85_chi": "6.22451648448",
+      "L_0p75_chi": "7.96347453228",
+      "strictly_positive_on_real_grid_0p75_to_1": true
+    },
+    {
+      "k_index": 2,
+      "prime_d": 46199,
+      "fundamental_discriminant": -46199,
+      "exact_class_number_h_neg_d": 337,
+      "class_number_two_formulas_match": true,
+      "L_1_chi_exact_50dps": "4.925649284223646",
+      "L_1_theta_mellin_rel_err": "1.08524e-50",
+      "L_0p95_chi": "5.50783609179",
+      "L_0p85_chi": "7.07387355977",
+      "L_0p75_chi": "9.44962551978",
+      "strictly_positive_on_real_grid_0p75_to_1": true
+    },
+    {
+      "k_index": 3,
+      "prime_d": 64679,
+      "fundamental_discriminant": -64679,
+      "exact_class_number_h_neg_d": 405,
+      "class_number_two_formulas_match": true,
+      "L_1_chi_exact_50dps": "5.002916420725136",
+      "L_1_theta_mellin_rel_err": "6.4109e-50",
+      "L_0p95_chi": "5.60955426151",
+      "L_0p85_chi": "7.25345128889",
+      "L_0p75_chi": "9.77537694019",
+      "strictly_positive_on_real_grid_0p75_to_1": true
+    },
+    {
+      "k_index": 7,
+      "prime_d": 138599,
+      "fundamental_discriminant": -138599,
+      "exact_class_number_h_neg_d": 567,
+      "class_number_two_formulas_match": true,
+      "L_1_chi_exact_50dps": "4.784679843106733",
+      "L_1_theta_mellin_rel_err": "4.69231e-50",
+      "L_0p95_chi": "5.35881838066",
+      "L_0p85_chi": "6.93422766863",
+      "L_0p75_chi": "9.40755868465",
+      "strictly_positive_on_real_grid_0p75_to_1": true
+    },
+    {
+      "k_index": 12,
+      "prime_d": 230999,
+      "fundamental_discriminant": -230999,
+      "exact_class_number_h_neg_d": 651,
+      "class_number_two_formulas_match": true,
+      "L_1_chi_exact_50dps": "4.255257162046699",
+      "L_1_theta_mellin_rel_err": "1.50746e-50",
+      "L_0p95_chi": "4.71365542365",
+      "L_0p85_chi": "5.97145710199",
+      "L_0p75_chi": "7.96651598087",
+      "strictly_positive_on_real_grid_0p75_to_1": true
+    }
+  ],
+  "scope_boundary": "Class D finite numerical audit on the first 5 primes in d == 9239 (mod 18480) and real grid s in {0.75, 0.85, 0.95, 1.0}; rules out Siegel zeros on this grid for these 5 primes only and does NOT prove complex zero-free boxes or GRH."
+}

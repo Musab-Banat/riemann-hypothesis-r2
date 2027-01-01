@@ -1,0 +1,75 @@
+{
+  "round": "R95",
+  "class": "D",
+  "topic": "Exact 5-term Perron residue polynomial P4(log X) for D(X) = sum_{n<=X} tau(n)^2/n (zeta & ramified chi_-9239) eliminating the +157.8% R94 leading-term excess",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 30,
+    "cauchy_radius": 0.04,
+    "cauchy_points_M": 32,
+    "divisor_cutoff_X": 100000
+  },
+  "analytic_crosscheck_zeta": {
+    "a4_rel_err": "4.86609e-31",
+    "a3_rel_err": "6.06712e-30"
+  },
+  "perron_P4_coeffs_zeta": {
+    "a4": "0.02533029591058444",
+    "a3": "0.34943494243949",
+    "a2": "1.155973880526199",
+    "a1": "1.283588580528206",
+    "a0": "0.3972776144438711"
+  },
+  "perron_P4_coeffs_chi_9239": {
+    "a4": "0.02531933130463997",
+    "a3": "0.3496840878826129",
+    "a2": "1.154134052800981",
+    "a1": "1.287702928344588",
+    "a0": "0.3994786084656712"
+  },
+  "convergence_chi_9239": [
+    {
+      "X": 1000,
+      "D_9239_exact_sum": 237.30033124448084,
+      "P4_full_perron_main": 237.27876365211202,
+      "residual_D_minus_P4": 0.021567592368839737,
+      "rel_err_full_P4_pct": 0.009089,
+      "rel_excess_leading_term_only_pct": 311.6218
+    },
+    {
+      "X": 5000,
+      "D_9239_exact_sum": 444.43618341150096,
+      "P4_full_perron_main": 444.38757890777424,
+      "residual_D_minus_P4": 0.048604503726708485,
+      "rel_err_full_P4_pct": 0.010936,
+      "rel_excess_leading_term_only_pct": 233.5579
+    },
+    {
+      "X": 20000,
+      "D_9239_exact_sum": 709.6236045745989,
+      "P4_full_perron_main": 709.5648337889369,
+      "residual_D_minus_P4": 0.05877078566204476,
+      "rel_err_full_P4_pct": 0.008282,
+      "rel_excess_leading_term_only_pct": 191.3555
+    },
+    {
+      "X": 50000,
+      "D_9239_exact_sum": 939.4085909100293,
+      "P4_full_perron_main": 939.3665867949494,
+      "residual_D_minus_P4": 0.04200411507995902,
+      "rel_err_full_P4_pct": 0.004471,
+      "rel_excess_leading_term_only_pct": 170.7253
+    },
+    {
+      "X": 100000,
+      "D_9239_exact_sum": 1146.686016034228,
+      "P4_full_perron_main": 1146.6542384120723,
+      "residual_D_minus_P4": 0.03177762215557547,
+      "rel_err_full_P4_pct": 0.002771,
+      "rel_excess_leading_term_only_pct": 157.7802
+    }
+  ],
+  "structural_finding": "Subtracting the exact 5-term Perron residue polynomial P4(log X) = Res_{s=0}(F_9239(1+s) X^s / s) collapses the R94 leading-term discrepancy at X=100000 from 157.78% down to 0.00277%, isolating the true O(X^{-1/2+eps}) error term without any T_max/X_max endpoint-anchoring bias.",
+  "scope_boundary": "Class D exact-residue vs finite divisor-sum audit up to X=100000; resolves the lower-order polynomial discrepancy in the fourth-moment diagonal and does NOT prove RH or the fourth-power criterion."
+}

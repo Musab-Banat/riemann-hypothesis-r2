@@ -1,0 +1,128 @@
+{
+  "round": "R78",
+  "topic": "Exact odd-vs-even Legendre decomposition audit matching lean/RiemannLegendreOddGain.lean (Act 2 height-2 divisibility surplus gamma_p = p/(p^2-1))",
+  "checked_pairs": 10,
+  "all_odd_ge_even": true,
+  "samples": [
+    {
+      "p": 3,
+      "a": 1000,
+      "v_p_a_fact": 498,
+      "odd_legendre_sum": 374,
+      "even_legendre_sum": 124,
+      "odd_ge_even": true,
+      "odd_over_a": 0.374,
+      "asymptotic_gamma_p": 0.375,
+      "odd_share_of_vp": 0.751004,
+      "asymptotic_share_p_over_p_plus_1": 0.75
+    },
+    {
+      "p": 3,
+      "a": 100000,
+      "v_p_a_fact": 49995,
+      "odd_legendre_sum": 37497,
+      "even_legendre_sum": 12498,
+      "odd_ge_even": true,
+      "odd_over_a": 0.37497,
+      "asymptotic_gamma_p": 0.375,
+      "odd_share_of_vp": 0.750015,
+      "asymptotic_share_p_over_p_plus_1": 0.75
+    },
+    {
+      "p": 5,
+      "a": 1000,
+      "v_p_a_fact": 249,
+      "odd_legendre_sum": 208,
+      "even_legendre_sum": 41,
+      "odd_ge_even": true,
+      "odd_over_a": 0.208,
+      "asymptotic_gamma_p": 0.208333,
+      "odd_share_of_vp": 0.835341,
+      "asymptotic_share_p_over_p_plus_1": 0.833333
+    },
+    {
+      "p": 5,
+      "a": 100000,
+      "v_p_a_fact": 24999,
+      "odd_legendre_sum": 20833,
+      "even_legendre_sum": 4166,
+      "odd_ge_even": true,
+      "odd_over_a": 0.20833,
+      "asymptotic_gamma_p": 0.208333,
+      "odd_share_of_vp": 0.833353,
+      "asymptotic_share_p_over_p_plus_1": 0.833333
+    },
+    {
+      "p": 7,
+      "a": 1000,
+      "v_p_a_fact": 164,
+      "odd_legendre_sum": 144,
+      "even_legendre_sum": 20,
+      "odd_ge_even": true,
+      "odd_over_a": 0.144,
+      "asymptotic_gamma_p": 0.145833,
+      "odd_share_of_vp": 0.878049,
+      "asymptotic_share_p_over_p_plus_1": 0.875
+    },
+    {
+      "p": 7,
+      "a": 100000,
+      "v_p_a_fact": 16662,
+      "odd_legendre_sum": 14581,
+      "even_legendre_sum": 2081,
+      "odd_ge_even": true,
+      "odd_over_a": 0.14581,
+      "asymptotic_gamma_p": 0.145833,
+      "odd_share_of_vp": 0.875105,
+      "asymptotic_share_p_over_p_plus_1": 0.875
+    },
+    {
+      "p": 11,
+      "a": 1000,
+      "v_p_a_fact": 98,
+      "odd_legendre_sum": 90,
+      "even_legendre_sum": 8,
+      "odd_ge_even": true,
+      "odd_over_a": 0.09,
+      "asymptotic_gamma_p": 0.091667,
+      "odd_share_of_vp": 0.918367,
+      "asymptotic_share_p_over_p_plus_1": 0.916667
+    },
+    {
+      "p": 11,
+      "a": 100000,
+      "v_p_a_fact": 9997,
+      "odd_legendre_sum": 9165,
+      "even_legendre_sum": 832,
+      "odd_ge_even": true,
+      "odd_over_a": 0.09165,
+      "asymptotic_gamma_p": 0.091667,
+      "odd_share_of_vp": 0.916775,
+      "asymptotic_share_p_over_p_plus_1": 0.916667
+    },
+    {
+      "p": 769,
+      "a": 1000,
+      "v_p_a_fact": 1,
+      "odd_legendre_sum": 1,
+      "even_legendre_sum": 0,
+      "odd_ge_even": true,
+      "odd_over_a": 0.001,
+      "asymptotic_gamma_p": 0.0013,
+      "odd_share_of_vp": 1.0,
+      "asymptotic_share_p_over_p_plus_1": 0.998701
+    },
+    {
+      "p": 769,
+      "a": 100000,
+      "v_p_a_fact": 130,
+      "odd_legendre_sum": 130,
+      "even_legendre_sum": 0,
+      "odd_ge_even": true,
+      "odd_over_a": 0.0013,
+      "asymptotic_gamma_p": 0.0013,
+      "odd_share_of_vp": 1.0,
+      "asymptotic_share_p_over_p_plus_1": 0.998701
+    }
+  ]
+}

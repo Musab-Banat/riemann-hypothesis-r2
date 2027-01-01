@@ -1,0 +1,118 @@
+{
+  "run_id": "riemann-r26-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-22T07:24:02.202148+00:00",
+  "total_elapsed_seconds": 120.636,
+  "W_509_N12_Hybrid": {
+    "c": 509,
+    "L": "3.116224008",
+    "prime_powers_count": 115,
+    "N": 12,
+    "basis": "anti_nodal_hybrid_C1_int_C2_half",
+    "iv_dps": 160,
+    "series_params": {
+      "x0": "0.5",
+      "M_bernoulli": 115,
+      "K_geom": 175
+    },
+    "elapsed_seconds": 120.636,
+    "max_entry_width": "5.4614e-74",
+    "all_midpoints_contained": true,
+    "lambda_min": "1.715301987e-33",
+    "lambda_max": "8.082269194e-6",
+    "kappa_2": "4.711863717e+27",
+    "minors_summary": [
+      {
+        "order": 1,
+        "certified_positive": true,
+        "det_lo": "4.76142281e-8",
+        "det_width": "3.5618e-77",
+        "midpoint_contained": true
+      },
+      {
+        "order": 2,
+        "certified_positive": true,
+        "det_lo": "5.87747413e-16",
+        "det_width": "2.025e-84",
+        "midpoint_contained": true
+      },
+      {
+        "order": 3,
+        "certified_positive": true,
+        "det_lo": "5.509758575e-28",
+        "det_width": "6.2343e-92",
+        "midpoint_contained": true
+      },
+      {
+        "order": 4,
+        "certified_positive": true,
+        "det_lo": "1.195935414e-40",
+        "det_width": "4.3875e-103",
+        "midpoint_contained": true
+      },
+      {
+        "order": 5,
+        "certified_positive": true,
+        "det_lo": "2.669914147e-56",
+        "det_width": "3.1172e-115",
+        "midpoint_contained": true
+      },
+      {
+        "order": 6,
+        "certified_positive": true,
+        "det_lo": "5.173470189e-73",
+        "det_width": "1.6719e-129",
+        "midpoint_contained": true
+      },
+      {
+        "order": 7,
+        "certified_positive": true,
+        "det_lo": "7.511512647e-92",
+        "det_width": "9.6437e-146",
+        "midpoint_contained": true
+      },
+      {
+        "order": 8,
+        "certified_positive": true,
+        "det_lo": "3.527777503e-112",
+        "det_width": "7.3862e-163",
+        "midpoint_contained": true
+      },
+      {
+        "order": 9,
+        "certified_positive": true,
+        "det_lo": "3.384873781e-134",
+        "det_width": "9.3854e-183",
+        "midpoint_contained": true
+      },
+      {
+        "order": 10,
+        "certified_positive": true,
+        "det_lo": "7.040247685e-158",
+        "det_width": "4.9104e-201",
+        "midpoint_contained": true
+      },
+      {
+        "order": 11,
+        "certified_positive": true,
+        "det_lo": "4.769006349e-183",
+        "det_width": "3.1828e-226",
+        "midpoint_contained": true
+      },
+      {
+        "order": 12,
+        "certified_positive": true,
+        "det_lo": "7.34881443e-210",
+        "det_width": "7.4428e-246",
+        "midpoint_contained": true
+      }
+    ],
+    "sylvester_12_of_12": true,
+    "ldlt_12_of_12": true,
+    "D_12_lo": "1.540952956e-27",
+    "D_12_width": "2.9973e-65",
+    "det_12_lo": "7.34881443e-210",
+    "det_12_width": "7.4428e-246"
+  },
+  "adversarial_finding": "Dual outward-rounded mpmath.iv certification succeeded at c=509, N=12: W_{509,hybrid}^{(12)} (115 prime powers, Sylvester 12/12=True, LDL^T 12/12=True, det_12=7.34881443e-210 [width 7.4428e-246], D_12=1.540952956e-27 [width 2.9973e-65], kappa_2=4.711863717e+27). Caveat: finite-dimensional N=12 positivity at c=509 never proves the Riemann Hypothesis."
+}

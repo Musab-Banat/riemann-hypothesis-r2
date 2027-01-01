@@ -1,0 +1,59 @@
+{
+  "round": "R90",
+  "class": "D",
+  "topic": "Adversarial off-line zero-quartet detection sensitivity & blind-spot audit for the 4x4 twisted Weil Gram matrix G (chi_-9239, alpha=0.5)",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 25,
+    "alpha": 0.5
+  },
+  "prime_d": 9239,
+  "base_min_eigenvalue_G": 0.07860127798886993,
+  "height_sensitivity_audit": [
+    {
+      "gamma0": 1.0,
+      "detected_within_beta_le_0p95": true,
+      "critical_delta_threshold": 0.23522883,
+      "critical_beta_threshold": 0.73522883,
+      "min_eig_at_beta_0p95": -0.4617669525438331
+    },
+    {
+      "gamma0": 2.0,
+      "detected_within_beta_le_0p95": true,
+      "critical_delta_threshold": 0.40212518,
+      "critical_beta_threshold": 0.90212518,
+      "min_eig_at_beta_0p95": -0.08259786281373449
+    },
+    {
+      "gamma0": 3.0,
+      "detected_within_beta_le_0p95": false,
+      "critical_delta_threshold": null,
+      "critical_beta_threshold": null,
+      "min_eig_at_beta_0p95": 0.10948319268712978
+    },
+    {
+      "gamma0": 4.0,
+      "detected_within_beta_le_0p95": false,
+      "critical_delta_threshold": null,
+      "critical_beta_threshold": null,
+      "min_eig_at_beta_0p95": 0.06934668877662216
+    },
+    {
+      "gamma0": 6.0,
+      "detected_within_beta_le_0p95": false,
+      "critical_delta_threshold": null,
+      "critical_beta_threshold": null,
+      "min_eig_at_beta_0p95": 0.07863648213826216
+    },
+    {
+      "gamma0": 10.0,
+      "detected_within_beta_le_0p95": false,
+      "critical_delta_threshold": null,
+      "critical_beta_threshold": null,
+      "min_eig_at_beta_0p95": 0.07860127798885519
+    }
+  ],
+  "blind_spot_finding": "Quantifies the exact structural limitation of finite-dimensional Gaussian-Hermite Weil Gram matrices: at alpha=0.5, the 4x4 matrix detects off-line zero quartets only at gamma0=1.0 (beta>0.7352) and gamma0=2.0 (beta>0.9021), and is completely blind (min_eig > +0.069 even at beta=0.95) for all gamma0 >= 3.0 due to super-exponential Gaussian decay exp(-gamma0^2/(4*alpha)).",
+  "scope_boundary": "Class D adversarial sensitivity audit on the R89 4x4 Gram matrix for chi_-9239; demonstrates why finite Gram-matrix positivity (Classes C & D) can NEVER substitute for universal Weil positivity or prove GRH."
+}

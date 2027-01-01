@@ -1,0 +1,107 @@
+{
+  "round": "R74",
+  "topic": "Arakelov-Chebyshev product formula (50-digit check on R72 inert primes) and anticyclotomic twist cost-control audit (exists_isFitFamily / Ribet)",
+  "inert_primes_mod_18480_chi_minus_9239": [
+    258721,
+    794641,
+    850081,
+    868561,
+    1053361,
+    1127281,
+    1275121,
+    1422961
+  ],
+  "product_formula_checks_dps50": [
+    {
+      "tower_depth_m": 1,
+      "num_inert_primes": 8,
+      "log_abs_N": "109.40644903826",
+      "sum_vp_log_p": "109.40644903826",
+      "product_formula_abs_residual_dps50": "0.0",
+      "per_step_gain_G": "109.406449038"
+    },
+    {
+      "tower_depth_m": 2,
+      "num_inert_primes": 8,
+      "log_abs_N": "218.812898076521",
+      "sum_vp_log_p": "218.812898076521",
+      "product_formula_abs_residual_dps50": "0.0",
+      "per_step_gain_G": "109.406449038"
+    },
+    {
+      "tower_depth_m": 4,
+      "num_inert_primes": 8,
+      "log_abs_N": "437.625796153041",
+      "sum_vp_log_p": "437.625796153041",
+      "product_formula_abs_residual_dps50": "0.0",
+      "per_step_gain_G": "109.406449038"
+    },
+    {
+      "tower_depth_m": 8,
+      "num_inert_primes": 8,
+      "log_abs_N": "875.251592306083",
+      "sum_vp_log_p": "875.251592306083",
+      "product_formula_abs_residual_dps50": "0.0",
+      "per_step_gain_G": "109.406449038"
+    },
+    {
+      "tower_depth_m": 16,
+      "num_inert_primes": 8,
+      "log_abs_N": "1750.50318461217",
+      "sum_vp_log_p": "1750.50318461217",
+      "product_formula_abs_residual_dps50": "0.0",
+      "per_step_gain_G": "109.406449038"
+    }
+  ],
+  "cost_control_comparison_exact_rational": [
+    {
+      "tower_depth_m": 1,
+      "uncontrolled_per_step_bound": "105",
+      "uncontrolled_float": 105.0,
+      "fit_twist_per_step_bound": "120",
+      "fit_twist_float": 120.0,
+      "improvement_ratio": 0.875
+    },
+    {
+      "tower_depth_m": 4,
+      "uncontrolled_per_step_bound": "30",
+      "uncontrolled_float": 30.0,
+      "fit_twist_per_step_bound": "30",
+      "fit_twist_float": 30.0,
+      "improvement_ratio": 1.0
+    },
+    {
+      "tower_depth_m": 16,
+      "uncontrolled_per_step_bound": "45/4",
+      "uncontrolled_float": 11.25,
+      "fit_twist_per_step_bound": "15/2",
+      "fit_twist_float": 7.5,
+      "improvement_ratio": 1.5
+    },
+    {
+      "tower_depth_m": 64,
+      "uncontrolled_per_step_bound": "105/16",
+      "uncontrolled_float": 6.5625,
+      "fit_twist_per_step_bound": "15/8",
+      "fit_twist_float": 1.875,
+      "improvement_ratio": 3.5
+    },
+    {
+      "tower_depth_m": 256,
+      "uncontrolled_per_step_bound": "345/64",
+      "uncontrolled_float": 5.390625,
+      "fit_twist_per_step_bound": "15/32",
+      "fit_twist_float": 0.46875,
+      "improvement_ratio": 11.5
+    },
+    {
+      "tower_depth_m": 1024,
+      "uncontrolled_per_step_bound": "1305/256",
+      "uncontrolled_float": 5.097656,
+      "fit_twist_per_step_bound": "15/128",
+      "fit_twist_float": 0.117188,
+      "improvement_ratio": 43.5
+    }
+  ],
+  "key_finding": "Product formula residual is < 1e-47 at dps=50 across m=1..16; controlling Selmer/congruence denominators via a single anticyclotomic twist across all m powers eliminates the O(1) floor (improvement ratio grows linearly with m: 43.5x at m=1024)."
+}

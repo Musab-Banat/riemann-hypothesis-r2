@@ -1,0 +1,35 @@
+{
+  "run_id": "riemann-r50-20261223",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-23T11:22:22+00:00",
+  "total_elapsed_seconds": 298.439,
+  "assembly_seconds": 279.539,
+  "W_1024021_C1_Legendre_N24_certified": {
+    "c": 1024021,
+    "L": "6.919623796",
+    "prime_powers_count": 80502,
+    "iv_dps": 400,
+    "max_iv_entry_width": "2.7598e-142",
+    "r49_n20_det_crosscheck": {"r50_det20_lo": "2.125273549e-513", "r49_det20_lo": "2.125273549e-513", "exact_10sigfig_match": true},
+    "certifications": {
+      "N4": {"N": 4, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "2.476038103e-47", "D_N_lo": "3.627572243e-15", "kappa_2": "4380600516.0"},
+      "N8": {"N": 8, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "1.92796545e-126", "D_N_lo": "4.650633097e-23", "kappa_2": "3.375379071e+22"},
+      "N12": {"N": 12, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "3.522467134e-232", "D_N_lo": "3.502803943e-30", "kappa_2": "1.409366604e+35"},
+      "N16": {"N": 16, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "1.254332866e-362", "D_N_lo": "1.130307137e-36", "kappa_2": "6.932098537e+46"},
+      "N20": {"N": 20, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "2.125273549e-513", "D_N_lo": "1.286671928e-40", "kappa_2": "1.530170335e+54"},
+      "N24": {"N": 24, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "3.591635914e-686", "D_N_lo": "2.804158129e-46", "kappa_2": "9.602847829e+67"}
+    }
+  },
+  "W_1024021_L2_generalized_spectrum_N24": {
+    "decay_slopes_dec_per_dim": {"raw_W_lambda_min_slope": -2.6598, "L2_orthonormal_Wtilde_lambda_min_slope": -2.6442, "raw_W_kappa_2_slope": 2.8455, "L2_orthonormal_Wtilde_kappa_2_slope": 2.8758}
+  },
+  "c1024021_exact_W_prime_inversion_horizon_N24": {
+    "c": 1024021,
+    "L": "6.919623796",
+    "prime_powers_count": 80502,
+    "gamma_max": 550.0,
+    "chol_dps": 220,
+    "N24": {"N": 24, "gamma_first": 382.25, "gamma_last": 498.5, "delta_crit_100": 0.183135328674, "delta_crit_160": 0.281069958333, "delta_crit_200": 0.306368235769, "delta_crit_220": 0.31796549427}
+  },
+  "adversarial_finding": "Round 50 Milestone: first-ever N=24 dual certification at the one-million octave: W_{1024021, C^1-Leg}^{(24)} > 0 (80502 prime powers, L=6.919623796, dps=400, assembled in 279.539s; Sylvester & LDL^T positive for N=4..24; exact 10-sigfig match to R49 at N=20), intrinsic L^2-orthonormal decay=-2.6442 digits/dim, and N=24 exact W_prime-inversion horizon breaks gamma_first=382.25 (+86.25), gamma_last=498.5 (+74.0), and delta_crit(100)=0.1831 (<0.20 for the first time!). Caveat: finite-dimensional N=24 positivity and bounded detection horizons at c=1024021 NEVER prove the Riemann Hypothesis."
+}

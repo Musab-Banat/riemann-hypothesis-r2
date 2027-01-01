@@ -1,0 +1,60 @@
+{
+  "run_id": "riemann-r23-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-22T04:18:25.676462+00:00",
+  "total_elapsed_seconds": 34.46,
+  "mpquad_formula_verification": {
+    "max_g_err": "7.006e-46",
+    "max_pole_err": "1.314e-46"
+  },
+  "W_1009_N6_Hann_C1": {
+    "label": "W_1009_N6_Hann_C1",
+    "c_eff": 1009.0,
+    "L": "3.45835751",
+    "prime_powers_count": 193,
+    "N": 6,
+    "iv_dps": 110,
+    "series_params": {
+      "x0": "0.5",
+      "M_bernoulli": 80,
+      "K_geom": 135
+    },
+    "elapsed_seconds": 17.794,
+    "max_entry_width": "1.1579e-50",
+    "sylvester_6_of_6": true,
+    "ldlt_6_of_6": true,
+    "det_6_lo": "2.343499319e-93",
+    "det_6_width": "2.0971e-115",
+    "lambda_min": "6.276893971e-29",
+    "lambda_max": "7.177856894e-6",
+    "kappa_2": "1.143536425e+23"
+  },
+  "W_node14pi_N6_Hybrid_AntiNodal": {
+    "label": "W_node14pi_N6_Hybrid_AntiNodal",
+    "c_eff": 504.3634,
+    "L": "3.111648561",
+    "prime_powers_count": 115,
+    "N": 6,
+    "iv_dps": 110,
+    "series_params": {
+      "x0": "0.5",
+      "M_bernoulli": 80,
+      "K_geom": 135
+    },
+    "elapsed_seconds": 16.251,
+    "max_entry_width": "8.5047e-53",
+    "sylvester_6_of_6": true,
+    "ldlt_6_of_6": true,
+    "det_6_lo": "6.579186719e-73",
+    "det_6_width": "1.9021e-106",
+    "lambda_min": "1.382990899e-19",
+    "lambda_max": "5.315967361e-7",
+    "kappa_2": "3.843819482e+12"
+  },
+  "hybrid_vs_hann_at_exact_14pi_node": {
+    "det_6_improvement_factor": "1.3223e+28",
+    "lambda_min_improvement_factor": "6.8615e+10",
+    "kappa_2_reduction_factor": "5.2317e+10"
+  },
+  "adversarial_finding": "Dual outward-rounded mpmath.iv certification succeeded for BOTH: (1) W_{1009}^{(6)} (193 prime powers, crossing c>1000! Sylvester 6/6=True, LDL^T 6/6=True, det_6=2.343499319e-93, kappa=1.143536425e+23); and (2) Anti-nodal HYBRID basis at exact node 14*pi (Sylvester 6/6=True, LDL^T 6/6=True, det_6=6.579186719e-73, kappa=3.843819482e+12, det_6 gain=1.322e+28x, kappa reduction=5.232e+10x vs pure integer Hann at 14*pi). Caveat: finite-cutoff positivity never proves the Riemann Hypothesis."
+}

@@ -1,0 +1,32 @@
+{
+  "run_id": "riemann-r43-20261223",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-23T02:34:03.049511+00:00",
+  "total_elapsed_seconds": 250.806,
+  "c128021_lean_scale20_cert": {
+    "file": "runs/riemann/lean/RiemannRationalBoxLiftC128021.lean",
+    "lines": 165,
+    "scale_exp": 20,
+    "U11_lo": "9861968964707494597123608342608445047608291627392120889176058278261454191473991591",
+    "S11_lo": "5951774529420805876977",
+    "T11_lo": "5330140310373843233276110280530324639084202"
+  },
+  "r34_c8009_n16_crosscheck": {
+    "delta_crit_100_computed": 0.322732070058,
+    "delta_crit_100_r34_reference": 0.322732070058,
+    "abs_diff": 0.0
+  },
+  "c64007_exact_W_prime_inversion_horizon": {
+    "c": 64007,
+    "L": "5.53337386568",
+    "prime_powers_count": 6505,
+    "max_iv_entry_width": "6.37633e-76",
+    "method": "Exact prime-side Weil Gram matrix W_prime (iv_dps=160, M=130, K=220) inverted via Cholesky at dps=140 — ZERO zero-tail truncation error",
+    "horizons": {
+      "N8": {"N": 8, "chol_max_rel_err": "3.24801e-141", "gamma_grid_count": 1065, "detected_count": 400, "gamma_first": 100.5, "first_miss": 100.75, "gamma_last": 130.0, "delta_crit_100": 0.41714169487, "delta_crit_120": null, "delta_crit_140": null, "delta_crit_160": null, "delta_crit_180": null, "delta_crit_200": null, "delta_crit_220": null},
+      "N12": {"N": 12, "chol_max_rel_err": "3.24801e-141", "gamma_grid_count": 1065, "detected_count": 591, "gamma_first": 142.5, "first_miss": 142.75, "gamma_last": 184.5, "delta_crit_100": 0.323477778928, "delta_crit_120": 0.413850217863, "delta_crit_140": 0.478147348639, "delta_crit_160": 0.460055111618, "delta_crit_180": 0.493899775093, "delta_crit_200": null, "delta_crit_220": null},
+      "N16": {"N": 16, "chol_max_rel_err": "3.24801e-141", "gamma_grid_count": 1065, "detected_count": 823, "gamma_first": 197.0, "first_miss": 197.25, "gamma_last": 247.5, "delta_crit_100": 0.295092051655, "delta_crit_120": 0.330808598658, "delta_crit_140": 0.349600919765, "delta_crit_160": 0.368532208208, "delta_crit_180": 0.404906589137, "delta_crit_200": 0.494643786606, "delta_crit_220": null}
+    }
+  },
+  "adversarial_finding": "Generated zero-duplication RiemannRationalBoxLiftC128021.lean at scale 10^20 (U11_lo > 0, 1024/1024 corners, 50k/50k rational-box trials) and computed the exact zero-truncation-free W_prime-inversion detection horizon at c=64007 (6,505 prime powers, N=8, 12, 16; cross-checked against R34 c=8009 N=16 with abs_diff=0.00e+00). Caveat: finite-dimensional off-line zero detection horizons remain bounded in gamma and NEVER prove the Riemann Hypothesis."
+}

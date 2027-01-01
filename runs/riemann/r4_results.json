@@ -1,0 +1,59 @@
+{
+  "run_id": "riemann-r4-20261221",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T09:36:37.328612+00:00",
+  "elapsed_seconds": 227.544,
+  "part_a_weil_gram_n6": {
+    "alpha": 5.0,
+    "even_hermite_indices": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "matrix_size_N": 6,
+    "dps": 45,
+    "max_abs_discrepancy_prime_vs_zero_side": "1.4434e-28",
+    "eigenvalues_mpmath_eigsy": [
+      "3.63867533532e-24",
+      "1.49320329556e-15",
+      "3.84357941649e-9",
+      "0.00343694577293",
+      "0.754895561335",
+      "1.83249057879"
+    ],
+    "lambda_min_mpmath": "3.63867533532e-24",
+    "all_eigenvalues_positive": true,
+    "lambda_min_to_discrepancy_ratio": "25209.1",
+    "sylvester_minors": [
+      "0.00047970722868951",
+      "2.6897060217114e-9",
+      "5.3957321101843e-16",
+      "2.5968653580465e-25",
+      "3.7523613531876e-36",
+      "9.9288604783683e-50"
+    ],
+    "sylvester_ratios_dm_over_dm_minus_1": [
+      "0.0004797072287",
+      "5.606974131e-6",
+      "2.006067602e-7",
+      "4.812813729e-10",
+      "1.444957992e-11",
+      "2.646029938e-14"
+    ]
+  },
+  "part_b_continuous_branch_bound": {
+    "r": 0.5,
+    "R_cauchy_circle": 0.75,
+    "I_bound_integral": "0.029560293595",
+    "M_R_analytic_upper_bound_on_R075": "1.35472352314",
+    "L_analytic_derivative_bound_on_r05": "16.2566822777",
+    "M_nodes": 1024,
+    "min_Re_on_nodes": "0.991963435217",
+    "lipschitz_margin": "0.02493743829",
+    "continuous_lower_bound_Re_2xi_on_circle_r05": "0.967025996928",
+    "strictly_positive_everywhere_on_circle": true
+  }
+}

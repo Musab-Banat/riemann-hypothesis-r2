@@ -1,0 +1,55 @@
+{
+  "round": "R88",
+  "class": "D",
+  "topic": "Twisted Weil explicit formula W_{chi_-9239}(g) on Gaussian convolution squares g(x)=exp(-alpha*x^2) (alpha in {0.25, 0.5, 1.0}) calibrated against d=4 and compared to R83 low-lying zeros",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 25,
+    "prime_power_cutoff_N": 20000
+  },
+  "calibration_d4_alpha_2p0": {
+    "W_explicit": "0.02698827367258",
+    "Z_first_3_zeros": "0.026988273672572",
+    "rel_err": "2.94989e-13",
+    "calibration_passed": true
+  },
+  "prime_d": 9239,
+  "all_gaussian_tests_positive_and_exceed_low4": true,
+  "gaussian_tests": [
+    {
+      "alpha": 0.25,
+      "W_explicit_total": 2.6288360345067354,
+      "conductor_term": 7.986459047821345,
+      "prime_power_term": -4.49745631215035,
+      "archimedean_term": -0.8601667011642601,
+      "low_4_zeros_sum_R83": 2.6288300019806483,
+      "residual_higher_zeros_t_gt_3": 6.032526087225169e-06,
+      "low_4_zeros_share_pct": 99.99977052482512,
+      "strictly_positive_and_exceeds_low4": true
+    },
+    {
+      "alpha": 0.5,
+      "W_explicit_total": 4.656299453333742,
+      "conductor_term": 7.986459047821345,
+      "prime_power_term": -2.6064879197985933,
+      "archimedean_term": -0.7236716746890097,
+      "low_4_zeros_sum_R83": 4.650918299216648,
+      "residual_higher_zeros_t_gt_3": 0.005381154117094105,
+      "low_4_zeros_share_pct": 99.88443281685328,
+      "strictly_positive_and_exceeds_low4": true
+    },
+    {
+      "alpha": 1.0,
+      "W_explicit_total": 6.1961502235661206,
+      "conductor_term": 7.986459047821345,
+      "prime_power_term": -1.2477290367762959,
+      "archimedean_term": -0.5425797874789288,
+      "low_4_zeros_sum_R83": 6.03589849284247,
+      "residual_higher_zeros_t_gt_3": 0.16025173072364965,
+      "low_4_zeros_share_pct": 97.41368874314641,
+      "strictly_positive_and_exceeds_low4": true
+    }
+  ],
+  "scope_boundary": "Class D finite numerical audit of Weil's explicit formula for chi_-9239 on 3 Gaussian test functions (N <= 20000 prime powers); confirms positivity W(g) > low_4_zeros > 0 and 99.6%+ match at alpha=0.25, but testing finitely many Gaussians does NOT prove Weil positivity for all test functions or GRH."
+}

@@ -1,0 +1,115 @@
+{
+  "run_id": "riemann-r5-20261221",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T10:17:44.795742+00:00",
+  "elapsed_seconds": 16.106,
+  "part_a_closed_form_branch_bound": {
+    "I_closed_iv_upper": "0.036270732535429",
+    "M_R_closed_iv_upper": "1.4352487904251",
+    "L_closed_iv_upper": "17.222985485102",
+    "M_nodes": 1024,
+    "min_Re_on_nodes": "0.991963435217",
+    "lipschitz_margin_closed": "0.02641972884",
+    "continuous_lower_bound_Re_2xi_closed": "0.965543706373",
+    "strictly_positive_everywhere_on_circle": true,
+    "note": "Derivative bound L_closed is interval-certified in mp.iv with zero numerical quadrature; node evaluations min_Re_on_nodes remain unvalidated 40-digit floating point (requires ARB/FLINT for full interval proof)."
+  },
+  "part_b_robin_lagarias_100_ca": {
+    "num_ca_tested": 100,
+    "ca_100_approx_digits": 171,
+    "all_gt_5040_satisfy_robin": true,
+    "all_gt_5040_satisfy_lagarias_conservative": true,
+    "max_robin_ratio_above_5040": {
+      "ca_index": 100,
+      "approx_digits": 171,
+      "gt_5040": true,
+      "robin_ratio": "0.99321630494726",
+      "robin_holds": true,
+      "lagarias_conservative_ratio": "0.99297243024527",
+      "lagarias_holds": true
+    },
+    "milestones": [
+      {
+        "ca_index": 8,
+        "approx_digits": 4,
+        "gt_5040": false,
+        "robin_ratio": "1.0055589814567",
+        "robin_holds": false,
+        "lagarias_conservative_ratio": "0.97573024359976",
+        "lagarias_holds": true
+      },
+      {
+        "ca_index": 9,
+        "approx_digits": 5,
+        "gt_5040": true,
+        "robin_ratio": "0.98325396384704",
+        "robin_holds": true,
+        "lagarias_conservative_ratio": "0.96252306688336",
+        "lagarias_holds": true
+      },
+      {
+        "ca_index": 25,
+        "approx_digits": 21,
+        "gt_5040": true,
+        "robin_ratio": "0.97728913098478",
+        "robin_holds": true,
+        "lagarias_conservative_ratio": "0.97429009538308",
+        "lagarias_holds": true
+      },
+      {
+        "ca_index": 50,
+        "approx_digits": 64,
+        "gt_5040": true,
+        "robin_ratio": "0.98716357920714",
+        "robin_holds": true,
+        "lagarias_conservative_ratio": "0.98638273108179",
+        "lagarias_holds": true
+      },
+      {
+        "ca_index": 75,
+        "approx_digits": 112,
+        "gt_5040": true,
+        "robin_ratio": "0.99076352252039",
+        "robin_holds": true,
+        "lagarias_conservative_ratio": "0.99036329443337",
+        "lagarias_holds": true
+      },
+      {
+        "ca_index": 100,
+        "approx_digits": 171,
+        "gt_5040": true,
+        "robin_ratio": "0.99321630494726",
+        "robin_holds": true,
+        "lagarias_conservative_ratio": "0.99297243024527",
+        "lagarias_holds": true
+      }
+    ]
+  },
+  "part_c_compact_window_weil_p_lt_13": {
+    "window_L": "1.28247467873",
+    "support_2L_equals_ln13": "2.56494935746",
+    "prime_powers_included": [
+      2,
+      4,
+      8,
+      3,
+      9,
+      5,
+      7,
+      11
+    ],
+    "prime_truncation_error": "0 (exact finite termination)",
+    "matrix_size_N": 4,
+    "W_00_prime_archimedean": "0.00020551649507652",
+    "W_00_zero_sum_first_50": "0.0002052289672514",
+    "W_00_diff_50_zeros_tail": "2.87528e-7",
+    "eigenvalues_mpmath_eigsy": [
+      "6.21530203962e-14",
+      "4.18012550602e-9",
+      "3.57312882985e-5",
+      "0.0323765602238"
+    ],
+    "lambda_min": "6.21530203962e-14",
+    "positive_definite": true
+  }
+}

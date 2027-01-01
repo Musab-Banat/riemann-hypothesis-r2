@@ -1,0 +1,45 @@
+{
+  "round": "R89",
+  "class": "D",
+  "topic": "4x4 Twisted Weil Hankel-Gram matrix G_{ij} = W_{chi_-9239}(phi_i * phi_j~) on Hermite-Gaussian basis (alpha=0.5, N=20000) with Sylvester minors & residual spectral positivity G - G_low4 > 0",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 25,
+    "prime_power_cutoff_N": 20000,
+    "alpha": 0.5
+  },
+  "calibration_d4_m0_to_m6_max_rel_err": "4.2436e-8",
+  "prime_d": 9239,
+  "hankel_moments_M0_to_M6": [
+    1.8575947221449074,
+    4.016157145279918,
+    12.265375511405987,
+    54.48128528917914,
+    356.33247111421866,
+    3259.0694398692444,
+    37710.55376786703
+  ],
+  "sylvester_leading_principal_minors": [
+    1.8575947221449074,
+    6.654578599530216,
+    379.77506516687873,
+    521818.8141990079
+  ],
+  "all_sylvester_minors_positive": true,
+  "eigenvalues_G_4x4": [
+    0.07860127798886993,
+    2.1163290874235865,
+    82.55932471545862,
+    37996.25495413393
+  ],
+  "condition_number_G": 483405.0530261641,
+  "eigenvalues_residual_G_minus_G_low4": [
+    2.2448050319794377e-08,
+    0.0003305445834913891,
+    2.4736297318079896,
+    25134.822169870564
+  ],
+  "both_G_and_residual_strictly_positive_definite": true,
+  "scope_boundary": "Class D finite 4x4 spectral positivity audit of the twisted Weil Gram matrix for chi_-9239 (alpha=0.5, N<=20000); confirms G > 0 and G - G_low4 > 0 on this 4D Hermite-Gaussian subspace, but finite-dimensional positivity does NOT prove Weil positivity on all test functions or GRH."
+}

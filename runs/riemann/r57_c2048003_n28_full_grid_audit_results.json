@@ -1,0 +1,29 @@
+{
+  "run_id": "riemann-r57-20261223",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-23T20:35:07.764835+00:00",
+  "full_grid_audit_c2048003_C0_N28": {
+    "c": 2048003,
+    "basis": "C^0-Legendre: (1 - u^2) P_{2k}(u)",
+    "N": 28,
+    "dps": 260,
+    "grid_start": 14.0,
+    "grid_end": 650.0,
+    "grid_step": 0.25,
+    "total_grid_points": 2545,
+    "contiguous_detected_points": 2526,
+    "sub_unit_notches_in_14_to_645_25": 0,
+    "verified_gamma_first": 645.25,
+    "first_miss": {
+      "gamma": 645.5,
+      "score_neg": 0.988591751210884
+    },
+    "second_miss": {
+      "gamma": 647.25,
+      "score_neg": 0.9822742140706291
+    },
+    "total_misses_up_to_650": 2,
+    "elapsed_seconds": 329.0
+  },
+  "adversarial_finding": "Closed the R56 coarse-grid caveat by auditing all 2,545 points on the full 0.25-grid [14.0, 650.0] at c=2048003, N=28 (C^0-Legendre, dps=260): zero sub-unit notches exist in [14.0, 645.25], confirming gamma_first=645.25 (first miss at 645.5, score=0.9886). Caveat: finite-dimensional detection horizon NEVER proves the Riemann Hypothesis."
+}

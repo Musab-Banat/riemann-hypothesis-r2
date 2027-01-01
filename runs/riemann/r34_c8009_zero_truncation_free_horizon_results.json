@@ -1,0 +1,64 @@
+{
+  "run_id": "riemann-r34-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "c": 8009,
+  "L": "4.49416059416184113",
+  "prime_powers_count": 1056,
+  "basis": "C1_even_Legendre_P2k_1_minus_t2_sq",
+  "method": "Exact prime-side Weil Gram matrix W_prime (iv_dps=220, M=150, K=240, max_entry_width=9.368e-82) inverted via Cholesky at dps=140 (chol_max_rel_err=2.288e-140) — ZERO zero-tail truncation error",
+  "exact_prime_side_horizon": {
+    "N16": {
+      "lambda_min": "2.422842102106934e-45",
+      "lambda_max": "0.0002377176340036182",
+      "kappa_2": "9.811519859131389e+40",
+      "gamma_first": 151.75,
+      "first_miss": 152.0,
+      "gamma_last": 192.25,
+      "detected_count_845": 621,
+      "delta_crit_100": 0.322732070058,
+      "delta_crit_120": 0.397118548127,
+      "delta_crit_140": 0.461127127696,
+      "delta_crit_160": 0.457012330101,
+      "delta_crit_180": null
+    },
+    "N18": {
+      "lambda_min": "1.623546397130546e-50",
+      "lambda_max": "0.0004318076740072288",
+      "kappa_2": "2.659657123260569e+46",
+      "gamma_first": 176.25,
+      "first_miss": 176.5,
+      "gamma_last": 206.25,
+      "detected_count_845": 701,
+      "delta_crit_100": 0.31226004746,
+      "delta_crit_120": 0.389145890736,
+      "delta_crit_140": 0.443274217673,
+      "delta_crit_160": 0.44424017613,
+      "delta_crit_180": null
+    }
+  },
+  "m250_truncation_bias_exact_minus_m250": {
+    "N16": {
+      "gamma_first_diff": 0.0,
+      "gamma_last_diff": -3.5,
+      "gamma_last_rel_diff": "-1.788%",
+      "delta_crit_100_rel_diff": "+0.072%",
+      "delta_crit_160_rel_diff": "+0.237%"
+    },
+    "N18": {
+      "gamma_first_diff": 0.0,
+      "gamma_last_diff": -3.5,
+      "gamma_last_rel_diff": "-1.669%",
+      "delta_crit_100_rel_diff": "+0.205%",
+      "delta_crit_160_rel_diff": "+0.244%"
+    }
+  },
+  "lean_c8009_4x4_certificate": {
+    "file": "lean/RiemannWeilC8009Cert4x4.lean",
+    "scale_S": "10^18",
+    "prime_powers_count": 1056,
+    "s11_lo": "16832767506273269109",
+    "u11_lo": "74786709215731198900495545367271737639843333108415352929642629913804159",
+    "static_and_15_exact_arithmetic_audit": "PASSED"
+  },
+  "adversarial_finding": "Even M=250 zeros (gamma_250=470.77) overstated gamma_last by +3.50 at both N=16 (195.75 vs exact 192.25) and N=18 (209.75 vs exact 206.25) because W_spec <= W_prime inflates W^{-1}, whereas gamma_first (151.75 and 176.25) was 100% invariant (0.000% bias). Future horizon audits should invert exact W_prime directly."
+}

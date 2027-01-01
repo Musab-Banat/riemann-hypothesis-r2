@@ -1,0 +1,333 @@
+{
+  "round": "R96",
+  "class": "D",
+  "topic": "Twisted fourth-moment integral I4(T; chi_-9239) for T in {2, 4, 6}, extended critical-line zeros on [0, 6], central-resonance vs off-central lobe decomposition, and finite-T asymptotic audit",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 20,
+    "theta_series_N_cut": 381,
+    "truncation_rel_err_at_t0": 0.0,
+    "quadrature_coarse": "composite 6-pt Gauss-Legendre, h=0.25 (144 nodes on [0,6])",
+    "quadrature_fine": "composite 6-pt Gauss-Legendre, h=0.125 (288 nodes on [0,6])",
+    "runtime_seconds": 297.33
+  },
+  "prime_d": 9239,
+  "fundamental_discriminant": -9239,
+  "small_prime_splitting_chi": {
+    "2": 1,
+    "3": 1,
+    "5": 1,
+    "7": 1,
+    "11": 1,
+    "13": 1,
+    "17": 1,
+    "19": -1
+  },
+  "central_value_L_half": "16.99023748261055",
+  "central_value_L_half_4th_power": "83329.3122068993",
+  "c_9239_from_r94": 0.05063866260927995,
+  "r83_zero_consistency_check": [
+    {
+      "t_r83": "1.1023794105053",
+      "abs_L": 1.0823298829612565e-13,
+      "abs_Lambda": 3.8113673558258475e-11
+    },
+    {
+      "t_r83": "1.696491963234",
+      "abs_L": 1.0634548731730599e-13,
+      "abs_Lambda": 2.6589823482234923e-11
+    },
+    {
+      "t_r83": "2.0078674019473",
+      "abs_L": 3.0521018170436824e-14,
+      "abs_Lambda": 6.259118837298138e-12
+    },
+    {
+      "t_r83": "2.9549034821632",
+      "abs_L": 1.9017995973876767e-13,
+      "abs_Lambda": 2.0529706504081452e-11
+    }
+  ],
+  "critical_line_zeros_0_to_6": [
+    {
+      "index": 1,
+      "t_zero": "1.10237941050531",
+      "abs_Z_at_root": 2.960717944797719e-17
+    },
+    {
+      "index": 2,
+      "t_zero": "1.69649196323404",
+      "abs_Z_at_root": 1.0478262063189465e-16
+    },
+    {
+      "index": 3,
+      "t_zero": "2.00786740194731",
+      "abs_Z_at_root": 4.490549839269363e-16
+    },
+    {
+      "index": 4,
+      "t_zero": "2.95490348216317",
+      "abs_Z_at_root": 1.5228068806761476e-16
+    },
+    {
+      "index": 5,
+      "t_zero": "3.74269118286805",
+      "abs_Z_at_root": 3.765055811665407e-17
+    },
+    {
+      "index": 6,
+      "t_zero": "4.18037980939815",
+      "abs_Z_at_root": 2.153498082293145e-16
+    },
+    {
+      "index": 7,
+      "t_zero": "4.95886614867563",
+      "abs_Z_at_root": 4.943575499055507e-16
+    },
+    {
+      "index": 8,
+      "t_zero": "5.84825326715354",
+      "abs_Z_at_root": 8.118411755237517e-16
+    }
+  ],
+  "moments_table": [
+    {
+      "T": 2,
+      "I2_full": "131.177890247441",
+      "I4_full": "27592.3397613007",
+      "I2_coarse_vs_fine_rel_diff": 1.332024704715948e-15,
+      "I4_coarse_vs_fine_rel_diff": 4.479146719442567e-15,
+      "I2_off_central_from_gamma1": "0.24328133624",
+      "I4_off_central_from_gamma1": "0.144316301495",
+      "kurtosis_full": 3.206987,
+      "kurtosis_off_central": 2.188722,
+      "pure_t_asymptotic_c9239_T_logT4": 0.023378,
+      "ratio_I4_full_to_pure_t_asymptotic": 1180251.2309,
+      "conductor_scaled_c9239_T_log_qT_2pi_4": 412.0304,
+      "ratio_I4_full_to_conductor_scaled": 66.966751,
+      "ratio_I4_off_central_to_pure_t_asymptotic": 6.1731
+    },
+    {
+      "T": 4,
+      "I2_full": "133.22875217735",
+      "I4_full": "27596.1250094486",
+      "I2_coarse_vs_fine_rel_diff": 1.292038000116038e-16,
+      "I4_coarse_vs_fine_rel_diff": 4.982839483656721e-15,
+      "I2_off_central_from_gamma1": "2.29414326615",
+      "I4_off_central_from_gamma1": "3.9295644494",
+      "kurtosis_full": 6.21888,
+      "kurtosis_off_central": 2.16344,
+      "pure_t_asymptotic_c9239_T_logT4": 0.748108,
+      "ratio_I4_full_to_pure_t_asymptotic": 36887.9107,
+      "conductor_scaled_c9239_T_log_qT_2pi_4": 1149.5882,
+      "ratio_I4_full_to_conductor_scaled": 24.005226,
+      "ratio_I4_off_central_to_pure_t_asymptotic": 5.2527
+    },
+    {
+      "T": 6,
+      "I2_full": "136.645563683162",
+      "I4_full": "27607.9971222971",
+      "I2_coarse_vs_fine_rel_diff": 3.959871328198719e-15,
+      "I4_coarse_vs_fine_rel_diff": 7.500228381174602e-14,
+      "I2_off_central_from_gamma1": "5.71095477196",
+      "I4_off_central_from_gamma1": "15.8016772978",
+      "kurtosis_full": 8.87146,
+      "kurtosis_off_central": 2.372853,
+      "pure_t_asymptotic_c9239_T_logT4": 3.131499,
+      "ratio_I4_full_to_pure_t_asymptotic": 8816.2235,
+      "conductor_scaled_c9239_T_log_qT_2pi_4": 2069.888,
+      "ratio_I4_full_to_conductor_scaled": 13.337918,
+      "ratio_I4_off_central_to_pure_t_asymptotic": 5.046
+    }
+  ],
+  "lobe_decomposition_0_to_6": {
+    "num_lobes": 9,
+    "lobe_sum_I2_vs_fine_rel_err": 8.371014707671234e-14,
+    "lobe_sum_I4_vs_fine_rel_err": 1.8054201805547829e-12,
+    "central_lobe_0_to_gamma1_share_of_I4_6_pct": 99.942764,
+    "off_central_I4_total_gamma1_to_6": 15.801677347660782,
+    "off_central_top1_lobe_share_pct": 62.2193,
+    "off_central_top2_lobes_share_pct": 79.277,
+    "off_central_top3_lobes_share_pct": 92.1456,
+    "lobes": [
+      {
+        "lobe_index": 1,
+        "interval": [
+          0.0,
+          1.1023794105
+        ],
+        "width": 1.1023794105,
+        "I2_lobe": 130.93460891120142,
+        "I4_lobe": 27592.19544499924,
+        "peak": {
+          "t_peak": 0.0,
+          "abs_L_peak": 16.99023748261055,
+          "abs_L4_peak": 83329.31220689931,
+          "fractional_pos_in_lobe": 0.0,
+          "is_endpoint": true
+        },
+        "share_of_total_I4_6_pct": 99.942764,
+        "share_of_off_central_I4_pct": null
+      },
+      {
+        "lobe_index": 2,
+        "interval": [
+          1.1023794105,
+          1.6964919632
+        ],
+        "width": 0.5941125527,
+        "I2_lobe": 0.23559924572415333,
+        "I4_lobe": 0.1440426724511173,
+        "peak": {
+          "t_peak": 1.333752079,
+          "abs_L_peak": 0.9046562664909251,
+          "abs_L4_peak": 0.669783405757292,
+          "fractional_pos_in_lobe": 0.389442,
+          "is_endpoint": false
+        },
+        "share_of_total_I4_6_pct": 0.000522,
+        "share_of_off_central_I4_pct": 0.9116
+      },
+      {
+        "lobe_index": 3,
+        "interval": [
+          1.6964919632,
+          2.0078674019
+        ],
+        "width": 0.3113754387,
+        "I2_lobe": 0.007683273612250759,
+        "I4_lobe": 0.0002737265688358883,
+        "peak": {
+          "t_peak": 1.8548126,
+          "abs_L_peak": 0.21665335152012358,
+          "abs_L4_peak": 0.002203239184930176,
+          "fractional_pos_in_lobe": 0.508456,
+          "is_endpoint": false
+        },
+        "share_of_total_I4_6_pct": 1e-06,
+        "share_of_off_central_I4_pct": 0.0017
+      },
+      {
+        "lobe_index": 4,
+        "interval": [
+          2.0078674019,
+          2.9549034822
+        ],
+        "width": 0.9470360802,
+        "I2_lobe": 1.2660476930704678,
+        "I4_lobe": 2.6953971196854463,
+        "peak": {
+          "t_peak": 2.53374734,
+          "abs_L_peak": 1.6947131907257613,
+          "abs_L4_peak": 8.248687279209168,
+          "fractional_pos_in_lobe": 0.55529,
+          "is_endpoint": false
+        },
+        "share_of_total_I4_6_pct": 0.009763,
+        "share_of_off_central_I4_pct": 17.0577
+      },
+      {
+        "lobe_index": 5,
+        "interval": [
+          2.9549034822,
+          3.7426911829
+        ],
+        "width": 0.7877877007,
+        "I2_lobe": 0.7462145657690319,
+        "I4_lobe": 1.081791212892409,
+        "peak": {
+          "t_peak": 3.322920046,
+          "abs_L_peak": 1.3934497740587146,
+          "abs_L4_peak": 3.770207716290985,
+          "fractional_pos_in_lobe": 0.467152,
+          "is_endpoint": false
+        },
+        "share_of_total_I4_6_pct": 0.003918,
+        "share_of_off_central_I4_pct": 6.8461
+      },
+      {
+        "lobe_index": 6,
+        "interval": [
+          3.7426911829,
+          4.1803798094
+        ],
+        "width": 0.4376886265,
+        "I2_lobe": 0.05874839551407947,
+        "I4_lobe": 0.011489452986551126,
+        "peak": {
+          "t_peak": 3.964563125,
+          "abs_L_peak": 0.5084055046419633,
+          "abs_L4_peak": 0.0668099238151604,
+          "fractional_pos_in_lobe": 0.506917,
+          "is_endpoint": false
+        },
+        "share_of_total_I4_6_pct": 4.2e-05,
+        "share_of_off_central_I4_pct": 0.0727
+      },
+      {
+        "lobe_index": 7,
+        "interval": [
+          4.1803798094,
+          4.9588661487
+        ],
+        "width": 0.7784863393,
+        "I2_lobe": 1.0143505586755657,
+        "I4_lobe": 2.033452145049107,
+        "peak": {
+          "t_peak": 4.610733939,
+          "abs_L_peak": 1.639310718383378,
+          "abs_L4_peak": 7.2217942945287055,
+          "fractional_pos_in_lobe": 0.552809,
+          "is_endpoint": false
+        },
+        "share_of_total_I4_6_pct": 0.007365,
+        "share_of_off_central_I4_pct": 12.8686
+      },
+      {
+        "lobe_index": 8,
+        "interval": [
+          4.9588661487,
+          5.8482532672
+        ],
+        "width": 0.8893871185,
+        "I2_lobe": 2.3635516363947513,
+        "I4_lobe": 9.83169894034803,
+        "peak": {
+          "t_peak": 5.381415237,
+          "abs_L_peak": 2.366316567880903,
+          "abs_L4_peak": 31.35388621159718,
+          "fractional_pos_in_lobe": 0.475101,
+          "is_endpoint": false
+        },
+        "share_of_total_I4_6_pct": 0.035612,
+        "share_of_off_central_I4_pct": 62.2193
+      },
+      {
+        "lobe_index": 9,
+        "interval": [
+          5.8482532672,
+          6.0
+        ],
+        "width": 0.1517467328,
+        "I2_lobe": 0.01875940321203727,
+        "I4_lobe": 0.0035320776794715613,
+        "peak": {
+          "t_peak": 6.0,
+          "abs_L_peak": 0.519436442023748,
+          "abs_L4_peak": 0.07279971185844762,
+          "fractional_pos_in_lobe": 1.0,
+          "is_endpoint": true
+        },
+        "share_of_total_I4_6_pct": 1.3e-05,
+        "share_of_off_central_I4_pct": 0.0224
+      }
+    ]
+  },
+  "adversarial_findings": [
+    "Central-point resonance dominates raw finite-T fourth moments: because d = 9239 == 9239 (mod 18480) forces chi_-9239(p) = +1 for p in {2, 3, 5, 7, 11}, L(1/2, chi_-9239) = 16.99023748 (|L|^4 = 83329.312), so the single central lobe [0, gamma_1] carries 99.9428% of the entire fourth-moment integral I4(6; chi_-9239).",
+    "Raw unsmoothed I4(T; chi_-9239) at T in {2, 4, 6} << d = 9239 exceeds the pure t-aspect asymptotic c_9239 * T * (log T)^4 by factors 8816.2x to 1180251.2x, and differs from the conductor-scaled term c_9239 * T * (log(d*T/(2*pi)))^4 by factors 13.3379x to 66.9668x due to the central resonance.",
+    "Excluding the central lobe [0, gamma_1], the off-central integral I4_off(6) = 15.801677 is heavily concentrated: 62.22% sits in lobe #8 [4.9588661487, 5.8482532672] (t_peak = 5.3814, |L| = 2.3663), and 92.15% sits in the top 3 off-central lobes."
+  ],
+  "scope_boundary": "Class D finite high-precision numerical audit for d = 9239 on t in [0, 6]; certifies quadrature accuracy via dual-grid Gauss-Legendre and independent lobe decomposition, and uncovers the central-resonance obstruction for raw finite-T fourth-moment tests on admissible primes d == 9239 (mod 18480). Does NOT prove GRH or RH."
+}

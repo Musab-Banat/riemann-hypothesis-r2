@@ -1,0 +1,91 @@
+{
+  "round": "R94",
+  "class": "D",
+  "topic": "T_max-independent analytic fourth-moment constants c_0 = 1/(2*pi^2) and c_9239 = c_0*(d-1)^3/(d^2*(d+1)) vs endpoint-anchoring bias audit in S_d(T)",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 25,
+    "divisor_sum_cutoff_X": 100000,
+    "simpson_step_h": 0.25
+  },
+  "exact_Tmax_independent_constants": {
+    "c_0_zeta": "0.05066059182116889",
+    "ramification_factor_p9239": "0.9995671347076571",
+    "c_9239_chi": "0.05063866260927995"
+  },
+  "divisor_diagonal_convergence_chi_9239": [
+    {
+      "X": 1000,
+      "two_D_coprime_over_log4": 0.20843976,
+      "true_c_9239_analytic": 0.05063866260927995,
+      "true_lower_order_excess": 0.1578011,
+      "relative_excess_pct": 311.6218
+    },
+    {
+      "X": 5000,
+      "two_D_coprime_over_log4": 0.16890924,
+      "true_c_9239_analytic": 0.05063866260927995,
+      "true_lower_order_excess": 0.11827058,
+      "relative_excess_pct": 233.5579
+    },
+    {
+      "X": 20000,
+      "two_D_coprime_over_log4": 0.14753852,
+      "true_c_9239_analytic": 0.05063866260927995,
+      "true_lower_order_excess": 0.09689985,
+      "relative_excess_pct": 191.3555
+    },
+    {
+      "X": 50000,
+      "two_D_coprime_over_log4": 0.13709167,
+      "true_c_9239_analytic": 0.05063866260927995,
+      "true_lower_order_excess": 0.08645301,
+      "relative_excess_pct": 170.7253
+    },
+    {
+      "X": 100000,
+      "two_D_coprime_over_log4": 0.13053643,
+      "true_c_9239_analytic": 0.05063866260927995,
+      "true_lower_order_excess": 0.07989777,
+      "relative_excess_pct": 157.7802
+    }
+  ],
+  "zeta_fourth_moment_endpoint_bias_audit": {
+    "T_samples": [
+      {
+        "T": 20,
+        "integral_1_to_T_zeta4": 97.840115,
+        "S_0_T": 0.06074003,
+        "true_c0_analytic": 0.05066059,
+        "true_residual_S_minus_c0": 0.01007943
+      },
+      {
+        "T": 40,
+        "integral_1_to_T_zeta4": 368.237492,
+        "S_0_T": 0.04971531,
+        "true_c0_analytic": 0.05066059,
+        "true_residual_S_minus_c0": -0.00094528
+      },
+      {
+        "T": 80,
+        "integral_1_to_T_zeta4": 1459.817528,
+        "S_0_T": 0.04948898,
+        "true_c0_analytic": 0.05066059,
+        "true_residual_S_minus_c0": -0.00117161
+      },
+      {
+        "T": 120,
+        "integral_1_to_T_zeta4": 3471.684371,
+        "S_0_T": 0.05507149,
+        "true_c0_analytic": 0.05066059,
+        "true_residual_S_minus_c0": 0.0044109
+      }
+    ],
+    "biased_endpoint_estimate_at_T120": 0.05507149,
+    "hidden_endpoint_bias_c_biased_minus_c0": 0.0044109,
+    "hidden_endpoint_bias_rel_pct": 8.7068
+  },
+  "structural_finding": "Computing c_d analytically from the Euler product (independent of T_max) removes the artificial zero-residual endpoint-anchoring bias in S_d(T): at T_max=120, anchoring c_hat = S_0(T_max) introduces a large systematic bias relative to the true Ingham constant c_0 = 1/(2*pi^2) because lower-order log-polynomial terms P_4(log T) decay only as O(1/log T).",
+  "scope_boundary": "Class D analytic-vs-numerical audit of fourth-moment constants and endpoint-centering bias; resolves the methodological bias flagged in Step 4 and does NOT prove RH or the fourth-power criterion."
+}

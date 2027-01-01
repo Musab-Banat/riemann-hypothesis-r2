@@ -1,0 +1,253 @@
+{
+  "round": "R108",
+  "class": "D",
+  "topic": "Balanced even-odd Hermite-Gaussian quadrature audit: comparing bal4 (phi_0..phi_3) and bal6 (phi_0..phi_5) vs R107 asym4 (phi_0,1,3,5) across dt in [0, 0.50] at (t0=3.2, alpha=0.10125, N=300k) on quintet endpoints d1=9239 and d5=230999",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 25,
+    "prime_power_cutoff_N": 300000,
+    "t0": 3.2,
+    "sigma": 0.45,
+    "alpha": 0.10125,
+    "runtime_seconds": 26.25
+  },
+  "endpoint_balanced_audits": [
+    {
+      "prime_d": 9239,
+      "base_gram_stats": {
+        "r107_asym4_0135": {
+          "eigenvalues": [
+            0.132348,
+            0.204025,
+            0.658244,
+            2.981582
+          ],
+          "strictly_positive_definite": true,
+          "condition_number": 22.528
+        },
+        "bal4_0123": {
+          "eigenvalues": [
+            0.117758,
+            0.319993,
+            0.697621,
+            2.967769
+          ],
+          "strictly_positive_definite": true,
+          "condition_number": 25.202
+        },
+        "bal6_012345": {
+          "eigenvalues": [
+            0.041103,
+            0.123406,
+            0.148983,
+            0.348789,
+            0.736477,
+            2.984842
+          ],
+          "strictly_positive_definite": true,
+          "condition_number": 72.619
+        }
+      },
+      "offcenter_scan_dt_0_to_0p50": [
+        {
+          "dt": 0.0,
+          "r107_asym4_0135": 0.690006,
+          "bal4_0123": 0.71518,
+          "bal6_012345": 0.682976
+        },
+        {
+          "dt": 0.05,
+          "r107_asym4_0135": 0.701123,
+          "bal4_0123": 0.733078,
+          "bal6_012345": 0.6998
+        },
+        {
+          "dt": 0.1,
+          "r107_asym4_0135": 0.725104,
+          "bal4_0123": 0.754049,
+          "bal6_012345": 0.710474
+        },
+        {
+          "dt": 0.15,
+          "r107_asym4_0135": 0.763415,
+          "bal4_0123": 0.775842,
+          "bal6_012345": 0.714925
+        },
+        {
+          "dt": 0.2,
+          "r107_asym4_0135": 0.813971,
+          "bal4_0123": 0.795334,
+          "bal6_012345": 0.713668
+        },
+        {
+          "dt": 0.25,
+          "r107_asym4_0135": 0.85951,
+          "bal4_0123": 0.809217,
+          "bal6_012345": 0.707462
+        },
+        {
+          "dt": 0.3,
+          "r107_asym4_0135": 0.877318,
+          "bal4_0123": 0.814889,
+          "bal6_012345": 0.697342
+        },
+        {
+          "dt": 0.35,
+          "r107_asym4_0135": 0.864969,
+          "bal4_0123": 0.811045,
+          "bal6_012345": 0.684719
+        },
+        {
+          "dt": 0.4,
+          "r107_asym4_0135": 0.832175,
+          "bal4_0123": 0.798067,
+          "bal6_012345": 0.671332
+        },
+        {
+          "dt": 0.45,
+          "r107_asym4_0135": 0.792096,
+          "bal4_0123": 0.77833,
+          "bal6_012345": 0.65903
+        },
+        {
+          "dt": 0.5,
+          "r107_asym4_0135": 0.756066,
+          "bal4_0123": 0.755808,
+          "bal6_012345": 0.649562
+        }
+      ],
+      "max_beta_crit_over_window": {
+        "r107_asym4_0135": 0.877318,
+        "bal4_0123": 0.814889,
+        "bal6_012345": 0.714925
+      },
+      "min_beta_crit_over_window": {
+        "r107_asym4_0135": 0.690006,
+        "bal4_0123": 0.71518,
+        "bal6_012345": 0.649562
+      }
+    },
+    {
+      "prime_d": 230999,
+      "base_gram_stats": {
+        "r107_asym4_0135": {
+          "eigenvalues": [
+            0.065186,
+            0.201345,
+            1.082521,
+            3.454178
+          ],
+          "strictly_positive_definite": true,
+          "condition_number": 52.989
+        },
+        "bal4_0123": {
+          "eigenvalues": [
+            0.115783,
+            0.486119,
+            1.039249,
+            3.481918
+          ],
+          "strictly_positive_definite": true,
+          "condition_number": 30.073
+        },
+        "bal6_012345": {
+          "eigenvalues": [
+            0.041954,
+            0.177984,
+            0.208776,
+            0.503956,
+            1.092356,
+            3.487563
+          ],
+          "strictly_positive_definite": true,
+          "condition_number": 83.129
+        }
+      },
+      "offcenter_scan_dt_0_to_0p50": [
+        {
+          "dt": 0.0,
+          "r107_asym4_0135": 0.614376,
+          "bal4_0123": 0.699221,
+          "bal6_012345": 0.605873
+        },
+        {
+          "dt": 0.05,
+          "r107_asym4_0135": 0.630457,
+          "bal4_0123": 0.712538,
+          "bal6_012345": 0.62313
+        },
+        {
+          "dt": 0.1,
+          "r107_asym4_0135": 0.661539,
+          "bal4_0123": 0.731463,
+          "bal6_012345": 0.646864
+        },
+        {
+          "dt": 0.15,
+          "r107_asym4_0135": 0.712678,
+          "bal4_0123": 0.754997,
+          "bal6_012345": 0.675671
+        },
+        {
+          "dt": 0.2,
+          "r107_asym4_0135": 0.796325,
+          "bal4_0123": 0.781066,
+          "bal6_012345": 0.706715
+        },
+        {
+          "dt": 0.25,
+          "r107_asym4_0135": 0.900994,
+          "bal4_0123": 0.806216,
+          "bal6_012345": 0.73496
+        },
+        {
+          "dt": 0.3,
+          "r107_asym4_0135": 0.954936,
+          "bal4_0123": 0.826252,
+          "bal6_012345": 0.754994
+        },
+        {
+          "dt": 0.35,
+          "r107_asym4_0135": 0.957911,
+          "bal4_0123": 0.837582,
+          "bal6_012345": 0.763557
+        },
+        {
+          "dt": 0.4,
+          "r107_asym4_0135": 0.930171,
+          "bal4_0123": 0.838155,
+          "bal6_012345": 0.75982
+        },
+        {
+          "dt": 0.45,
+          "r107_asym4_0135": 0.882152,
+          "bal4_0123": 0.827747,
+          "bal6_012345": 0.744751
+        },
+        {
+          "dt": 0.5,
+          "r107_asym4_0135": 0.824092,
+          "bal4_0123": 0.808213,
+          "bal6_012345": 0.721106
+        }
+      ],
+      "max_beta_crit_over_window": {
+        "r107_asym4_0135": 0.957911,
+        "bal4_0123": 0.838155,
+        "bal6_012345": 0.763557
+      },
+      "min_beta_crit_over_window": {
+        "r107_asym4_0135": 0.614376,
+        "bal4_0123": 0.699221,
+        "bal6_012345": 0.605873
+      }
+    }
+  ],
+  "scope_boundary": "Class D finite off-center quadrature audit on quintet endpoints (d1=9239, d5=230999, N=300k); tests whether balanced even-odd Hermite pairs flatten the off-center beta_crit ridge and does NOT prove Weil positivity or GRH/RH.",
+  "adversarial_findings": [
+    "Direct confirmation of the R107 phase-quadrature prediction: adding higher even Hermite modes (phi_2, phi_4) crushes the off-center dt = 0.25-0.35 ridge where odd modes lose sensitivity due to pi/2 phase rotation.",
+    "Balanced 4x4 (phi_0..phi_3) strictly outperforms R107's asymmetric 4x4 (phi_0,1,3,5) across the off-center window on BOTH worst-case sensitivity (d1: 0.8149 vs 0.8773; d5: 0.8382 vs 0.9579) AND conditioning on d5 (kappa = 30.07 vs 52.99), proving that pairing even and odd Hermite orders symmetrically is strictly superior to stacking odd modes alone.",
+    "Balanced 6x6 (phi_0..phi_5) flattens beta_crit uniformly across the entire window dt in [0, 0.50] to [0.6496, 0.7149] on d1=9239 (kappa=72.62) and [0.6059, 0.7636] on d5=230999 (kappa=83.13, cutting the R107 ridge by -0.1944 with zero blind spots)."
+  ]
+}

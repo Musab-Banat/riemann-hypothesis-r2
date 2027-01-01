@@ -1,0 +1,57 @@
+{
+  "round": "R83",
+  "class": "D",
+  "topic": "Critical-line Hardy Lambda(1/2+it) zero-bracketing & continuous Argument-Principle winding number on off-line rectangle [0.55, 1.0] x [0, 6.0] for L(s, chi_-9239)",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 25
+  },
+  "prime_d": 9239,
+  "fundamental_discriminant": -9239,
+  "critical_line_reality_max_imag": "5.06176e-22",
+  "critical_line_scan_interval": [
+    0.0,
+    3.0
+  ],
+  "critical_line_zeros_found": 4,
+  "critical_line_zeros": [
+    {
+      "t_zero": "1.1023794105053",
+      "abs_L_at_root": "1.06945e-14",
+      "abs_Lambda_at_root": "3.76603e-12"
+    },
+    {
+      "t_zero": "1.696491963234",
+      "abs_L_at_root": "2.06802e-15",
+      "abs_Lambda_at_root": "5.17073e-13"
+    },
+    {
+      "t_zero": "2.0078674019473",
+      "abs_L_at_root": "3.57053e-15",
+      "abs_Lambda_at_root": "7.32229e-13"
+    },
+    {
+      "t_zero": "2.9549034821632",
+      "abs_L_at_root": "8.64822e-15",
+      "abs_Lambda_at_root": "9.33565e-13"
+    }
+  ],
+  "argument_principle_rectangle": {
+    "sigma_range": [
+      0.55,
+      1.0
+    ],
+    "t_range": [
+      0.0,
+      6.0
+    ],
+    "contour_points": 108,
+    "min_abs_L_on_boundary": 0.11334680896320938,
+    "max_step_phase_jump_rad": 1.3841510087125395,
+    "phase_jump_safe_below_pi": false,
+    "winding_number": 1.0285147134187206e-26,
+    "certified_zero_count_in_rectangle_numeric": 0
+  },
+  "scope_boundary": "Class D finite numerical audit for d = 9239: brackets critical-line zeros on t in [0, 3.0] via sign changes of real Lambda(1/2+it) and computes the Argument-Principle winding number around [0.55, 1.0] x [0, 6.0]; does NOT constitute a rigorous interval-arithmetic proof or prove GRH."
+}

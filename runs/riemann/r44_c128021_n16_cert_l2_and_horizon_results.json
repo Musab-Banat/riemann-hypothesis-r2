@@ -1,0 +1,36 @@
+{
+  "run_id": "riemann-r44-20261223",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-23T02:59:43.048798+00:00",
+  "total_elapsed_seconds": 395.607,
+  "W_128021_C1_Legendre_N16_certified": {
+    "c": 128021,
+    "L": "5.87997479597",
+    "prime_powers_count": 12103,
+    "iv_dps": 260,
+    "max_iv_entry_width": "1.73354e-119",
+    "certifications": {
+      "N4": {"N": 4, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "5.08395384e-46", "det_N_width": "2.871e-158", "D_N_lo": "5.550145445e-16", "D_N_width": "3.224e-127", "lambda_min": "2.915088761e-18", "lambda_max": "2.228106736e-7", "kappa_2": "7.643358121e+10"},
+      "N8": {"N": 8, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "4.792370209e-120", "det_N_width": "1.5059e-217", "D_N_lo": "3.79212831e-22", "D_N_width": "1.1814e-116", "lambda_min": "8.051359294e-29", "lambda_max": "5.631369448e-7", "kappa_2": "6.994308965e+21"},
+      "N12": {"N": 12, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "2.947546452e-218", "det_N_width": "8.8236e-297", "D_N_lo": "3.807827877e-27", "D_N_width": "3.8567e-104", "lambda_min": "3.081424024e-38", "lambda_max": "2.271449454e-6", "kappa_2": "7.371427743e+31"},
+      "N16": {"N": 16, "sylvester_all_positive": true, "ldlt_all_positive": true, "all_midpoints_contained": true, "det_N_lo": "3.121293088e-338", "det_N_width": "5.012e-398", "D_N_lo": "1.31303704e-31", "D_N_width": "1.7801e-90", "lambda_min": "9.453083988e-48", "lambda_max": "1.767137192e-5", "kappa_2": "1.86937638e+42"}
+    }
+  },
+  "W_128021_L2_generalized_spectrum": {
+    "decay_slopes_dec_per_dim": {"raw_W_lambda_min_slope": -2.4471, "L2_orthonormal_Wtilde_lambda_min_slope": -2.425, "raw_W_kappa_2_slope": 2.6047, "L2_orthonormal_Wtilde_kappa_2_slope": 2.7676},
+    "N16_L2_orthonormal_Wtilde_lambda_min": "5.132989499e-48",
+    "N16_L2_orthonormal_Wtilde_kappa_2": "2.579579614e+47"
+  },
+  "c128021_exact_W_prime_inversion_horizon": {
+    "c": 128021,
+    "L": "5.87997479597",
+    "prime_powers_count": 12103,
+    "method": "Exact prime-side Weil Gram matrix W_prime (iv_dps=260, M=190, K=320) inverted via Cholesky at dps=140 — ZERO zero-tail truncation error",
+    "horizons": {
+      "N8": {"N": 8, "chol_max_rel_err": "1.98805e-141", "gamma_grid_count": 1145, "detected_count": 404, "gamma_first": 97.25, "first_miss": 97.5, "gamma_last": 137.25, "delta_crit_100": 0.442306856343, "delta_crit_120": null, "delta_crit_140": null, "delta_crit_160": null, "delta_crit_180": null, "delta_crit_200": null, "delta_crit_220": null},
+      "N12": {"N": 12, "chol_max_rel_err": "1.98805e-141", "gamma_grid_count": 1145, "detected_count": 627, "gamma_first": 151.75, "first_miss": 152.0, "gamma_last": 195.0, "delta_crit_100": 0.304593588117, "delta_crit_120": 0.373440387442, "delta_crit_140": 0.383543550527, "delta_crit_160": null, "delta_crit_180": 0.469611806351, "delta_crit_200": null, "delta_crit_220": null},
+      "N16": {"N": 16, "chol_max_rel_err": "2.07775e-141", "gamma_grid_count": 1145, "detected_count": 867, "gamma_first": 206.75, "first_miss": 207.0, "gamma_last": 257.5, "delta_crit_100": 0.27209660848, "delta_crit_120": 0.308267211207, "delta_crit_140": 0.340870047022, "delta_crit_160": 0.380422806618, "delta_crit_180": 0.386076582721, "delta_crit_200": 0.473829688895, "delta_crit_220": 0.471064615933}
+    }
+  },
+  "adversarial_finding": "Dual-certified W_{128021, C^1-Leg}^{(16)} > 0 (12103 prime powers < 128021, L = 5.879974796, dps=260; Sylvester & LDL^T positive for N=4,8,12,16), computed intrinsic L^2-orthonormal spectral decay (-2.425 digits/dim), and measured the exact zero-truncation-free W_prime-inversion horizon at N=16 (gamma_first=206.75, gamma_last=257.5, delta_crit_100=0.27209660848, delta_crit_200=0.473829688895, delta_crit_220=0.471064615933). Caveat: finite-dimensional positivity and bounded detection horizons at c=128021 NEVER prove the Riemann Hypothesis."
+}

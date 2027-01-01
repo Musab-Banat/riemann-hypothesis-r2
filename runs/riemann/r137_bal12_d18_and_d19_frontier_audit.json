@@ -1,0 +1,174 @@
+{
+  "round": "R137",
+  "class": "D",
+  "topic": "Jacobi-aware bal12 (a=0.10, N=4.8M) sub-0.66 test on million-conductor d18=1099559 and 19th admissible prime d19=1210439 (h=1729, L(1)=4.937117, next d20=1228919) 4-tier Dual-Gate audit on [14,17]",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 22,
+    "dual_gate": {
+      "max_rel_drift": 0.05,
+      "max_kappa": 1000.0
+    },
+    "runtime_seconds": 330.9
+  },
+  "d19_arithmetic_invariants": {
+    "prime_d19": 1210439,
+    "mod_18480": 9239,
+    "class_number_h": 1729,
+    "L_1_chi_minus_d19": 4.937117,
+    "next_admissible_prime_d20": 1228919
+  },
+  "d18_bal12_jacobi_4800k_audit": {
+    "label": "d18_bal12_jacobi_4800k",
+    "prime_d": 1099559,
+    "dim": 12,
+    "alpha": 0.1,
+    "pass_raw_dual_gate_tiles": 2,
+    "pass_jacobi_dual_gate_tiles": 1,
+    "max_raw_kappa_4800k": 191.943,
+    "max_jacobi_kappa_4800k": 36.414,
+    "max_jacobi_rel_drift": 0.26571,
+    "tiles": [
+      {
+        "t0": 14.5,
+        "dim": 12,
+        "alpha": 0.1,
+        "raw_lmin_4800k": 0.040658,
+        "raw_kappa_4800k": 179.534,
+        "raw_rel_drift_2400k_to_4800k": 0.0419,
+        "pass_raw_dual_gate": true,
+        "jacobi_lmin_4800k": 0.108764,
+        "jacobi_kappa_4800k": 14.777,
+        "jacobi_rel_drift_2400k_to_4800k": 0.05994,
+        "pass_jacobi_dual_gate": false,
+        "kappa_collapse_factor": 12.15
+      },
+      {
+        "t0": 15.5,
+        "dim": 12,
+        "alpha": 0.1,
+        "raw_lmin_4800k": 0.026507,
+        "raw_kappa_4800k": 191.943,
+        "raw_rel_drift_2400k_to_4800k": 0.24727,
+        "pass_raw_dual_gate": false,
+        "jacobi_lmin_4800k": 0.044518,
+        "jacobi_kappa_4800k": 36.414,
+        "jacobi_rel_drift_2400k_to_4800k": 0.26571,
+        "pass_jacobi_dual_gate": false,
+        "kappa_collapse_factor": 5.27
+      },
+      {
+        "t0": 16.5,
+        "dim": 12,
+        "alpha": 0.1,
+        "raw_lmin_4800k": 0.041055,
+        "raw_kappa_4800k": 133.351,
+        "raw_rel_drift_2400k_to_4800k": 0.0208,
+        "pass_raw_dual_gate": true,
+        "jacobi_lmin_4800k": 0.092343,
+        "jacobi_kappa_4800k": 17.798,
+        "jacobi_rel_drift_2400k_to_4800k": 0.03469,
+        "pass_jacobi_dual_gate": true,
+        "kappa_collapse_factor": 7.49
+      }
+    ],
+    "bal12_4800k_envelope": {
+      "min_beta_crit": 0.556664,
+      "median_beta_crit": 0.611807,
+      "max_beta_crit": 0.653581,
+      "max_beta_crit_location": {
+        "t": 14.3,
+        "t0": 14.5
+      },
+      "seam_max_beta_crit": 0.619776,
+      "blind_spot_count": 0,
+      "uniform_below_0p66": true,
+      "uniform_below_0p65": false,
+      "certified": false,
+      "uniform_below_0p66_certified": false,
+      "red_team_remediation_r155": "RETROACTIVELY_DECERTIFIED: d18=1099559 failed 2/3 tiles under Jacobi Dual-Gate (t0=14.5: 5.994%, t0=15.5: 26.571% Jacobi / 24.73% raw)."
+    },
+    "runtime_seconds": 212.22,
+    "certified": false
+  },
+  "d19_4tier_audit_2400k": {
+    "label": "d19",
+    "prime_d": 1210439,
+    "bal10_pass_tiles": 3,
+    "fallback_count": 0,
+    "bal10_all_spd": true,
+    "bal10_max_kappa_2400k": 165.387,
+    "selected_all_pass_dual_gate": true,
+    "selected_max_kappa_2400k": 165.387,
+    "selected_max_rel_drift": 0.03429,
+    "tiles": [
+      {
+        "t0": 14.5,
+        "primary_bal10_a0p09": {
+          "tier": "bal10_a0p09",
+          "dim": 10,
+          "alpha": 0.09,
+          "lmin_1200k": 0.042456,
+          "lmin_2400k": 0.042212,
+          "lmax_2400k": 6.330493,
+          "spd_both": true,
+          "kappa_2400k": 149.97,
+          "rel_drift_1200k_to_2400k": 0.00579,
+          "pass_drift_5pct": true,
+          "pass_kappa_1000": true,
+          "pass_dual_gate": true
+        },
+        "fallbacks": [],
+        "selected_tier": "bal10_a0p09"
+      },
+      {
+        "t0": 15.5,
+        "primary_bal10_a0p09": {
+          "tier": "bal10_a0p09",
+          "dim": 10,
+          "alpha": 0.09,
+          "lmin_1200k": 0.04381,
+          "lmin_2400k": 0.042358,
+          "lmax_2400k": 4.592901,
+          "spd_both": true,
+          "kappa_2400k": 108.431,
+          "rel_drift_1200k_to_2400k": 0.03429,
+          "pass_drift_5pct": true,
+          "pass_kappa_1000": true,
+          "pass_dual_gate": true
+        },
+        "fallbacks": [],
+        "selected_tier": "bal10_a0p09"
+      },
+      {
+        "t0": 16.5,
+        "primary_bal10_a0p09": {
+          "tier": "bal10_a0p09",
+          "dim": 10,
+          "alpha": 0.09,
+          "lmin_1200k": 0.02892,
+          "lmin_2400k": 0.028092,
+          "lmax_2400k": 4.646002,
+          "spd_both": true,
+          "kappa_2400k": 165.387,
+          "rel_drift_1200k_to_2400k": 0.0295,
+          "pass_drift_5pct": true,
+          "pass_kappa_1000": true,
+          "pass_dual_gate": true
+        },
+        "fallbacks": [],
+        "selected_tier": "bal10_a0p09"
+      }
+    ],
+    "min_beta_crit": 0.583248,
+    "median_beta_crit": 0.63965,
+    "max_beta_crit": 0.665853,
+    "seam_max_beta_crit": 0.665853,
+    "blind_spot_count": 0,
+    "uniform_below_0p67": true,
+    "uniform_below_0p66": false,
+    "runtime_seconds": 118.31
+  },
+  "scope_boundary": "Class D finite Jacobi-aware bal12 (N<=4.8M) and 19th-prime Dual-Gate audit; maps million-conductor stability limits and does NOT prove Weil positivity or GRH/RH."
+}

@@ -1,0 +1,62 @@
+{
+  "round": "R79",
+  "topic": "Exact integer threshold audit matching lean/RiemannTwistCostControl.lean (Act 3 h_main cancellation & single anticyclotomic twist cost control)",
+  "parameters": {
+    "C_fixed": 100,
+    "C_sha": 20,
+    "c_bad": 5
+  },
+  "all_beats_uncontrolled": true,
+  "thresholds": [
+    {
+      "tower_depth_m": 16,
+      "fit_twist_total_budget": 120,
+      "uncontrolled_total_budget": 180,
+      "budget_advantage_c_bad_m_minus_C_sha": 60,
+      "fit_per_step_exact": "15/2",
+      "uncontrolled_per_step_exact": "45/4",
+      "min_int_threshold_B_forced": 8,
+      "beats_uncontrolled": true
+    },
+    {
+      "tower_depth_m": 64,
+      "fit_twist_total_budget": 120,
+      "uncontrolled_total_budget": 420,
+      "budget_advantage_c_bad_m_minus_C_sha": 300,
+      "fit_per_step_exact": "15/8",
+      "uncontrolled_per_step_exact": "105/16",
+      "min_int_threshold_B_forced": 2,
+      "beats_uncontrolled": true
+    },
+    {
+      "tower_depth_m": 256,
+      "fit_twist_total_budget": 120,
+      "uncontrolled_total_budget": 1380,
+      "budget_advantage_c_bad_m_minus_C_sha": 1260,
+      "fit_per_step_exact": "15/32",
+      "uncontrolled_per_step_exact": "345/64",
+      "min_int_threshold_B_forced": 1,
+      "beats_uncontrolled": true
+    },
+    {
+      "tower_depth_m": 1024,
+      "fit_twist_total_budget": 120,
+      "uncontrolled_total_budget": 5220,
+      "budget_advantage_c_bad_m_minus_C_sha": 5100,
+      "fit_per_step_exact": "15/128",
+      "uncontrolled_per_step_exact": "1305/256",
+      "min_int_threshold_B_forced": 1,
+      "beats_uncontrolled": true
+    },
+    {
+      "tower_depth_m": 4096,
+      "fit_twist_total_budget": 120,
+      "uncontrolled_total_budget": 20580,
+      "budget_advantage_c_bad_m_minus_C_sha": 20460,
+      "fit_per_step_exact": "15/512",
+      "uncontrolled_per_step_exact": "5145/1024",
+      "min_int_threshold_B_forced": 1,
+      "beats_uncontrolled": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "run_id": "riemann-r52-20261223",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-23T12:56:46+00:00",
+  "total_elapsed_seconds": 273.118,
+  "assembly_seconds": 254.36,
+  "W_1024021_C0_Legendre_N24_certified": {
+    "c": 1024021,
+    "basis": "C^0-Legendre: (1 - u^2) P_{2k}(u)",
+    "L": "6.919623796",
+    "prime_powers_count": 80502,
+    "iv_dps": 400,
+    "max_iv_entry_width": "6.8945e-143",
+    "certifications": {
+      "N4": {"N": 4, "sylvester_all_positive": true, "ldlt_all_positive": true, "det_N_lo": "1.263952937e-36", "D_N_lo": "1.225424056e-13", "kappa_2": "8.914374782e+10"},
+      "N8": {"N": 8, "sylvester_all_positive": true, "ldlt_all_positive": true, "det_N_lo": "1.708952079e-104", "D_N_lo": "1.58580657e-20", "kappa_2": "2.244820619e+22"},
+      "N12": {"N": 12, "sylvester_all_positive": true, "ldlt_all_positive": true, "det_N_lo": "4.148592064e-199", "D_N_lo": "1.793631324e-26", "kappa_2": "1.941701987e+33"},
+      "N16": {"N": 16, "sylvester_all_positive": true, "ldlt_all_positive": true, "det_N_lo": "7.337875814e-319", "D_N_lo": "1.426254241e-31", "kappa_2": "5.757655538e+43"},
+      "N20": {"N": 20, "sylvester_all_positive": true, "ldlt_all_positive": true, "det_N_lo": "2.415174325e-461", "D_N_lo": "5.332843297e-38", "kappa_2": "6.162388269e+55"},
+      "N24": {"N": 24, "sylvester_all_positive": true, "ldlt_all_positive": true, "det_N_lo": "5.193839904e-624", "D_N_lo": "5.371787151e-43", "kappa_2": "3.229840413e+65"}
+    }
+  },
+  "W_1024021_C0_L2_generalized_spectrum_N24": {
+    "decay_slopes_dec_per_dim": {"raw_W_lambda_min_slope": -2.6301, "L2_orthonormal_Wtilde_lambda_min_slope": -2.6117, "raw_W_kappa_2_slope": 2.7399, "L2_orthonormal_Wtilde_kappa_2_slope": 2.7661}
+  },
+  "c1024021_C0_vs_C1_horizon_N24": {
+    "c": 1024021,
+    "N": 24,
+    "gamma_max": 600.0,
+    "C0_R52": {"gamma_first": 493.25, "gamma_last": 600.0, "delta_crit_100": 0.192702084826, "delta_crit_160": 0.277089300689, "delta_crit_200": 0.311424306943, "delta_crit_220": 0.331690733742},
+    "C1_R50_ref": {"gamma_first": 382.25, "gamma_last": 498.5, "delta_crit_100": 0.183135328674, "delta_crit_160": 0.281069958333, "delta_crit_200": 0.306368235769, "delta_crit_220": 0.31796549427}
+  },
+  "W_1024021_C0_4x4_box_scale_tests": {
+    "scale_18": {"scale_exp": 18, "corners_ok": 1024, "U11_lo_positive": true, "U11_lo": "27468668019420034184051845983809950029217478817802687555387748357471787690091240425415", "rational_box_50k_ok": 50000, "negative_entries": []}
+  },
+  "c1024021_c0_lean_cert": {"file": "runs/riemann/lean/RiemannRationalBoxLiftC1024021C0.lean", "lines": 163, "scale_exp": 18},
+  "adversarial_finding": "Switching C^1 -> C^0-Legendre at c=1024021, N=24 (80502 prime powers, dps=400; Sylvester & LDL^T positive N=4..24) boosts gamma_first 382.25 -> 493.25 (+111.00!) and gamma_last 498.5 -> >=600.0 (+101.5+), improves kappa_2(N=24) by 297x (9.60e67 -> 3.23e65), lifts det_24 by 62 orders of magnitude, and yields our first-ever C^0-basis zero-duplication Lean 4.36.0 certificate (scale 10^18, 20th Lean file). Caveat: finite-dimensional positivity and bounded detection horizons at c=1024021 NEVER prove the Riemann Hypothesis."
+}

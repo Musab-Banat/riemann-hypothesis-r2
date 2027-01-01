@@ -1,0 +1,44 @@
+{
+  "run_id": "riemann-r12-20261221",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T17:07:01.503905+00:00",
+  "elapsed_seconds": 8.512,
+  "cutoff_c": 53,
+  "N": 6,
+  "dps_base": 50,
+  "dps_refined": 55,
+  "prime_powers_count": 23,
+  "L": "1.98514595678",
+  "basis_c_minus1_rect": {
+    "lambda_min": "8.3861362e-21",
+    "lambda_max": "0.51491527",
+    "trace_W": "0.51531702",
+    "kappa": "6.14008e+19",
+    "normalized_gap_lam_min_over_trace": "1.62737e-20",
+    "all_6_sylvester_minors_positive": true,
+    "sylvester_minors": [
+      "0.0826893",
+      "4.3233e-8",
+      "6.56387e-17",
+      "6.99392e-28",
+      "6.74192e-41",
+      "1.48236e-55"
+    ],
+    "analytic_x0_limit_err_00": "9.944e-19",
+    "quadrature_refinement_audit": {
+      "max_entry_diff_p4_vs_p8": "7.33195e-47",
+      "frobenius_diff": "9.25391e-47",
+      "lambda_min_diff": "5.12224e-48",
+      "weyl_stability_margin_ratio": "9.06226e+25"
+    }
+  },
+  "comparison_table_kappa": {
+    "c_minus1_rect": "6.14008e+19",
+    "c1_hann_r11": "5.4668e+17",
+    "c3_cos4_r11": "6.92818e+18",
+    "ratio_rect_over_c1": "112.316",
+    "ratio_c3_over_c1": "12.6732"
+  },
+  "rect_better_than_c1": false,
+  "adversarial_finding": "3-point boundary-regularity sweep at c=53 (N=6, 23 prime powers): C^{-1} rect kappa = 6.14008e+19, C^1 Hann kappa = 5.4668e+17, C^3 cos^4 kappa = 6.92818e+18. Removing boundary damping gives ratio kappa(rect)/kappa(C^1) = 112.316x (DOES NOT IMPROVE conditioning over C^1 Hann). Note: all 6 Sylvester minors for rect are positive? True. Analytic x->0^+ limit fix g'(0^+)=-(-1)^{j+k} verified on (0,0) to err 9.944e-19. Caveat: mp.quad is not ARB-certified and finite-N positivity never proves RH."
+}

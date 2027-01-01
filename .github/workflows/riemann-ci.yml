@@ -1,0 +1,99 @@
+name: Riemann Lean 4.36.0 CI
+
+on:
+  push:
+    branches:
+      - exp/riemann
+    paths:
+      - 'runs/riemann/**'
+      - '.github/workflows/riemann-ci.yml'
+  pull_request:
+    branches:
+      - main
+      - exp/riemann
+    paths:
+      - 'runs/riemann/**'
+      - '.github/workflows/riemann-ci.yml'
+  workflow_dispatch:
+
+jobs:
+  verify-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify MANIFEST.sha256 completeness and integrity (fail-closed)
+        id: manifest_completeness_gate
+        run: |
+          set -euo pipefail
+          cd runs/riemann
+          comm -23 <(find . -type f ! -name 'MANIFEST.sha256' | sed 's|^\./||' | sort) <(awk '{print $2}' MANIFEST.sha256 | sort) > /tmp/unlisted.txt
+          comm -23 <(awk '{print $2}' MANIFEST.sha256 | sort) <(find . -type f ! -name 'MANIFEST.sha256' | sed 's|^\./||' | sort) > /tmp/missing.txt
+          if [ -s /tmp/unlisted.txt ] || [ -s /tmp/missing.txt ]; then
+            echo "ERROR: MANIFEST.sha256 completeness mismatch (fail-closed gate)!"
+            echo "Unlisted files in runs/riemann/:"
+            cat /tmp/unlisted.txt
+            echo "Missing files listed in MANIFEST.sha256:"
+            cat /tmp/missing.txt
+            exit 1
+          fi
+          # manifest_strict_sha256_gate: enforce strict 64-hex format (fail-closed)
+          grep -Ev '^[0-9a-f]{64}  [^ ]+$' MANIFEST.sha256 && { echo "ERROR: malformed hash line in MANIFEST.sha256"; exit 1; } || true
+          sha256sum --strict -c MANIFEST.sha256
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Compile all Lean files and enforce strict axiom whitelist
+        run: |
+          set -euo pipefail
+          lean --version
+          mkdir -p /tmp/riemann_olean
+          export LEAN_PATH="/tmp/riemann_olean"
+          lean -o /tmp/riemann_olean/RiemannSylvester4x4.olean runs/riemann/lean/RiemannSylvester4x4.lean
+          lean -o /tmp/riemann_olean/RiemannIntervalMulBounds.olean runs/riemann/lean/RiemannIntervalMulBounds.lean
+          lean -o /tmp/riemann_olean/RiemannWeilC8009Cert4x4.olean runs/riemann/lean/RiemannWeilC8009Cert4x4.lean
+          lean -o /tmp/riemann_olean/RiemannRationalBoxLift.olean runs/riemann/lean/RiemannRationalBoxLift.lean
+          python3 - << 'PYEOF'
+          import glob, os, re, subprocess, sys
+
+          ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+          BANNED_RE = re.compile(r"(sorryAx|ofReduceBool|trustCompiler|native_decide|bv_decide|_native\.)")
+          AXIOM_LINE_RE = re.compile(r"depends on axioms:\s*\[([^\]]*)\]")
+
+          lean_files = sorted(glob.glob("runs/riemann/lean/*.lean"))
+          assert len(lean_files) > 0, "No .lean files found!"
+
+          for f in lean_files:
+              print(f"=== Compiling {f} ===", flush=True)
+              proc = subprocess.run(["lean", f], capture_output=True, text=True)
+              combined = (proc.stdout or "") + (proc.stderr or "")
+              print(combined, flush=True)
+              if proc.returncode != 0:
+                  print(f"ERROR: lean failed on {f} (exit {proc.returncode})", file=sys.stderr)
+                  sys.exit(proc.returncode)
+              if BANNED_RE.search(combined):
+                  print(f"ERROR: Forbidden axiom/construct detected in {f}!", file=sys.stderr)
+                  sys.exit(1)
+              axiom_checks = 0
+              for line in combined.splitlines():
+                  if "does not depend on any axioms" in line:
+                      axiom_checks += 1
+                  m = AXIOM_LINE_RE.search(line)
+                  if m:
+                      axiom_checks += 1
+                      found = [a.strip() for a in m.group(1).split(",") if a.strip()]
+                      bad = [a for a in found if a not in ALLOWED]
+                      if bad:
+                          print(f"ERROR: Non-whitelisted axioms {bad} in {f}: {line}", file=sys.stderr)
+                          sys.exit(1)
+              if axiom_checks == 0:
+                  print(f"ERROR: No #print axioms output verified in {f}!", file=sys.stderr)
+                  sys.exit(1)
+
+          print(f"SUCCESS: All {len(lean_files)} Lean files compiled cleanly with strict axiom whitelist.")
+          PYEOF

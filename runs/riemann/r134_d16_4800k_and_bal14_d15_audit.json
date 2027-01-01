@@ -1,0 +1,188 @@
+{
+  "round": "R134",
+  "class": "D",
+  "topic": "Million-conductor cutoff resolution on d16=1062599 (bal10 a=0.09 at N=4.8M) and dim=14 frontier probe (bal14 a=0.11 at N=4.8M) on d15=840839, plus d17=1081079 invariants",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 22,
+    "dual_gate": {
+      "max_rel_drift": 0.05,
+      "max_kappa": 1000.0
+    },
+    "runtime_seconds": 455.37
+  },
+  "d17_arithmetic_invariants": {
+    "prime_d17": 1081079,
+    "mod_18480": 9239,
+    "class_number_h": 1691,
+    "L_1_chi_minus_d17": 5.10934,
+    "next_admissible_prime_d18": 1099559
+  },
+  "d16_bal10_4800k_resolution": {
+    "label": "d16_bal10_4800k",
+    "prime_d": 1062599,
+    "cutoffs": [
+      1200000,
+      2400000,
+      4800000
+    ],
+    "bal10_pass_tiles_4800k": 0,
+    "bal10_all_spd_4800k": true,
+    "max_kappa_4800k": 388.836,
+    "max_rel_drift_2400k_to_4800k": 0.30394,
+    "tiles": [
+      {
+        "t0": 14.5,
+        "tier": "bal10_a0p09",
+        "dim": 10,
+        "alpha": 0.09,
+        "lmin_1200k": 0.01445,
+        "lmin_2400k": 0.018865,
+        "lmin_4800k": 0.016803,
+        "lmax_4800k": 6.115906,
+        "spd_all_three": true,
+        "kappa_2400k": 324.193,
+        "kappa_4800k": 363.976,
+        "rel_drift_1200k_to_2400k": 0.23405,
+        "rel_drift_2400k_to_4800k": 0.12271,
+        "drift_collapse_factor": 1.91,
+        "pass_dual_gate_4800k": false
+      },
+      {
+        "t0": 15.5,
+        "tier": "bal10_a0p09",
+        "dim": 10,
+        "alpha": 0.09,
+        "lmin_1200k": 0.011714,
+        "lmin_2400k": 0.014832,
+        "lmin_4800k": 0.01306,
+        "lmax_4800k": 5.07818,
+        "spd_all_three": true,
+        "kappa_2400k": 342.383,
+        "kappa_4800k": 388.836,
+        "rel_drift_1200k_to_2400k": 0.21019,
+        "rel_drift_2400k_to_4800k": 0.13567,
+        "drift_collapse_factor": 1.55,
+        "pass_dual_gate_4800k": false
+      },
+      {
+        "t0": 16.5,
+        "tier": "bal10_a0p09",
+        "dim": 10,
+        "alpha": 0.09,
+        "lmin_1200k": 0.004291,
+        "lmin_2400k": 0.007648,
+        "lmin_4800k": 0.010987,
+        "lmax_4800k": 4.158972,
+        "spd_all_three": true,
+        "kappa_2400k": 543.826,
+        "kappa_4800k": 378.539,
+        "rel_drift_1200k_to_2400k": 0.43891,
+        "rel_drift_2400k_to_4800k": 0.30394,
+        "drift_collapse_factor": 1.44,
+        "pass_dual_gate_4800k": false
+      }
+    ],
+    "pure_bal10_4800k_envelope": {
+      "min_beta_crit": 0.546939,
+      "median_beta_crit": 0.608982,
+      "max_beta_crit": 0.666391,
+      "max_beta_crit_location": {
+        "t": 16.8,
+        "t0": 16.5
+      },
+      "seam_max_beta_crit": 0.642842,
+      "blind_spot_count": 0,
+      "uniform_below_0p67": true,
+      "uniform_below_0p66": false
+    },
+    "runtime_seconds": 125.77
+  },
+  "d15_bal14_4800k_probe": {
+    "label": "d15_bal14_a0p11_4800k",
+    "prime_d": 840839,
+    "dim": 14,
+    "alpha": 0.11,
+    "x_peak": 10.871,
+    "cutoffs": [
+      2400000,
+      4800000
+    ],
+    "bal14_pass_tiles_4800k": 3,
+    "bal14_all_spd_4800k": true,
+    "max_kappa_4800k": 920.419,
+    "max_rel_drift_2400k_to_4800k": 0.03195,
+    "tiles": [
+      {
+        "t0": 14.5,
+        "tier": "bal14_a0p11",
+        "dim": 14,
+        "alpha": 0.11,
+        "lmin_2400k": 0.098622,
+        "lmin_4800k": 0.099022,
+        "lmax_4800k": 91.141803,
+        "spd_both": true,
+        "kappa_2400k": 935.76,
+        "kappa_4800k": 920.419,
+        "rel_drift_2400k_to_4800k": 0.00404,
+        "pass_drift_5pct": true,
+        "pass_kappa_1000": true,
+        "pass_dual_gate_4800k": true
+      },
+      {
+        "t0": 15.5,
+        "tier": "bal14_a0p11",
+        "dim": 14,
+        "alpha": 0.11,
+        "lmin_2400k": 0.208764,
+        "lmin_4800k": 0.204863,
+        "lmax_4800k": 90.868883,
+        "spd_both": true,
+        "kappa_2400k": 430.67,
+        "kappa_4800k": 443.559,
+        "rel_drift_2400k_to_4800k": 0.01904,
+        "pass_drift_5pct": true,
+        "pass_kappa_1000": true,
+        "pass_dual_gate_4800k": true
+      },
+      {
+        "t0": 16.5,
+        "tier": "bal14_a0p11",
+        "dim": 14,
+        "alpha": 0.11,
+        "lmin_2400k": 0.204308,
+        "lmin_4800k": 0.197983,
+        "lmax_4800k": 102.904268,
+        "spd_both": true,
+        "kappa_2400k": 503.217,
+        "kappa_4800k": 519.763,
+        "rel_drift_2400k_to_4800k": 0.03195,
+        "pass_drift_5pct": true,
+        "pass_kappa_1000": true,
+        "pass_dual_gate_4800k": true
+      }
+    ],
+    "bal14_4800k_envelope": {
+      "min_beta_crit": 0.562962,
+      "median_beta_crit": 0.62798,
+      "max_beta_crit": 0.66005,
+      "max_beta_crit_location": {
+        "t": 14.6,
+        "t0": 14.5
+      },
+      "seam_max_beta_crit": 0.654604,
+      "blind_spot_count": 0,
+      "uniform_below_0p66": false,
+      "uniform_below_0p65": false
+    },
+    "runtime_seconds": 329.21,
+    "certified": false,
+    "invalidated_by_r135_jacobi": true,
+    "red_team_remediation_r155": {
+      "status": "INVALIDATED_BY_R135_JACOBI_PRECONDITIONING",
+      "reason": "Raw 3/3 pass masked high-mode non-convergence behind lambda_max inflation; R135 Jacobi preconditioning G_J = D^{-1/2} G D^{-1/2} revealed jacobi_rel_drift_2400k_to_4800k = 7.55% (t0=15.5) and 7.63% (t0=16.5), failing 2/3 tiles under the 5% Dual-Gate."
+    }
+  },
+  "scope_boundary": "Class D finite cutoff-convergence (N<=4.8M) and dim=14 frontier probe; verifies numerical stability limits and does NOT prove Weil positivity or GRH/RH."
+}

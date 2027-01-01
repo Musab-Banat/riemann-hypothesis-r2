@@ -1,0 +1,72 @@
+{
+  "round": "R91",
+  "class": "D",
+  "topic": "Frequency-shifted cosine-Gaussian Weil wavepacket W_{chi_-9239}(g_{t0=6.0}) across alpha in {0.1, 0.25, 0.5, 1.0} & adversarial off-line quartet detection test at gamma0=6.0",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 25,
+    "prime_power_cutoff_N": 20000
+  },
+  "calibration_d4_t0_6p02095": {
+    "W_explicit": "1.00013420929",
+    "Z_first_3_zeros": "1.00013420929",
+    "rel_err": "2.57943e-18",
+    "calibration_passed": true
+  },
+  "prime_d": 9239,
+  "center_frequency_t0": 6.0,
+  "all_W_strictly_positive": true,
+  "tests": [
+    {
+      "alpha": 0.1,
+      "W_explicit_t0_6": 1.963264406333903,
+      "conductor_term": 1.4248834189884558,
+      "prime_power_term": 0.34308582565155005,
+      "archimedean_term": 0.19529516169389702,
+      "strictly_positive": true,
+      "centered_quartet_delta0p45_dW": 3.3181160948418333,
+      "worst_offset_dx_at_delta0p45": 0.9,
+      "min_perturbed_W_at_delta0p45": 1.7711060488765729,
+      "single_wavepacket_detects_negative_at_beta0p95": false
+    },
+    {
+      "alpha": 0.25,
+      "W_explicit_t0_6": 2.670248793023441,
+      "conductor_term": 2.252938502105768,
+      "prime_power_term": 0.1097422980910985,
+      "archimedean_term": 0.30756799282657477,
+      "strictly_positive": true,
+      "centered_quartet_delta0p45_dW": 2.4489201702438295,
+      "worst_offset_dx_at_delta0p45": 2.0,
+      "min_perturbed_W_at_delta0p45": 2.660057975347791,
+      "single_wavepacket_detects_negative_at_beta0p95": false
+    },
+    {
+      "alpha": 0.5,
+      "W_explicit_t0_6": 3.655399014804089,
+      "conductor_term": 3.1861362333952914,
+      "prime_power_term": 0.03728608674289953,
+      "archimedean_term": 0.43197669466589816,
+      "strictly_positive": true,
+      "centered_quartet_delta0p45_dW": 2.2131064909957803,
+      "worst_offset_dx_at_delta0p45": 3.75,
+      "min_perturbed_W_at_delta0p45": 3.655171260033019,
+      "single_wavepacket_detects_negative_at_beta0p95": false
+    },
+    {
+      "alpha": 1.0,
+      "W_explicit_t0_6": 5.15250160689362,
+      "conductor_term": 4.5064330736098634,
+      "prime_power_term": 0.044366963837905074,
+      "archimedean_term": 0.6017015694458514,
+      "strictly_positive": true,
+      "centered_quartet_delta0p45_dW": 2.1038567063955464,
+      "worst_offset_dx_at_delta0p45": 4.0,
+      "min_perturbed_W_at_delta0p45": 5.176454401832465,
+      "single_wavepacket_detects_negative_at_beta0p95": false
+    }
+  ],
+  "structural_finding": "At t0=6.0, a centered off-line quartet (dx=0) contributes POSITIVELY (+4*exp(+delta^2/(4*alpha))), while phase-offset quartets (dx>0) can turn W negative ONLY when alpha is small enough (narrow frequency localization) that the negative lobe overcomes the local positive zero-density background W_{chi_-9239}(g_{6.0}).",
+  "scope_boundary": "Class D finite numerical audit of shifted Weil wavepackets at t0=6.0 for chi_-9239; confirms W > 0 on all 4 widths and quantifies localization tradeoffs for off-line detection, but does NOT prove Weil positivity or GRH."
+}

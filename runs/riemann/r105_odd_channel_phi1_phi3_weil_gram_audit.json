@@ -1,0 +1,128 @@
+{
+  "round": "R105",
+  "class": "D",
+  "topic": "Pure Odd-Channel 2x2 Shifted Hermite-Gaussian Weil Gram matrix (phi_1, phi_3) at (t0=3.2, alpha=0.10125 <=> sigma=0.45, N=100,000) across the 5-prime quintet testing the R104 parity prediction",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 25,
+    "prime_power_cutoff_N": 100000,
+    "t0": 3.2,
+    "sigma": 0.45,
+    "alpha": 0.10125,
+    "runtime_seconds": 5.97
+  },
+  "calibration_chi_neg4_odd2x2": {
+    "t0_cal": 6.02095,
+    "alpha_cal": 0.10125,
+    "explicit_minus_spectral_abs_err": {
+      "11": "5.117e-06",
+      "13": "2.695e-05",
+      "33": "1.210e-04"
+    },
+    "max_abs_err": "1.210e-04"
+  },
+  "quintet_odd_channel_weil_gram_2x2": [
+    {
+      "prime_d": 9239,
+      "G11": 0.672599,
+      "G13": 0.022928,
+      "G33": 0.205148,
+      "eigenvalues_odd2x2": [
+        0.204026,
+        0.673721
+      ],
+      "strictly_positive_definite": true,
+      "condition_number_odd2x2": 3.3021,
+      "min_eig_at_beta_0p95": -1.771619,
+      "min_eig_at_beta_1p00": -2.782333,
+      "critical_beta_odd2x2_phi1_phi3": 0.737133,
+      "critical_beta_r103_phi0_phi1": 0.850926,
+      "critical_beta_r104_phi0_phi1_phi2": 0.837167,
+      "gain_over_r103": 0.113793,
+      "breaks_below_0p80": true
+    },
+    {
+      "prime_d": 46199,
+      "G11": 0.755287,
+      "G13": 0.073584,
+      "G33": 0.172905,
+      "eigenvalues_odd2x2": [
+        0.163751,
+        0.76444
+      ],
+      "strictly_positive_definite": true,
+      "condition_number_odd2x2": 4.6683,
+      "min_eig_at_beta_0p95": -1.798685,
+      "min_eig_at_beta_1p00": -2.808357,
+      "critical_beta_odd2x2_phi1_phi3": 0.716813,
+      "critical_beta_r103_phi0_phi1": 0.866222,
+      "critical_beta_r104_phi0_phi1_phi2": 0.86597,
+      "gain_over_r103": 0.149409,
+      "breaks_below_0p80": true
+    },
+    {
+      "prime_d": 64679,
+      "G11": 0.882324,
+      "G13": -0.020159,
+      "G33": 0.226102,
+      "eigenvalues_odd2x2": [
+        0.225483,
+        0.882943
+      ],
+      "strictly_positive_definite": true,
+      "condition_number_odd2x2": 3.9158,
+      "min_eig_at_beta_0p95": -1.617743,
+      "min_eig_at_beta_1p00": -2.626045,
+      "critical_beta_odd2x2_phi1_phi3": 0.763632,
+      "critical_beta_r103_phi0_phi1": 0.889364,
+      "critical_beta_r104_phi0_phi1_phi2": 0.88933,
+      "gain_over_r103": 0.125732,
+      "breaks_below_0p80": true
+    },
+    {
+      "prime_d": 138599,
+      "G11": 0.971068,
+      "G13": 0.017056,
+      "G33": 0.166221,
+      "eigenvalues_odd2x2": [
+        0.16586,
+        0.971429
+      ],
+      "strictly_positive_definite": true,
+      "condition_number_odd2x2": 5.8569,
+      "min_eig_at_beta_0p95": -1.649473,
+      "min_eig_at_beta_1p00": -2.654308,
+      "critical_beta_odd2x2_phi1_phi3": 0.738167,
+      "critical_beta_r103_phi0_phi1": 0.903137,
+      "critical_beta_r104_phi0_phi1_phi2": 0.902903,
+      "gain_over_r103": 0.16497,
+      "breaks_below_0p80": true
+    },
+    {
+      "prime_d": 230999,
+      "G11": 1.014206,
+      "G13": 0.151659,
+      "G33": 0.166812,
+      "eigenvalues_odd2x2": [
+        0.140487,
+        1.04053
+      ],
+      "strictly_positive_definite": true,
+      "condition_number_odd2x2": 7.4066,
+      "min_eig_at_beta_0p95": -1.763881,
+      "min_eig_at_beta_1p00": -2.768496,
+      "critical_beta_odd2x2_phi1_phi3": 0.704148,
+      "critical_beta_r103_phi0_phi1": 0.909272,
+      "critical_beta_r104_phi0_phi1_phi2": 0.909245,
+      "gain_over_r103": 0.205124,
+      "breaks_below_0p80": true
+    }
+  ],
+  "scope_boundary": "Class D finite 2x2 odd-channel shifted Weil Gram audit across the 5-prime quintet (N<=100,000); tests the R104 parity mechanism numerically and does NOT prove Weil positivity or GRH/RH.",
+  "adversarial_findings": [
+    "All 3 symmetric entries (11, 13, 33) of the pure odd-channel 2x2 shifted Hermite-Gaussian Weil Gram matrix calibrate against chi_-4 spectral sums to <= 1.210e-04.",
+    "Direct confirmation of the R104 parity prediction: replacing the even mode phi_0 with the odd 3rd-order Hermite mode phi_3 = (u^3 - 6*alpha*u)*e_- - (v^3 - 6*alpha*v)*e_+ breaks beta_crit < 0.80 across ALL 5 quintet primes (0.704148 to 0.763632) at fixed alpha=0.10125 and N=100,000, achieving a massive 0.1138 to 0.2051 improvement over R103 (phi_0, phi_1) and R104 (phi_0, phi_1, phi_2) while staying well-conditioned (kappa = 3.30 to 7.41).",
+    "Adversarial caveat: at fixed N=100,000, higher polynomial moments (M_6 in G33) amplify the high-frequency prime-sum truncation tail slightly (calibration error 1.21e-4 on G33 vs 5.12e-6 on G11), so extending to phi_5 requires checking N-convergence before claiming further beta_crit drops."
+  ]
+}

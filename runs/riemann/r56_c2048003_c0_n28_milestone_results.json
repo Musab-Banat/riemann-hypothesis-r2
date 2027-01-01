@@ -1,0 +1,55 @@
+{
+  "run_id": "riemann-r56-20261223",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-23T19:48:56.116303+00:00",
+  "total_elapsed_seconds": 477.49,
+  "parameters": {
+    "c": 2048003,
+    "L": "7.26618786499",
+    "prime_powers_count": 152557,
+    "N_max": 28,
+    "iv_dps": 440
+  },
+  "C0_Legendre_c2048003_N24_N28": {
+    "max_iv_entry_width": "5.77926e-163",
+    "certifications": {
+      "N24": {
+        "N": 24,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "det_N_lo": "6.817104763e-637",
+        "D_N_lo": "1.882542082e-44",
+        "lambda_min": "1.983867353e-70",
+        "lambda_max": "0.004566996057",
+        "kappa_2": "2.302067247e+67",
+        "rel_margin_lmin_over_frob": "4.321260288e-68"
+      },
+      "N28": {
+        "N": 28,
+        "sylvester_all_positive": true,
+        "ldlt_all_positive": true,
+        "det_N_lo": "5.698099883e-825",
+        "D_N_lo": "1.660394522e-50",
+        "lambda_min": "7.318580392e-81",
+        "lambda_max": "0.01145721931",
+        "kappa_2": "1.5654975e+78",
+        "rel_margin_lmin_over_frob": "6.334709984e-79"
+      }
+    },
+    "horizon_N28": {
+      "N": 28,
+      "gamma_max": 850.0,
+      "gamma_first": 645.25,
+      "first_miss": 645.5,
+      "gamma_last": 823.0,
+      "delta_crit_100": 0.1872218605085436,
+      "delta_crit_140": 0.20987549316487275,
+      "delta_crit_200": 0.28041326021775603,
+      "delta_crit_300": 0.3401128585173865,
+      "delta_crit_400": 0.376072110752375,
+      "delta_crit_500": 0.41258349852205356,
+      "delta_crit_600": 0.4580861379190537
+    }
+  },
+  "adversarial_finding": "Two-million octave c=2048003 (152,557 prime powers, dps=440) dual-certified at N=28 for C^0-Legendre in 477.49s: Sylvester 28/28 & LDL^T 28/28 positive, gamma_first=645.25, gamma_last=823.0, delta_crit_100=0.187222. Caveat: finite-dimensional positivity at c=2048003, N=28 NEVER proves the Riemann Hypothesis."
+}

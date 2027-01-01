@@ -1,0 +1,324 @@
+{
+  "round": "R98",
+  "class": "D",
+  "topic": "Central-value scaling L(1/2, chi_-d) across all 5 first admissible primes d == 9239 (mod 18480) and exact Gaussian-window leakage threshold sigma_crit (< 1% and < 0.01%) for d1 = 9239 and d2 = 46199",
+  "environment": {
+    "python_version": "3.11.2",
+    "mpmath_version": "1.3.0",
+    "central_value_dps": 20,
+    "window_quadrature_dps": 18,
+    "total_runtime_seconds": 260.75
+  },
+  "admissible_primes_central_scaling": [
+    {
+      "prime_d": 9239,
+      "fundamental_discriminant": -9239,
+      "exact_class_number_h_neg_d": 139,
+      "L_1_chi_from_r81": 4.543098881140428,
+      "theta_series_N_cut": 378,
+      "truncation_rel_err": 6.992017160491374e-17,
+      "first_inert_prime": 19,
+      "small_prime_splitting_chi": {
+        "2": 1,
+        "3": 1,
+        "5": 1,
+        "7": 1,
+        "11": 1,
+        "13": 1,
+        "17": 1,
+        "19": -1,
+        "23": -1,
+        "29": -1
+      },
+      "L_half_exact": "16.99023748261055",
+      "L_half_4th_power": "83329.3122068993",
+      "ratio_L_half_over_L1": 3.73979,
+      "ratio_L_half_over_log_d": 1.860682,
+      "effective_lindelof_exponent_logL_over_logd": 0.310216,
+      "elapsed_sec": 0.13
+    },
+    {
+      "prime_d": 46199,
+      "fundamental_discriminant": -46199,
+      "exact_class_number_h_neg_d": 337,
+      "L_1_chi_from_r81": 4.925649284223646,
+      "theta_series_N_cut": 833,
+      "truncation_rel_err": 6.872126689552062e-21,
+      "first_inert_prime": 17,
+      "small_prime_splitting_chi": {
+        "2": 1,
+        "3": 1,
+        "5": 1,
+        "7": 1,
+        "11": 1,
+        "13": 1,
+        "17": -1,
+        "19": 1,
+        "23": 1,
+        "29": -1
+      },
+      "L_half_exact": "23.66521067198576",
+      "L_half_4th_power": "313647.26146792",
+      "ratio_L_half_over_L1": 4.804486,
+      "ratio_L_half_over_log_d": 2.203318,
+      "effective_lindelof_exponent_logL_over_logd": 0.294581,
+      "elapsed_sec": 0.26
+    },
+    {
+      "prime_d": 64679,
+      "fundamental_discriminant": -64679,
+      "exact_class_number_h_neg_d": 405,
+      "L_1_chi_from_r81": 5.002916420725136,
+      "theta_series_N_cut": 984,
+      "truncation_rel_err": 2.784578487578919e-20,
+      "first_inert_prime": 17,
+      "small_prime_splitting_chi": {
+        "2": 1,
+        "3": 1,
+        "5": 1,
+        "7": 1,
+        "11": 1,
+        "13": 1,
+        "17": -1,
+        "19": 1,
+        "23": -1,
+        "29": 1
+      },
+      "L_half_exact": "25.3083694806647",
+      "L_half_4th_power": "410257.627935196",
+      "ratio_L_half_over_L1": 5.058723,
+      "ratio_L_half_over_log_d": 2.284728,
+      "effective_lindelof_exponent_logL_over_logd": 0.291693,
+      "elapsed_sec": 0.29
+    },
+    {
+      "prime_d": 138599,
+      "fundamental_discriminant": -138599,
+      "exact_class_number_h_neg_d": 567,
+      "L_1_chi_from_r81": 4.784679843106733,
+      "theta_series_N_cut": 1435,
+      "truncation_rel_err": 0.0,
+      "first_inert_prime": 13,
+      "small_prime_splitting_chi": {
+        "2": 1,
+        "3": 1,
+        "5": 1,
+        "7": 1,
+        "11": 1,
+        "13": -1,
+        "17": 1,
+        "19": 1,
+        "23": -1,
+        "29": -1
+      },
+      "L_half_exact": "25.82584463126836",
+      "L_half_4th_power": "444854.651388178",
+      "ratio_L_half_over_L1": 5.397612,
+      "ratio_L_half_over_log_d": 2.181358,
+      "effective_lindelof_exponent_logL_over_logd": 0.274625,
+      "elapsed_sec": 0.42
+    },
+    {
+      "prime_d": 230999,
+      "fundamental_discriminant": -230999,
+      "exact_class_number_h_neg_d": 651,
+      "L_1_chi_from_r81": 4.255257162046699,
+      "theta_series_N_cut": 1850,
+      "truncation_rel_err": 0.0,
+      "first_inert_prime": 13,
+      "small_prime_splitting_chi": {
+        "2": 1,
+        "3": 1,
+        "5": 1,
+        "7": 1,
+        "11": 1,
+        "13": -1,
+        "17": -1,
+        "19": -1,
+        "23": 1,
+        "29": -1
+      },
+      "L_half_exact": "22.10108503297693",
+      "L_half_4th_power": "238591.178330667",
+      "ratio_L_half_over_L1": 5.193831,
+      "ratio_L_half_over_log_d": 1.789537,
+      "effective_lindelof_exponent_logL_over_logd": 0.250655,
+      "elapsed_sec": 0.55
+    }
+  ],
+  "window_threshold_scan_d1_9239": [
+    {
+      "t0": 2.5,
+      "sigma": 0.38,
+      "W_at_0": 3.9931352197729807e-10,
+      "smoothed_M4_full": 2.814798,
+      "smoothed_M4_off_central": 2.805521,
+      "central_lobe_leakage_pct": 0.329581,
+      "coarse_vs_fine_rel_diff": 4.7367258971044285e-11,
+      "below_1pct": true,
+      "below_1e4_0p01pct": false
+    },
+    {
+      "t0": 2.5,
+      "sigma": 0.35,
+      "W_at_0": 8.337947094201173e-12,
+      "smoothed_M4_full": 2.979081,
+      "smoothed_M4_off_central": 2.977834,
+      "central_lobe_leakage_pct": 0.0418785,
+      "coarse_vs_fine_rel_diff": 2.236561883285812e-10,
+      "below_1pct": true,
+      "below_1e4_0p01pct": false
+    },
+    {
+      "t0": 2.5,
+      "sigma": 0.32,
+      "W_at_0": 5.5767890791115274e-14,
+      "smoothed_M4_full": 3.182926,
+      "smoothed_M4_off_central": 3.18282,
+      "central_lobe_leakage_pct": 0.00334027,
+      "coarse_vs_fine_rel_diff": 6.396855339083208e-10,
+      "below_1pct": true,
+      "below_1e4_0p01pct": true
+    },
+    {
+      "t0": 2.5,
+      "sigma": 0.3,
+      "W_at_0": 8.32396967698116e-16,
+      "smoothed_M4_full": 3.341842,
+      "smoothed_M4_off_central": 3.341828,
+      "central_lobe_leakage_pct": 0.000441759,
+      "coarse_vs_fine_rel_diff": 1.1624333116104883e-09,
+      "below_1pct": true,
+      "below_1e4_0p01pct": true
+    },
+    {
+      "t0": 2.5,
+      "sigma": 0.28,
+      "W_at_0": 4.888266767300894e-18,
+      "smoothed_M4_full": 3.52206,
+      "smoothed_M4_off_central": 3.522058,
+      "central_lobe_leakage_pct": 4.11843e-05,
+      "coarse_vs_fine_rel_diff": 2.0041501578386588e-09,
+      "below_1pct": true,
+      "below_1e4_0p01pct": true
+    },
+    {
+      "t0": 2.5,
+      "sigma": 0.25,
+      "W_at_0": 1.9287498479639178e-22,
+      "smoothed_M4_full": 3.838955,
+      "smoothed_M4_off_central": 3.838955,
+      "central_lobe_leakage_pct": 4.85949e-07,
+      "coarse_vs_fine_rel_diff": 4.213446498486802e-09,
+      "below_1pct": true,
+      "below_1e4_0p01pct": true
+    },
+    {
+      "t0": 3.2,
+      "sigma": 0.45,
+      "W_at_0": 1.045489718356819e-11,
+      "smoothed_M4_full": 1.781447,
+      "smoothed_M4_off_central": 1.781323,
+      "central_lobe_leakage_pct": 0.00700313,
+      "coarse_vs_fine_rel_diff": 3.107247896604781e-10,
+      "below_1pct": true,
+      "below_1e4_0p01pct": true
+    }
+  ],
+  "window_threshold_scan_d2_46199": [
+    {
+      "t0": 2.5,
+      "sigma": 0.38,
+      "W_at_0": 3.9931352197729807e-10,
+      "smoothed_M4_full": 2.624846,
+      "smoothed_M4_off_central": 2.615529,
+      "central_lobe_leakage_pct": 0.354962,
+      "coarse_vs_fine_rel_diff": 1.1726547902309728e-08,
+      "below_1pct": true,
+      "below_1e4_0p01pct": false
+    },
+    {
+      "t0": 2.5,
+      "sigma": 0.35,
+      "W_at_0": 8.337947094201173e-12,
+      "smoothed_M4_full": 2.713687,
+      "smoothed_M4_off_central": 2.712733,
+      "central_lobe_leakage_pct": 0.0351347,
+      "coarse_vs_fine_rel_diff": 1.3286871104363476e-08,
+      "below_1pct": true,
+      "below_1e4_0p01pct": false
+    },
+    {
+      "t0": 2.5,
+      "sigma": 0.32,
+      "W_at_0": 5.5767890791115274e-14,
+      "smoothed_M4_full": 2.805692,
+      "smoothed_M4_off_central": 2.805635,
+      "central_lobe_leakage_pct": 0.00203792,
+      "coarse_vs_fine_rel_diff": 1.4577863887061178e-08,
+      "below_1pct": true,
+      "below_1e4_0p01pct": true
+    },
+    {
+      "t0": 2.5,
+      "sigma": 0.3,
+      "W_at_0": 8.32396967698116e-16,
+      "smoothed_M4_full": 2.861608,
+      "smoothed_M4_off_central": 2.861602,
+      "central_lobe_leakage_pct": 0.000207358,
+      "coarse_vs_fine_rel_diff": 1.5146627794202755e-08,
+      "below_1pct": true,
+      "below_1e4_0p01pct": true
+    },
+    {
+      "t0": 2.5,
+      "sigma": 0.28,
+      "W_at_0": 4.888266767300894e-18,
+      "smoothed_M4_full": 2.909019,
+      "smoothed_M4_off_central": 2.909019,
+      "central_lobe_leakage_pct": 1.41202e-05,
+      "coarse_vs_fine_rel_diff": 1.5274256036247194e-08,
+      "below_1pct": true,
+      "below_1e4_0p01pct": true
+    },
+    {
+      "t0": 2.5,
+      "sigma": 0.25,
+      "W_at_0": 1.9287498479639178e-22,
+      "smoothed_M4_full": 2.953705,
+      "smoothed_M4_off_central": 2.953705,
+      "central_lobe_leakage_pct": 9.11662e-08,
+      "coarse_vs_fine_rel_diff": 1.3864974368201682e-08,
+      "below_1pct": true,
+      "below_1e4_0p01pct": true
+    },
+    {
+      "t0": 3.2,
+      "sigma": 0.45,
+      "W_at_0": 1.045489718356819e-11,
+      "smoothed_M4_full": 2.018994,
+      "smoothed_M4_off_central": 2.018864,
+      "central_lobe_leakage_pct": 0.00645335,
+      "coarse_vs_fine_rel_diff": 1.1741751510938855e-08,
+      "below_1pct": true,
+      "below_1e4_0p01pct": true
+    }
+  ],
+  "threshold_summary": {
+    "d1_9239_t0_2p5_sigma_below_1pct": 0.38,
+    "d1_9239_t0_2p5_sigma_below_0p01pct": 0.32,
+    "d2_46199_t0_2p5_sigma_below_1pct": 0.38,
+    "d2_46199_t0_2p5_sigma_below_0p01pct": 0.32,
+    "non_monotonic_L_half_observed": true,
+    "effective_lindelof_exponent_range": [
+      0.250655,
+      0.310216
+    ]
+  },
+  "adversarial_findings": [
+    "Across the first 5 admissible primes d in {9239, 46199, 64679, 138599, 230999}, L(1/2, chi_-d) is non-monotonic in d (values: [16.9902, 23.6652, 25.3084, 25.8258, 22.1011]), governed by secondary prime-splitting fluctuations beyond p <= 11 (e.g. p=13, 17, 19, 23), while its effective exponent log(L(1/2))/log(d) decreases cleanly from 0.3102 down to 0.2507 (consistent with sub-polynomial / Lindelof-scale growth despite the forced small-prime splitting).",
+    "At t0 = 2.5, suppressing central-lobe leakage below 1% requires sigma <= 0.38 (d1=9239) and sigma <= 0.38 (d2=46199); suppressing leakage below 1e-4 (0.01%) requires sigma <= 0.32 (d1) and sigma <= 0.32 (d2).",
+    "Shifting the window center to t0 = 3.2 with wider bandwidth sigma = 0.45 yields central-lobe leakage 0.007003% (d1=9239) and 0.006453% (d2=46199), demonstrating that shifting t0 upward is more efficient than shrinking sigma alone."
+  ],
+  "scope_boundary": "Class D finite high-precision numerical audit for the first 5 admissible primes d == 9239 (mod 18480); quantifies central-value scaling and exact Gaussian-window leakage thresholds, and does NOT prove Lindelof, GRH, or RH."
+}

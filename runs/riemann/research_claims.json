@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.0",
+  "repository": "Musab-Banat/riemann-hypothesis-r2",
+  "branch": "exp/riemann",
+  "updated_round": "R155",
+  "updated_utc": "2026-12-27T21:15:00Z",
+  "proof_gate_statement": "لم أثبت المسألة (This repository does NOT prove the Riemann Hypothesis or GRH).",
+  "baseline_ci": {
+    "workflow": "Riemann Lean 4.36.0 CI",
+    "run_number": 137,
+    "commit_sha": "1eaa546434aca1f86530d7214072de3999a1fbe8",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "lean_files_compiled": 26,
+    "total_public_theorems": 87,
+    "banned_constructs_found": 0,
+    "manifest_gate": "manifest_strict_sha256_gate + sha256sum --strict -c MANIFEST.sha256"
+  },
+  "environment_audit": {
+    "python_version": "3.11.2",
+    "audit_method": "Live AST/comment-stripped scan over all 26 .lean files (87 public theorems)"
+  },
+  "class_definitions": {
+    "A": "Formally proved in Lean 4.36.0 CI and matches the stated elementary/algebraic mathematical claim (NOT RH).",
+    "B": "Formally verified conditional implication in Lean 4.36.0 CI (depends on explicit box/interval hypotheses).",
+    "C": "Finite computational certificate (exact rational/integer check on finite parameters; does NOT imply general RH).",
+    "D": "Numerical/empirical audit (Python exact/high-precision checks on finite ranges; explanatory only).",
+    "E": "Open conjecture / unproved full theorem in this repository (e.g., RiemannHypothesis, GRH, CM theta non-vanishing).",
+    "F": "Invalid, rejected, or remediated error/barrier (kept permanently to prevent repetition)."
+  },
+  "summary_counts_by_class": {
+    "A_lean_files": 10,
+    "A_theorems": 55,
+    "B_lean_files": 11,
+    "B_theorems": 18,
+    "C_lean_files": 5,
+    "C_theorems": 14
+  },
+  "claims": [
+    {
+      "id": "RH-A-01",
+      "class": "A",
+      "title": "Elementary algebraic identities & integer inequalities (Li delay core, Sylvester 2x2-4x4, interval arithmetic, congruence positivity, arbitrary-n Jacobi congruence & Rayleigh invariance, Gram PSD non-negative eigenvalues, Hermite PNT peak shift, Step 1 prime-power weights, Legendre odd/even split, and Act 3 exact h_main cancellation)",
+      "lean_5_point_check": {
+        "1_zero_sorry": true,
+        "2_zero_custom_axioms": true,
+        "3_standard_axioms_only": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "4_ci_verified": true,
+        "5_matches_intended_claim": "Matches ONLY the stated elementary integer/natural algebraic identities; explicitly does NOT prove RH, GRH, or analytic non-vanishing."
+      },
+      "modules": [
+        {
+          "file": "lean/RiemannCongruencePosDef.lean",
+          "public_theorems": 4
+        },
+        {
+          "file": "lean/RiemannIntervalMulBounds.lean",
+          "public_theorems": 4
+        },
+        {
+          "file": "lean/RiemannIntervalSylvester.lean",
+          "public_theorems": 4
+        },
+        {
+          "file": "lean/RiemannJacobiCongruence.lean",
+          "public_theorems": 6
+        },
+        {
+          "file": "lean/RiemannLegendreOddGain.lean",
+          "public_theorems": 5
+        },
+        {
+          "file": "lean/RiemannLiDelay.lean",
+          "public_theorems": 11
+        },
+        {
+          "file": "lean/RiemannStep1Weights.lean",
+          "public_theorems": 5
+        },
+        {
+          "file": "lean/RiemannSylvester3x3.lean",
+          "public_theorems": 7
+        },
+        {
+          "file": "lean/RiemannSylvester4x4.lean",
+          "public_theorems": 3
+        },
+        {
+          "file": "lean/RiemannTwistCostControl.lean",
+          "public_theorems": 6
+        }
+      ]
+    },
+    {
+      "id": "RH-B-01",
+      "class": "B",
+      "title": "Conditional rational box-lift theorems (11 modules: RiemannRationalBoxLift + c=16001..2048003)",
+      "lean_5_point_check": {
+        "1_zero_sorry": true,
+        "2_zero_custom_axioms": true,
+        "3_standard_axioms_only": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "4_ci_verified": true,
+        "5_matches_intended_claim": "Conditional on explicit interval-enclosure hypotheses for finite Gram entries; does NOT prove global Weil positivity."
+      },
+      "modules": [
+        {
+          "file": "lean/RiemannRationalBoxLift.lean",
+          "public_theorems": 5
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC1024021.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC1024021C0.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC128021.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC16001.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC2048003.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC2048003C0.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC256019.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC32003.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC512009.lean",
+          "public_theorems": 1
+        },
+        {
+          "file": "lean/RiemannRationalBoxLiftC64007.lean",
+          "public_theorems": 4
+        }
+      ]
+    },
+    {
+      "id": "RH-C-01",
+      "class": "C",
+      "title": "Finite Weil Gram positive-definiteness certificates (N <= 4, c in {53, 2003, 4001, 8009, 16001})",
+      "lean_5_point_check": {
+        "1_zero_sorry": true,
+        "2_zero_custom_axioms": true,
+        "3_standard_axioms_only": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "4_ci_verified": true,
+        "5_matches_intended_claim": "Finite matrix certificates only (dim <= 4); extending N or c finitely can never prove RH."
+      },
+      "modules": [
+        {
+          "file": "lean/RiemannWeilC16001Cert4x4.lean",
+          "public_theorems": 3
+        },
+        {
+          "file": "lean/RiemannWeilC2003Cert3x3.lean",
+          "public_theorems": 3
+        },
+        {
+          "file": "lean/RiemannWeilC4001Cert4x4.lean",
+          "public_theorems": 3
+        },
+        {
+          "file": "lean/RiemannWeilC53Cert2x2.lean",
+          "public_theorems": 2
+        },
+        {
+          "file": "lean/RiemannWeilC8009Cert4x4.lean",
+          "public_theorems": 3
+        }
+      ]
+    },
+    {
+      "id": "RH-D-01",
+      "class": "D",
+      "title": "Python numerical & exact-rational audits of lsernau/grh-lean mechanisms and Jacobi-preconditioned Weil Gram ladders (R72-R155)",
+      "precision_and_inputs": "Exact fractions.Fraction / integer arithmetic (R72 fixed, R77 Honda height-2 p=3,5, R78 Legendre split p<=769 a<=1e5, R79 thresholds m<=4096, R81-R154 exact h(-d) & L(1, chi_{-d}) for 33 admissible primes d1=9239..d33=2042039 mod 18480); high-precision mpmath / sieve audits (50-dps R74 & R81; 30-dps R82 & R95 5-term Perron P4 residue polynomial; 25-dps R83, R88-R92, R94; 20-dps R93; 18-dps R84; 16-dps R85; 22-dps R86; 26-dps R87); and double-precision IEEE-754 NumPy/SciPy explicit-formula prime-power sieves (R96-R155) up to N=9.6M (bal12, dim=12, alpha=0.10) and N=7.2M (bal10, dim=10, alpha=0.09) with mandatory Jacobi diagonal preconditioning G_J = D^{-1/2} G D^{-1/2} (R135-R155) and Dual-Gate certification (kappa_J <= 1000, jacobi_rel_drift < 5%, 3/3 tiles required for certified envelopes).",
+      "artifacts": [
+        "r72_grh_step1_weights_verification.json",
+        "r73_star_inequality_scale_tradeoff.json",
+        "r74_height_product_twist_audit.json",
+        "r77_lubin_tate_height2_divisibility.json",
+        "r78_legendre_odd_gain_audit.json",
+        "r79_height_cancellation_threshold_audit.json",
+        "r81_quadratic_twist_siegel_box_audit.json",
+        "r82_complex_box_theta_audit.json",
+        "r83_hardy_zeros_argument_principle.json",
+        "r84_adaptive_contour_backlund_audit.json",
+        "r85_d46199_backlund_zeros_audit.json",
+        "r86_twisted_li_coefficients_audit.json",
+        "r87_twisted_li_asymptotic_n8_audit.json",
+        "r88_twisted_weil_explicit_gaussian_audit.json",
+        "r89_twisted_weil_gram_4x4_audit.json",
+        "r90_weil_gram_blindspot_sensitivity_audit.json",
+        "r91_shifted_weil_wavepacket_t6_audit.json",
+        "r92_shifted_dual_mode_gram_t6_audit.json",
+        "r93_weil_gram_bandwidth_threshold_audit.json",
+        "r94_fourth_moment_cd_endpoint_bias_audit.json",
+        "r95_perron_p4_divisor_diagonal_audit.json",
+        "r96_twisted_fourth_moment_peaks_audit.json",
+        "r97_d46199_window_leakage_audit.json",
+        "r98_admissible_primes_central_scaling_audit.json",
+        "r99_d64679_shifted_window_triplet_audit.json",
+        "r100_d64679_backlund_centennial_audit.json",
+        "r101_d138599_backlund_quartet_audit.json",
+        "r102_d230999_backlund_quintet_audit.json",
+        "r103_quintet_shifted_weil_gram_audit.json",
+        "r104_3x3_shifted_weil_gram_audit.json",
+        "r105_odd_channel_phi1_phi3_weil_gram_audit.json",
+        "r106_odd_3x3_phi135_convergence_audit.json",
+        "r107_offcenter_blindspot_audit.json",
+        "r108_balanced_quadrature_hermite_audit.json",
+        "runs/riemann/r109_bal6_strip_tiling_audit.json",
+        "runs/riemann/r110_quintet_tiling_and_kappa_audit.json",
+        "runs/riemann/r111_upper_strip_t5p7_to_8p7_audit.json",
+        "runs/riemann/r112_high_t14_to_17_bal6_audit.json",
+        "runs/riemann/r113_bandwidth_cutoff_tradeoff_audit.json",
+        "runs/riemann/r114_bal4_vs_bal6_safe_bandwidth_audit.json",
+        "runs/riemann/r115_high_t14_to_17_bal6_a0p08_tiling_audit.json",
+        "runs/riemann/r116_adaptive_tile_jitter_t16p5_audit.json",
+        "runs/riemann/r117_quintet_high_t14_to_17_bal6_a0p08_audit.json",
+        "runs/riemann/r118_d6_conductor_scaling_audit.json",
+        "runs/riemann/r119_d7_and_logd_floor_scaling_audit.json",
+        "runs/riemann/r120_d8_and_ultra_high_t25_to_28_audit.json",
+        "runs/riemann/r121_ultra_high_zero_law_and_d9_audit.json",
+        "runs/riemann/r122_d10_decad_and_adaptive_a0p07_audit.json",
+        "runs/riemann/r123_d10_n2p4m_cutoff_and_ultra_high_a0p07_audit.json",
+        "runs/riemann/r124_dim_vs_bandwidth_frontier_d10_audit.json",
+        "runs/riemann/r125_bal8_out_of_sample_stress_audit.json",
+        "runs/riemann/r126_bal8_conductor_threshold_and_kappa_gate_audit.json",
+        "runs/riemann/r127_full_decad_dual_gate_bal8_closure_audit.json",
+        "runs/riemann/r128_d11_and_bal10_frontier_audit.json",
+        "runs/riemann/r129_d12_and_bal10_ultra_high_frontier_audit.json",
+        "runs/riemann/r130_d13_and_bal10_4tier_threshold_audit.json",
+        "runs/riemann/r131_d13_4800k_and_d14_frontier_audit.json",
+        "runs/riemann/r132_bal12_d13_and_d15_frontier_audit.json",
+        "runs/riemann/r133_bal12_d15_and_d16_million_frontier_audit.json",
+        "runs/riemann/r134_d16_4800k_and_bal14_d15_audit.json",
+        "runs/riemann/r135_jacobi_bal14_and_d17_audit.json",
+        "runs/riemann/r136_jacobi_bal12_and_d18_triple_audit.json",
+        "runs/riemann/r137_bal12_d18_and_d19_frontier_audit.json",
+        "runs/riemann/r138_bal12_d19_and_d20_milestone_audit.json",
+        "runs/riemann/r139_bal12_d20_and_20prime_synthesis.json",
+        "runs/riemann/r140_d20_bal12_7200k_jacobi_audit.json",
+        "runs/riemann/r141_d19_bal12_7200k_and_d21_frontier_audit.json",
+        "runs/riemann/r142_d21_bal12_7200k_and_d22_frontier_audit.json",
+        "runs/riemann/r143_d22_bal12_7200k_and_d23_frontier_audit.json",
+        "runs/riemann/r144_d22_bal12_9600k_and_d23_4800k_audit.json",
+        "runs/riemann/r145_d23_bal12_9600k_and_d24_4800k_audit.json",
+        "runs/riemann/r146_d24_bal12_9600k_and_d25_quarter_century_audit.json",
+        "runs/riemann/r147_d25_bal12_9600k_and_d26_7200k_audit.json",
+        "runs/riemann/r148_d26_bal12_9600k_and_d27_7200k_audit.json",
+        "runs/riemann/r149_d27_bal12_9600k_and_d28_7200k_audit.json",
+        "runs/riemann/r150_d28_bal12_9600k_and_d29_7200k_audit.json",
+        "runs/riemann/r151_d29_bal12_9600k_and_d30_7200k_audit.json",
+        "runs/riemann/r152_d30_bal12_9600k_and_d31_7200k_audit.json",
+        "runs/riemann/r153_d31_bal12_9600k_and_d32_7200k_audit.json",
+        "runs/riemann/r154_d32_bal12_9600k_and_d33_7200k_audit.json",
+        "runs/riemann/r155_redteam_audit_remediation_and_lean_unfreeze.json"
+      ],
+      "scope_boundary": "Explanatory finite checks only; neither proves nor independently re-verifies the full lsernau/grh-lean proof."
+    },
+    {
+      "id": "RH-E-01",
+      "class": "E",
+      "title": "Full Riemann Hypothesis and Generalized Riemann Hypothesis (and analytic non-vanishing of CM theta derivatives / uniform Selmer bounds)",
+      "status": "UNPROVED in this repository (external formal proof lsernau/grh-lean Nov 2026 remains under ongoing human mathematical exposition and independent scrutiny)."
+    },
+    {
+      "id": "RH-F-01",
+      "class": "F",
+      "title": "Rejected/remediated barriers (Red-Team 2026-12-24): sha256sum -c without --strict (fail-open), classifying inert prime squares p^2 (769^2, 881^2, 1231^2) by chi_K(p^2)=+1 instead of chi_K(p)=-1, and treating finite Weil Gram scans as progress toward proving RH",
+      "remediation": "Closed via manifest_strict_sha256_gate + sha256sum --strict -c, fixed r72 JSON, and lean/RiemannStep1Weights.lean (CI #79)."
+    },
+    {
+      "id": "RH-F-02",
+      "class": "F",
+      "title": "Red-Team 2026-12-26/27 Delta remediations (R155): 186-commit Lean freeze broken, R125 kappa_6=6029.749 fallback rejected in favor of bal4_a0p06 (kappa_4=464.5), R134 bal14 (3/3) retroactively invalidated by R135 Jacobi drift (7.55%-7.63%), R137-R138 d18/d19 bal12 envelopes retroactively decertified (certified: false), and bal8_a0p08 negative eigenvalues re-attributed from 'rank starvation' to PNT-weighted Hermite degree-14 tail truncation (x_peak^PNT=11.046 vs bare 9.354)",
+      "remediation": "Closed in R155 via lean/RiemannJacobiCongruence.lean + updated lean/RiemannTwistCostControl.lean (26 files, 87 theorems), retroactive JSON patches on R125/R134/R137/R138, r155_redteam_audit_remediation_and_lean_unfreeze.json, README_ARABIC_GUIDE.md v16, and synced MANIFEST.sha256."
+    }
+  ]
+}

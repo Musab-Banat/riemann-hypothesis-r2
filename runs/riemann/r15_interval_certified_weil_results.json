@@ -1,0 +1,49 @@
+{
+  "run_id": "riemann-r15-20261221",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T20:16:30.901949+00:00",
+  "elapsed_seconds": 4.981,
+  "cutoff_c": 53,
+  "N": 3,
+  "iv_dps": 50,
+  "quadrature_params": {
+    "x_cut": "0.5",
+    "M_near": 80,
+    "M_far": 200
+  },
+  "max_entry_interval_width": "3.44689",
+  "sylvester_minors_iv": [
+    {
+      "k": 1,
+      "lo": "-0.19152151",
+      "hi": "0.16070895",
+      "width": "0.35223",
+      "certified_strictly_positive": false,
+      "encloses_r13_mpquad_ref": true
+    },
+    {
+      "k": 2,
+      "lo": "-0.16844615",
+      "hi": "0.17563024",
+      "width": "0.344076",
+      "certified_strictly_positive": false,
+      "encloses_r13_mpquad_ref": true
+    },
+    {
+      "k": 3,
+      "lo": "-0.88289503",
+      "hi": "0.8738315",
+      "width": "1.75673",
+      "certified_strictly_positive": false,
+      "encloses_r13_mpquad_ref": true
+    }
+  ],
+  "lean_interval_sylvester_2x2_check": {
+    "a_lo": "-0.19152151",
+    "c_lo": "-0.54407541",
+    "B_hi": "0.28461967",
+    "a_lo_mul_c_lo_minus_B_hi_sq": "0.023193788",
+    "certified_pd_2x2_by_lean_criterion": false
+  },
+  "adversarial_finding": "First rigorous outward-rounded mpmath.iv certification of compact time-domain C^1 Hann Weil matrix at c=53 (iv.dps=50, x_cut=0.5, M_near=80, M_far=200, max entry width=3.447): all 3 interval minors enclose R13 65-digit mp.quad refs ([True, True, True]); strict positivity certified flags for k=1,2,3 are [False, False, False]. Because det_2 ~ 3.77e-16 and det_3 ~ 1.42e-27 require entry widths << 1e-10 and << 1e-15, midpoint O(delta^2) interval quadrature at M_far=200 has entry width 3.447, revealing the exact quadrature-order barrier for certifying k>=2 with O(delta^2) midpoint rules (high-order Taylor/Gauss-Legendre interval enclosures are required for k>=2 at c=53)."
+}

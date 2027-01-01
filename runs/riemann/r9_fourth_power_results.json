@@ -1,0 +1,128 @@
+{
+  "run_id": "riemann-r9-20261221",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-21T14:20:58.713425+00:00",
+  "elapsed_seconds": 0.941,
+  "Q": 18480,
+  "phi_Q": 3840,
+  "smallest_3_admissible_d": [
+    9239,
+    46199,
+    64679
+  ],
+  "T_max": 150,
+  "Y_max": 506250000,
+  "integers_1modQ_checked": 27394,
+  "prime_powers_1modQ_found": 6953,
+  "d_experiments": [
+    {
+      "admissible_d": 9239,
+      "nonzero_weighted_prime_powers": 3466,
+      "c_hat_endpoint_T150": -0.0037216023,
+      "c_hat_tail_avg_135_150": -0.0037214361,
+      "delta_c_uncertainty": "1.662e-07",
+      "milestones": [
+        {
+          "T": 25,
+          "A_d_T4": -0.0033204617,
+          "S_d_using_c_end": 260.805117,
+          "S_d_using_c_tail_avg": 260.734885,
+          "S_end_over_T2": 0.417288,
+          "spurious_T4_drift_from_delta_c": 0.064933,
+          "drift_pct_of_S_end": 0.02
+        },
+        {
+          "T": 50,
+          "A_d_T4": -0.0036470846,
+          "S_d_using_c_end": 1004.101647,
+          "S_d_using_c_tail_avg": 1003.02074,
+          "S_end_over_T2": 0.401641,
+          "spurious_T4_drift_from_delta_c": 1.038934,
+          "drift_pct_of_S_end": 0.1
+        },
+        {
+          "T": 100,
+          "A_d_T4": -0.0037136647,
+          "S_d_using_c_end": 3068.409532,
+          "S_d_using_c_tail_avg": 3051.452464,
+          "S_end_over_T2": 0.306841,
+          "spurious_T4_drift_from_delta_c": 16.622947,
+          "drift_pct_of_S_end": 0.54
+        },
+        {
+          "T": 125,
+          "A_d_T4": -0.0037204964,
+          "S_d_using_c_end": 3529.295367,
+          "S_d_using_c_tail_avg": 3488.060069,
+          "S_end_over_T2": 0.225875,
+          "spurious_T4_drift_from_delta_c": 40.583366,
+          "drift_pct_of_S_end": 1.15
+        },
+        {
+          "T": 150,
+          "A_d_T4": -0.0037216023,
+          "S_d_using_c_end": 3618.960387,
+          "S_d_using_c_tail_avg": 3533.680929,
+          "S_end_over_T2": 0.160843,
+          "spurious_T4_drift_from_delta_c": 84.153668,
+          "drift_pct_of_S_end": 2.33
+        }
+      ]
+    },
+    {
+      "admissible_d": 46199,
+      "nonzero_weighted_prime_powers": 3483,
+      "c_hat_endpoint_T150": -0.0035096262,
+      "c_hat_tail_avg_135_150": -0.0035101404,
+      "delta_c_uncertainty": "5.142e-07",
+      "milestones": [
+        {
+          "T": 25,
+          "A_d_T4": -0.0031955895,
+          "S_d_using_c_end": 202.345722,
+          "S_d_using_c_tail_avg": 202.562962,
+          "S_end_over_T2": 0.323753,
+          "spurious_T4_drift_from_delta_c": 0.20085,
+          "drift_pct_of_S_end": 0.1
+        },
+        {
+          "T": 50,
+          "A_d_T4": -0.0034464501,
+          "S_d_using_c_end": 832.521161,
+          "S_d_using_c_tail_avg": 835.864597,
+          "S_end_over_T2": 0.333008,
+          "spurious_T4_drift_from_delta_c": 3.213606,
+          "drift_pct_of_S_end": 0.39
+        },
+        {
+          "T": 100,
+          "A_d_T4": -0.0035051672,
+          "S_d_using_c_end": 2159.685839,
+          "S_d_using_c_tail_avg": 2212.137035,
+          "S_end_over_T2": 0.215969,
+          "spurious_T4_drift_from_delta_c": 51.4177,
+          "drift_pct_of_S_end": 2.38
+        },
+        {
+          "T": 125,
+          "A_d_T4": -0.003509708,
+          "S_d_using_c_end": 2424.5521,
+          "S_d_using_c_tail_avg": 2552.100132,
+          "S_end_over_T2": 0.155171,
+          "spurious_T4_drift_from_delta_c": 125.531494,
+          "drift_pct_of_S_end": 5.18
+        },
+        {
+          "T": 150,
+          "A_d_T4": -0.0035096262,
+          "S_d_using_c_end": 2297.148085,
+          "S_d_using_c_tail_avg": 2560.932455,
+          "S_end_over_T2": 0.102095,
+          "spurious_T4_drift_from_delta_c": 260.302106,
+          "drift_pct_of_S_end": 11.33
+        }
+      ]
+    }
+  ],
+  "adversarial_finding": "Measured finite-Y uncertainty delta_c is 1.662e-07 (d=9239) and 5.142e-07 (d=46199), injecting spurious quartic drift delta_c*T^4 = 84.153668 (2.33% of S_end) and 260.302106 (11.33% of S_end) at T=150. Moreover, setting c_hat = A_d(T_max^4) forces R_d(T_max^4) = 0, artificially biasing S_d(T)/T^2 downward near T=150; unbiased verification requires computing c_d independently from Y_ref >> T^4 or analytically via Dirichlet L-functions mod 18480."
+}

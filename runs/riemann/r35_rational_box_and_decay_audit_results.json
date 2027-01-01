@@ -1,0 +1,41 @@
+{
+  "run_id": "riemann-r35-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-22T16:09:26.667893+00:00",
+  "c": 8009,
+  "scale_S": "10^18",
+  "exhaustive_integer_corners_audit": {
+    "total_corners": 1024,
+    "corners_all_4x4_sylvester_positive": 1024,
+    "min_M1_exact": "76748370427",
+    "min_M2_exact": "16832767506273269109",
+    "min_M3_exact": "81107489350792625715132434",
+    "min_M4_exact": "917358672087232764300027306514"
+  },
+  "rational_box_lift_stress_audit": {
+    "denominators_tested": [
+      "1",
+      "7",
+      "1000",
+      "1000000000",
+      "1000000000000000000"
+    ],
+    "matrices_tested": 200,
+    "vectors_tested": 500,
+    "total_exact_pairs": 100000,
+    "failures": 0,
+    "min_ratio_q_num_over_D_q_corner": 1.0,
+    "mirrors_lean_file": "runs/riemann/lean/RiemannRationalBoxLift.lean"
+  },
+  "conditioning_barrier_audit_c8009": {
+    "N16_lambda_min": "2.422842e-45",
+    "N18_lambda_min": "1.623546e-50",
+    "N16_kappa_2": "9.811520e+40",
+    "N18_kappa_2": "2.659657e+46",
+    "log10_lambda_min_drop_per_dim": 2.5869,
+    "log10_kappa_2_growth_per_dim": 2.7165,
+    "projected_dps_needed_at_N30": 120
+  },
+  "elapsed_seconds": 0.24,
+  "adversarial_finding": "All 1,024 integer corners and 100,000 exact rational-box (matrix, vector) pairs satisfy 0 < D * quad4(corner, v) <= quad4(M_num, v) with zero violations. However, kappa_2 grows by ~2.72 orders of magnitude per dimension at c=8009 (reaching 2.66e46 at N=18), confirming that finite-matrix Weil positivity is strictly a local numerical certificate and NEVER implies the Riemann Hypothesis."
+}

@@ -1,0 +1,126 @@
+{
+  "run_id": "riemann-r19-20261222",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "timestamp_utc": "2026-12-22T00:57:33.529431+00:00",
+  "elapsed_seconds": {
+    "part1_exact_dirichlet_L_Q12": 1.546,
+    "part2_high_horizon_Q18480_Y1e10": 0.347,
+    "total": 1.892
+  },
+  "part1_exact_analytic_cd_Q12": {
+    "d_5": {
+      "d": 5,
+      "c_d_exact_analytic": "-0.60688542805801",
+      "A_d_empirical_Y2e6": "-0.6067949532",
+      "abs_diff_exact_vs_Y2e6": "9.047e-05",
+      "c_d_biased_at_35_4": "-0.6069381825",
+      "S_d_35_over_T2_exact_unbiased": -0.10437,
+      "S_d_35_over_T2_endpoint_biased": -0.036
+    },
+    "d_7": {
+      "d": 7,
+      "c_d_exact_analytic": "-0.67630482501554",
+      "A_d_empirical_Y2e6": "-0.6763756791",
+      "abs_diff_exact_vs_Y2e6": "7.085e-05",
+      "c_d_biased_at_35_4": "-0.6765897999",
+      "S_d_35_over_T2_exact_unbiased": -0.181871,
+      "S_d_35_over_T2_endpoint_biased": 0.187456
+    },
+    "d_11": {
+      "d": 11,
+      "c_d_exact_analytic": "-0.73779233148237",
+      "A_d_empirical_Y2e6": "-0.7377345333",
+      "abs_diff_exact_vs_Y2e6": "5.780e-05",
+      "c_d_biased_at_35_4": "-0.7378172265",
+      "S_d_35_over_T2_exact_unbiased": -0.388379,
+      "S_d_35_over_T2_endpoint_biased": -0.356115
+    }
+  },
+  "part2_high_horizon_Q18480": {
+    "Q": 18480,
+    "phi_Q": 3840,
+    "Y_ref": 10000000000,
+    "num_prime_powers_1modQ_up_to_1e10": 118882,
+    "results_by_d": {
+      "d_9239": {
+        "d": 9239,
+        "c_d_convergence_vs_Y": {
+          "506250000": "-0.0037216023",
+          "1000000000": "-0.0037204685",
+          "2500000000": "-0.0037208969",
+          "5000000000": "-0.0037212014",
+          "10000000000": "-0.0037217967"
+        },
+        "delta_c_5e9_to_1e10": "5.953e-07",
+        "delta_c_bias_150_4_vs_1e10": "1.944e-07",
+        "S_d_over_T2_unbiased_Y1e10": {
+          "50": 0.402146,
+          "75": 0.375263,
+          "100": 0.308824,
+          "125": 0.228961,
+          "150": 0.165275
+        },
+        "S_d_over_T2_endpoint_biased": {
+          "50": 0.401641,
+          "75": 0.37414,
+          "100": 0.306841,
+          "125": 0.225875,
+          "150": 0.160843
+        }
+      },
+      "d_46199": {
+        "d": 46199,
+        "c_d_convergence_vs_Y": {
+          "506250000": "-0.0035096262",
+          "1000000000": "-0.0035100251",
+          "2500000000": "-0.0035095578",
+          "5000000000": "-0.0035095300",
+          "10000000000": "-0.0035089009"
+        },
+        "delta_c_5e9_to_1e10": "6.291e-07",
+        "delta_c_bias_150_4_vs_1e10": "-7.253e-07",
+        "S_d_over_T2_unbiased_Y1e10": {
+          "50": 0.331122,
+          "75": 0.276473,
+          "100": 0.20857,
+          "125": 0.143657,
+          "150": 0.085558
+        },
+        "S_d_over_T2_endpoint_biased": {
+          "50": 0.333008,
+          "75": 0.280663,
+          "100": 0.215969,
+          "125": 0.155171,
+          "150": 0.102095
+        }
+      },
+      "d_64679": {
+        "d": 64679,
+        "c_d_convergence_vs_Y": {
+          "506250000": "-0.0034601625",
+          "1000000000": "-0.0034586270",
+          "2500000000": "-0.0034576060",
+          "5000000000": "-0.0034570675",
+          "10000000000": "-0.0034561404"
+        },
+        "delta_c_5e9_to_1e10": "9.271e-07",
+        "delta_c_bias_150_4_vs_1e10": "-4.022e-06",
+        "S_d_over_T2_unbiased_Y1e10": {
+          "50": 0.309476,
+          "75": 0.179033,
+          "100": 0.065013,
+          "125": -0.003654,
+          "150": -0.054161
+        },
+        "S_d_over_T2_endpoint_biased": {
+          "50": 0.319938,
+          "75": 0.202265,
+          "100": 0.106043,
+          "125": 0.060201,
+          "150": 0.037547
+        }
+      }
+    }
+  },
+  "adversarial_finding": "Closed-form Dirichlet L-function formula for c_d(Q) verified directly on Q=12 (d in {5, 7, 11}) against Y=2e6 to ~1e-4–1e-5 (matching O(Y^{-1/2}) prime noise), demonstrating complete elimination of endpoint-centering bias. At Q=18480, fast segmented AP sieve up to Y_ref=10^10 (20x beyond 150^4) stabilizes c_d to ~1e-7–1e-6 and reveals how even tiny delta_c ~ 1e-6 still induces O(delta_c * T^2) quartic drift at T=150 — confirming that exact analytic evaluation of c_d (not finite-Y truncation) is mathematically essential for large-T Fourth-power criterion tests. Caveat: numerical verification of S_d(T) at finite T NEVER proves the Riemann Hypothesis."
+}

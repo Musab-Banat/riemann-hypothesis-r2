@@ -1,0 +1,37 @@
+{
+  "run_id": "riemann-r41-20261223",
+  "proof_gate_statement": "لم أثبت المسألة",
+  "total_elapsed_seconds": 350.423,
+  "W_64007_C1_Legendre_N16_certified": {
+    "c": 64007,
+    "L": "5.533373866",
+    "prime_powers_count": 6505,
+    "iv_dps": 260,
+    "N16": {
+      "N": 16,
+      "sylvester_all_positive": true,
+      "ldlt_all_positive": true,
+      "all_midpoints_contained": true,
+      "det_N_lo": "2.299627749e-333",
+      "det_N_width": "6.2853e-395",
+      "D_N_lo": "4.027199585e-32",
+      "D_N_width": "6.4026e-92",
+      "lambda_min": "4.101984252e-48",
+      "lambda_max": "5.134530032e-5",
+      "kappa_2": "1.251718612e+43"
+    }
+  },
+  "W_64007_L2_generalized_spectrum": {
+    "N4": {"raw_W_kappa_2": "198187667.1", "L2_orthonormal_Wtilde_kappa_2": "7.171358729e+10", "L2_orthonormal_Wtilde_lambda_min": "4.857611026e-17"},
+    "N8": {"raw_W_kappa_2": "1.016149258e+20", "L2_orthonormal_Wtilde_kappa_2": "5.568276478e+24", "L2_orthonormal_Wtilde_lambda_min": "3.01862097e-27"},
+    "N12": {"raw_W_kappa_2": "7.688585176e+31", "L2_orthonormal_Wtilde_kappa_2": "9.887874239e+36", "L2_orthonormal_Wtilde_lambda_min": "4.732434745e-38"},
+    "N16": {"raw_W_kappa_2": "1.251718612e+43", "L2_orthonormal_Wtilde_kappa_2": "4.793865291e+47", "L2_orthonormal_Wtilde_lambda_min": "2.410261062e-48"},
+    "decay_slopes_dec_per_dim": {
+      "raw_W_lambda_min_slope": -2.6381,
+      "L2_orthonormal_Wtilde_lambda_min_slope": -2.6179,
+      "raw_W_kappa_2_slope": 2.907,
+      "L2_orthonormal_Wtilde_kappa_2_slope": 3.0681
+    }
+  },
+  "adversarial_finding": "Dual-certified W_{64007, C^1-Leg}^{(16)} > 0 (6505 prime powers < 64007, L = 5.533373866, dps=260; Sylvester & LDL^T positive for N=4,8,12,16). Intrinsic L^2-orthonormal decay is -2.6179 digits/dim vs -2.6381 raw, confirming intrinsic compact Weil operator decay persists at c=64007. Caveat: finite-dimensional positivity at c=64007, N=16 NEVER proves the Riemann Hypothesis."
+}
